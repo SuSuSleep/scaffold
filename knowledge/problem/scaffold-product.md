@@ -10,7 +10,7 @@ Interaction context:
 - A maintainer establishes the initial project baseline from existing repository evidence and known project context.
 - A maintainer inspects the materialized active Harness and update-review status with `status`.
 - A maintainer obtains a mechanical two-way diff between project-local Harness artifacts and the installed package candidate bundle.
-- A maintainer records completion of a user-reviewed update with `update`, after selecting project-local changes.
+- A maintainer completes an owner-directed update review with an agent guided by `adopt-harness-update`, which records completion as its final step.
 
 ## Actors and Goals
 
@@ -24,7 +24,7 @@ Interaction context:
 
 ### Portable initialization
 
-The CLI must initialize the Harness in a repository while preserving existing project structure.
+The CLI must initialize the Harness in a repository while preserving existing project structure and project-owned content. Initialization completion must be recorded only after the required work and verification succeed. A failed or partial initialization must remain retryable, filling missing artifacts without overwriting existing project-owned content; unresolved conflicts must not be reported as successful completion.
 
 Relationships:
 
@@ -45,13 +45,23 @@ Relationships:
 
 ### Review-aware updates
 
-Status must expose update-review drift and the active Harness inventory, including its agent guide. It must distinguish recorded review currency from structural completeness and report missing required Harness structure without substituting package content. Update must record review completion without silently overwriting project-local replacements.
+Status must expose update-review drift and the active Harness inventory, including its agent guide. It must distinguish recorded review currency, structural completeness, and agent skill discovery integrity, and report missing required Harness structure without substituting package content. Review completion must be recorded only after owner-directed adoption and verification, without silently overwriting project-local replacements. Legacy lifecycle records alone must not establish successful initialization.
 
 <a id="diff-led-project-owned-update-adoption"></a>
 
 ### Diff-led, project-owned update adoption
 
-The CLI must expose update-review drift and mechanically compare the complete project-local Harness with the installed package candidate bundle. It must report additions, changes, and package removals without editing either artifact set or attempting a merge. An update-review workflow must analyze the behavioral implications and discuss material choices with the project owner; only after that review may `update` record the reviewed version. No update action may silently overwrite project-local artifacts.
+The CLI must expose update-review drift and mechanically compare the project-local Harness artifact set with the installed package candidate bundle. It must report additions, changes, and package removals without editing either artifact set or attempting a merge. An update-review workflow must analyze behavioral implications, discuss material choices with the project owner, verify the resulting local Harness and agent skill discovery, and record the reviewed version only as its final step. Local lifecycle state participates in ordinary guide comparison and distribution. No update action may silently overwrite project-local artifacts or unrelated host configuration.
+
+<a id="observable-agent-skill-discovery-integrity"></a>
+
+### Observable agent skill discovery integrity
+
+Maintainers must be able to inspect whether supported agent hosts can discover the project's local workflow Skills. Inspection must distinguish missing, broken, incorrectly targeted or typed entries and stale Scaffold discovery links from valid integration, without modifying unrelated host entries. Update adoption must resolve or explicitly report these conditions before recording completion.
+
+Relationships:
+
+- Satisfied-by: [Agent guidance integration](../solution/cli-and-guidance.md#agent-guidance-integration).
 
 <a id="retired-mechanical-document-id-support"></a>
 
@@ -102,6 +112,21 @@ When:
 Then:
 
 - Scaffold infrastructure is initialized without restructuring the repository.
+- Completion is recorded only after required initialization work and verification succeed.
+
+Given:
+
+- an earlier initialization failed after creating some artifacts, or incomplete local artifact directories already exist.
+
+When:
+
+- the maintainer retries initialization after resolving the failure condition.
+
+Then:
+
+- initialization fills missing artifacts and preserves existing project-owned content;
+- failure or unresolved conflicts do not leave a new successful-completion record; and
+- a successful retry records completion as its final operation.
 
 <a id="host-owned-agent-instructions-are-preserved"></a>
 
@@ -143,7 +168,8 @@ Then:
 
 - review drift is visible and local replacements are not overwritten;
 - status identifies active Harness artifacts, including the agent guide, and reports missing required structure separately from review currency; and
-- a recorded current review remains distinguishable from an incomplete Harness, including when the project has customized its local Skills or Templates.
+- a recorded current review remains distinguishable from an incomplete Harness or invalid skill discovery, including when the project has customized its local Skills or Templates; and
+- legacy lifecycle records do not by their existence alone establish successful initialization.
 
 <a id="update-differences-are-visible-and-adopted-deliberately"></a>
 
@@ -164,8 +190,33 @@ When:
 Then:
 
 - `status` reports review drift.
-- `scaffold update --diff` reports the mechanical two-way add/change/package-removal differences between project-local active artifacts and the installed package candidate bundle, and changes no artifact.
-- After owner-directed decisions to adopt, adapt, keep, retire, or defer candidate content, `scaffold update` records the reviewed version without changing project-local artifacts.
+- `scaffold diff` reports the mechanical two-way add/change/package-removal differences between project-local active artifacts and the installed package candidate bundle, including lifecycle state in the guide, and changes no artifact.
+- It separately reports local agent skill discovery integrity without comparing unrelated host configuration against the package.
+- After owner-directed decisions to adopt, adapt, keep, retire, or defer candidate content and verification of the resulting project state, the agent guided by `adopt-harness-update` directly records the reviewed version as its final step.
+- There is no `scaffold update` command for bypassing that final workflow step.
+
+<a id="local-workflow-skills-are-discoverable-without-host-overwrite"></a>
+
+### Local workflow skills are discoverable without host overwrite
+
+For:
+
+- [Observable agent skill discovery integrity](#observable-agent-skill-discovery-integrity)
+
+Given:
+
+- the project has local workflow Skills and supported agent host discovery entries, possibly including missing, broken, wrong-target, wrong-type, stale Scaffold links, or unrelated entries.
+
+When:
+
+- a maintainer requests status or a diff, or an agent verifies update adoption.
+
+Then:
+
+- discovery integrity is assessed against the project's adopted local workflow Skills;
+- missing, broken, wrong-target, wrong-type, and stale Scaffold links are reported separately from Harness structure and review currency;
+- read-only inspection does not change entries; and
+- unrelated host entries remain preserved during repairs.
 
 <a id="retired-document-ids-are-inspected-mechanically"></a>
 

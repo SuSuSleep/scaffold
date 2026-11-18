@@ -38,7 +38,7 @@ test('the actual package contains the current Harness and initializes independen
   const [manifest] = JSON.parse(result.stdout);
   const packaged = manifest.files.map((file) => file.path);
   const expected = filesUnder(path.join(repository, '.scaffold'))
-    .filter((name) => name !== 'metadata.md').map((name) => `.scaffold/${name}`).sort();
+    .map((name) => `.scaffold/${name}`).sort();
   assert.deepEqual(packaged.filter((name) => name.startsWith('.scaffold/')).sort(), expected);
   assert.equal(packaged.some((name) => /^(defaults|skills)\//.test(name)), false);
   assert.equal(fs.existsSync(path.join(repository, 'defaults')), false);
@@ -64,9 +64,11 @@ test('the actual package contains the current Harness and initializes independen
   for (const file of expected) {
     const source = fs.readFileSync(path.join(repository, file));
     assert.deepEqual(fs.readFileSync(path.join(packageRoot, file)), source, `packaged ${file}`);
-    assert.deepEqual(fs.readFileSync(path.join(target, file)), source, `initialized ${file}`);
+    if (file !== '.scaffold/agent-guide.md') {
+      assert.deepEqual(fs.readFileSync(path.join(target, file)), source, `initialized ${file}`);
+    }
   }
-  assert.match(fs.readFileSync(path.join(target, '.scaffold/metadata.md'), 'utf8'),
+  assert.match(fs.readFileSync(path.join(target, '.scaffold/agent-guide.md'), 'utf8'),
     new RegExp(`Last Reviewed Scaffold Version: ${packagedManifest.version.replaceAll('.', '\\.')}`));
   for (const host of ['.agents', '.claude']) {
     assert.equal(fs.realpathSync(path.join(target, host, 'skills/define-change')),
@@ -75,10 +77,10 @@ test('the actual package contains the current Harness and initializes independen
       path.join(target, '.scaffold/skills/migrate-references'));
   }
   assert.match(run('status', target), /Harness Structure: complete/);
-  assert.equal(run('update', '--diff', target).trim(), 'No Harness artifact differences.');
+  assert.match(run('diff', target), /Agent Skill Links: complete/);
   const guide = path.join(target, '.scaffold/agent-guide.md');
   fs.appendFileSync(guide, '\nProject-owned change.\n');
   const before = fs.readFileSync(guide);
-  assert.match(run('update', '--diff', target), /changed: agent-guide\.md/);
+  assert.match(run('diff', target), /changed: agent-guide\.md/);
   assert.deepEqual(fs.readFileSync(guide), before);
 });

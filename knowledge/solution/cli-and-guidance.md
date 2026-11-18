@@ -1,6 +1,6 @@
 # CLI and Guidance Baseline
 
-> Implementation context: [`src/cli.js`](../../src/cli.js), [`src/project.js`](../../src/project.js), and [`test/cli.test.js`](../../test/cli.test.js), inspected 2026-11-13. The source materializes project-local guidance and provides two-way update comparison using the single-source package layout in [One source for active and distributed Harness artifacts](default-artifacts.md#one-source-for-active-and-distributed-harness-artifacts). Extracted-package initialization and non-mutating comparison were verified on 2026-11-13.
+> Historical implementation evidence: [`src/cli.js`](../../src/cli.js), [`src/project.js`](../../src/project.js), and [`test/cli.test.js`](../../test/cli.test.js), inspected 2026-11-13. The source materializes project-local guidance and provides two-way update comparison using the single-source package layout in [One source for active and distributed Harness artifacts](default-artifacts.md#one-source-for-active-and-distributed-harness-artifacts). Extracted-package initialization and non-mutating comparison were verified on 2026-11-13. Those results predate the lifecycle-state, retry, discovery, and command changes defined below and do not verify those changes.
 
 ## Capabilities and Architecture
 
@@ -104,17 +104,18 @@ Validate CLI commands and target path arguments, then delegate lifecycle work.
 
 Realizes: [Harness lifecycle management](#harness-lifecycle-management), [Materialized Harness lifecycle management](#materialized-harness-lifecycle-management)
 
-Create infrastructure, maintain metadata, resolve artifacts, and format lifecycle results.
+Create infrastructure, record initialization completion only after successful work and verification, resolve local artifacts, inspect workflow discovery links, and format lifecycle results. Read lifecycle state from the bounded final section of the project-local agent guide; the CLI does not record update-review completion.
 
 Relationships:
 
-- Lifecycle evidence: [Project metadata](../../.scaffold/metadata.md).
+- Lifecycle representation: [Lifecycle state in the agent guide](#lifecycle-state-in-the-agent-guide).
 
 #### Components and Boundaries
 
 - **`bin/scaffold.js`** exposes the command-line entry point.
-- **`src/cli.js`** is assigned-to [Command dispatcher](#command-dispatcher) and exposes the `init`, `status`, and `update` command interface.
+- **`src/cli.js`** is assigned-to [Command dispatcher](#command-dispatcher) and exposes the `init`, `status`, and `diff` command interface.
 - **`src/project.js`** is assigned-to [Project lifecycle service](#project-lifecycle-service) and [Host-instruction reconciler](#host-instruction-reconciler). It owns local filesystem interactions within the target project.
+- **The existing agent host** executes adaptive candidate review, owner-directed adoption, contextual link repair, legacy-state migration, and final review-state recording. **`adopt-harness-update`** supplies instructions for that work; it is not the executing runtime. The agent invokes the read-only CLI `status` and `diff` interfaces for mechanical evidence and directly edits the bounded local guide state only after completing review and verification.
 - **Project-local Harness artifacts** expose the active Knowledge Model, Schema, categorized Rules, workflow Skills, model-invoked Skills, templates, and agent guide. The agent guide directs meaningful work to the other materialized local guidance. The installed package distributes candidate artifacts for initialization and comparison only; it is never a runtime fallback.
 
 <a id="scaffold-command-line-interface"></a>
@@ -125,13 +126,13 @@ Concept: Interface
 
 Exposed by `bin/scaffold.js` through `src/cli.js`.
 
-- `scaffold init [directory]` initializes Harness infrastructure and materializes the required active artifacts for the target repository.
-- `scaffold status [directory]` reports the project-local active artifacts, including the agent guide, structural completeness, and update-review state as distinct observations.
-- `scaffold update --diff [directory]` reports a two-way add/change/removal comparison between project-local active artifacts and the installed package candidate bundle, without edits or merge decisions.
-- `scaffold update [directory]` records completed owner-directed update review without changing project-local artifacts.
+- `scaffold init [directory]` initializes or resumes incomplete Harness infrastructure, fills missing artifacts while preserving existing content, establishes workflow discovery, and writes initialization completion only as its last successful filesystem operation.
+- `scaffold status [directory]` reports the project-local active artifacts, including the agent guide, structural completeness, lifecycle-state availability, update-review state, and workflow discovery integrity as distinct observations. Both `status` and `diff` can inspect a partial or legacy `.scaffold/` without requiring a completed new guide-state section or treating legacy metadata as runtime authority.
+- `scaffold diff [directory]` reports a two-way add/change/package-removal comparison between project-local active artifacts and the installed package candidate bundle, including the entire guide state, and separately reports local workflow discovery integrity. It makes no edits or merge decisions.
+- `scaffold update` and `scaffold update --diff` are removed, without compatibility aliases. Final update-review recording belongs to the agent guided by `adopt-harness-update`.
 - The former `scaffold id next` and `scaffold id check` commands are removed; `id` follows unknown-command handling under [Retire document-ID CLI commands](#retire-document-id-cli-commands).
 - `scaffold --help` and `scaffold --version` report usage and the running package version; an unknown command or more than one directory argument returns a nonzero exit status.
-- When existing `AGENTS.md` or `CLAUDE.md` lacks a managed Scaffold block, interactive execution may add or preview the block; non-interactive execution preserves the file and reports that integration remains incomplete.
+- When existing `AGENTS.md` or `CLAUDE.md` lacks a managed Scaffold block, interactive execution may add or preview the block; non-interactive execution preserves the file and reports that integration remains incomplete. Choosing to leave host-owned instructions unchanged is not itself an initialization filesystem failure.
 - A legacy `.scaffold/project-rules.md` is reported and ignored; it requires deliberate project migration.
 
 Relationships:
@@ -162,7 +163,7 @@ The entries in this section are Decisions; explicitly superseded entries remain 
 
 ### Project-local active Harness with package candidates
 
-Initialization materializes the complete active Harness in `.scaffold/`; ordinary operation resolves only those project-local artifacts. The package ships a starter/candidate bundle used to seed initialization and produce update diffs, but it never becomes a runtime fallback. Its source is the Scaffold repository's active `.scaffold/`, as defined by [One source for active and distributed Harness artifacts](default-artifacts.md#one-source-for-active-and-distributed-harness-artifacts); the package's `.scaffold/` is the copy source for target initialization and comparison, with local metadata excluded.
+Initialization materializes the complete active Harness in `.scaffold/`; ordinary operation resolves only those project-local artifacts. The package ships a starter/candidate bundle used to seed initialization and produce update diffs, but it never becomes a runtime fallback. Its source is the Scaffold repository's active `.scaffold/`, as defined by [One source for active and distributed Harness artifacts](default-artifacts.md#one-source-for-active-and-distributed-harness-artifacts); the package's `.scaffold/` is the copy source for target initialization and comparison, including the guide's lifecycle-state section as ordinary candidate text.
 
 Relationships:
 
@@ -173,7 +174,7 @@ Relationships:
 
 ### Materialized CLI initialization
 
-`init` creates `.scaffold/` metadata, materializes the active Harness artifacts, and establishes agent-discovery infrastructure. The agent-run initialization workflow then establishes only the project's external-facing foundation in the Schema-selected Project Context representation: project purpose, domain terms and glossary, goals, scope and exclusions, and material unknowns. Before recording that representation, it presents evidence-derived context to the maintainer for confirmation or correction when repository evidence sufficiently establishes it. If repository evidence is insufficient, it asks the maintainer directly without suggesting invented project-specific content and does not create the Project Context before receiving the needed context. Project Context is orientation only; it does not create a fourth Knowledge Model space or make a Problem document necessary merely to record a project goal. The workflow records evidence-backed code-style, build or compiler, formatting or linting, testing or quality-gate, and Git/pull-request/branching/release practices as Project Rules; it leaves a Rule undefined when no reliable evidence or maintainer input establishes the practice. Project Context may identify an absent practice only when that absence is material to orientation, and never serves as its authoritative procedure or configuration record. Requirements and acceptance scenarios, architecture, integrations and external contracts, security and operational constraints, and Harness customization remain discovery- or change-driven unless current evidence makes them necessary.
+`init` materializes or resumes the active Harness artifacts, establishes agent-discovery infrastructure, verifies required results, and only then records completion in the guide as its final operation. It fills missing children in existing artifact directories rather than skipping whole existing groups, preserves local content, and leaves failed or conflicting work retryable. Candidate lifecycle state copied from a package is not evidence that target initialization has completed; completion is written for the target only after successful verification. The agent-run initialization workflow then establishes only the project's external-facing foundation in the Schema-selected Project Context representation: project purpose, domain terms and glossary, goals, scope and exclusions, and material unknowns. Before recording that representation, it presents evidence-derived context to the maintainer for confirmation or correction when repository evidence sufficiently establishes it. If repository evidence is insufficient, it asks the maintainer directly without suggesting invented project-specific content and does not create the Project Context before receiving the needed context. Project Context is orientation only; it does not create a fourth Knowledge Model space or make a Problem document necessary merely to record a project goal. The workflow records evidence-backed code-style, build or compiler, formatting or linting, testing or quality-gate, and Git/pull-request/branching/release practices as Project Rules; it leaves a Rule undefined when no reliable evidence or maintainer input establishes the practice. Project Context may identify an absent practice only when that absence is material to orientation, and never serves as its authoritative procedure or configuration record. Requirements and acceptance scenarios, architecture, integrations and external contracts, security and operational constraints, and Harness customization remain discovery- or change-driven unless current evidence makes them necessary.
 
 Relationships:
 
@@ -192,7 +193,9 @@ A bounded `<!-- scaffold:start -->` / `<!-- scaffold:end -->` block permits Scaf
 
 ### Diff-led, agent-mediated updates
 
-The CLI produces only the current-project versus installed-package two-way diff and never merges artifacts or stores a baseline snapshot. The update-review Skill analyzes new capabilities and behavioral changes, discusses the project's actual needs with the owner, and records no artifact changes unless the owner decides to adopt, adapt, keep, retire, or defer them. `update` records the package version only after review.
+The CLI `diff` command produces the current-project versus installed-package two-way artifact diff and a separate observation of local workflow discovery integrity. It never merges artifacts, stores a baseline snapshot, or compares arbitrary `.agents/` or `.claude/` configuration against the package. The artifact comparison covers `agent-guide.md`, `knowledge-model.md`, `knowledge-schema.md`, and all ordinary files in `rules/`, `templates/`, and `skills/`; it includes the full guide state and does not generally scan other `.scaffold/` paths.
+
+The agent guided by the update-review Skill analyzes new capabilities and behavioral changes, discusses the project's actual needs with the owner, and changes artifacts only under the owner's adopt, adapt, keep, retire, or defer decisions. It preserves actual project lifecycle facts while adopting candidate guide content, resolves relevant discovery links against the adopted local Skills, verifies consistency, and directly updates the guide's final lifecycle-state section as the last phase. A copied package review record cannot substitute for this project-specific completion step. Removing the standalone `update` command makes this responsibility explicit; no deterministic command attests that adaptive review occurred.
 
 Relationships:
 
@@ -222,9 +225,27 @@ Status inventories the active project-local agent guide, Knowledge Model, Knowle
 
 ### Retire document-ID CLI commands
 
-The path-based representation in [Superseded: paths with stable numeric object anchors](knowledge-reference-lifecycle.md#superseded-paths-with-stable-numeric-object-anchors) removes the need for document-ID namespace inspection. Remove `id next` and `id check` from CLI dispatch, help, service exports, documentation, and required checks. An `id` invocation follows the ordinary unknown-command path and returns a nonzero exit status; it must not allocate or modify knowledge. Customized Schemas remain free to define identifiers but do not make the retired allocator a Scaffold obligation. Existing `init`, `status`, and `update` behavior remains unchanged.
+The path-based representation in [Superseded: paths with stable numeric object anchors](knowledge-reference-lifecycle.md#superseded-paths-with-stable-numeric-object-anchors) removes the need for document-ID namespace inspection. Remove `id next` and `id check` from CLI dispatch, help, service exports, documentation, and required checks. An `id` invocation follows the ordinary unknown-command path and returns a nonzero exit status; it must not allocate or modify knowledge. Customized Schemas remain free to define identifiers but do not make the retired allocator a Scaffold obligation. That document-ID retirement did not itself change lifecycle behavior; current lifecycle interfaces are defined by [Scaffold command-line interface](#scaffold-command-line-interface).
 
 CLI dispatch and service exports implement this retirement. It follows design reconciliation and precedes existing knowledge-format migration, as specified by [Design, implementation, then representation migration](knowledge-reference-lifecycle.md#design-implementation-then-representation-migration). [Removed ID commands are rejected](#removed-id-commands-are-rejected) retains the bounded verification expectation.
+
+<a id="lifecycle-state-in-the-agent-guide"></a>
+
+### Lifecycle state in the agent guide
+
+Realizes: [Project lifecycle service](#project-lifecycle-service).
+
+Store initialization and reviewed-version lifecycle information in one explicitly bounded final section of `.scaffold/agent-guide.md`, replacing `.scaffold/metadata.md`. This keeps the small lifecycle record with the guide already used by agents. Initialization writes target-specific completion as its final successful filesystem operation; update adoption records project-specific review completion through the Skill-guided agent's final phase. The state section is ordinary distributed and compared guide content: packaging and `diff` apply no special exclusion or normalization. Consequently, a guide-state difference can remain after a fully reviewed adoption, and copying candidate state cannot establish target completion.
+
+Legacy metadata is evidence for deliberate migration by the agent, not a runtime fallback or initialization gate. The agent assesses actual Harness and discovery consistency, preserves supported historical installation facts, writes the new local guide state, and removes the retired metadata file only after successful migration. Missing or incomplete guide state is reported explicitly rather than inferred from legacy file existence.
+
+<a id="workflow-discovery-against-local-skills"></a>
+
+### Workflow discovery against local Skills
+
+Realizes: [Project lifecycle service](#project-lifecycle-service), [Host-instruction reconciler](#host-instruction-reconciler).
+
+Derive expected discovery entries from local `.scaffold/skills/<name>/` directories containing both `SKILL.md` and `agents/openai.yaml`. Inspect `.agents/skills/<name>` and `.claude/skills/<name>` for links resolving to those same target-local directories. Report missing, broken, wrong-target and wrong-type entries and stale Scaffold links for retired local workflow Skills. Do not require package-candidate Skill names or treat unrelated host entries as Scaffold-owned. `status` and `diff` inspect without mutation; initialization creates missing links and can repair recognized legacy Scaffold targets, while conflicts remain visible and prevent successful initialization. The Skill-guided agent handles owner-directed adoption repairs, preserving unrelated host entries. Mechanical integrity results support, but do not replace, contextual adoption and semantic verification.
 
 ## Verification Items
 
@@ -242,7 +263,7 @@ Scope:
 
 Expected evidence:
 
-- `init` preserves the existing repository structure while materializing the required active Harness guidance.
+- `init` preserves existing project structure and content, fills missing children on retry, and records completion only after all required filesystem work and verification succeed; injected failures and unresolved conflicts leave retryable state without a new successful-completion record.
 
 <a id="managed-agent-integration-preserves-host-content"></a>
 
@@ -270,11 +291,11 @@ Verifies:
 
 Scope:
 
-- `status`, `update --diff`, and update-review attestation behavior.
+- `status`, `diff`, and agent-recorded update-review completion behavior.
 
 Expected evidence:
 
-- `status` reports review drift; `update --diff` reports only the two-way artifact differences and causes no edits; and `update` records attestation only after owner-directed review, without changing project-local artifacts.
+- `status` reports review drift and local discovery integrity; `diff` reports two-way artifact differences including guide state and separate discovery findings without edits; removed `update` invocations fail without writes; and a Skill-guided adoption scenario records project-specific review state only after owner-directed adoption and verification.
 
 <a id="legacy-update-review-attestation-remains-safe"></a>
 
@@ -286,11 +307,11 @@ Verifies:
 
 Scope:
 
-- `status` review-drift reporting and `update` review attestation for existing project-local replacements.
+- `status` review-drift reporting and Skill-guided migration of legacy lifecycle records for existing project-local replacements.
 
 Expected evidence:
 
-- review drift is visible, and recording a review does not overwrite project-local replacements.
+- review drift is visible; legacy metadata is not runtime authority or proof of successful initialization; and a Skill-guided migration preserves supported installation facts and project-local replacements, verifies actual project consistency, writes the guide state, and retires the legacy metadata file.
 
 <a id="retired-document-id-commands-remain-mechanical"></a>
 
@@ -381,3 +402,21 @@ Expected evidence:
 - help exposes lifecycle commands without advertising an ID allocator;
 - former `id next` and `id check` invocations return unknown-command failure without changing the target repository; and
 - ordinary lifecycle commands still operate without document-ID declarations.
+
+<a id="local-workflow-discovery-is-inspected-and-reconciled"></a>
+
+### Local workflow discovery is inspected and reconciled
+
+Verifies:
+
+- [Local workflow skills are discoverable without host overwrite](../problem/scaffold-product.md#local-workflow-skills-are-discoverable-without-host-overwrite).
+
+Scope:
+
+- deterministic local workflow discovery inspection in `status` and `diff`, initialization links, and the Skill-guided adoption repair boundary.
+
+Expected evidence:
+
+- inspection distinguishes missing, broken, wrong-target, wrong-type, and stale Scaffold links against local workflow Skills, including customized collections, without writes;
+- initialization creates target-local discovery and preserves conflicting or unrelated host entries; and
+- an agent adoption scenario uses actual CLI findings to resolve relevant links, verifies the result, and only then records project-specific completion. Inspection of Skill text alone does not demonstrate execution of this scenario.

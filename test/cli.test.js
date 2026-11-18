@@ -15,7 +15,9 @@ function temporaryDirectory() {
 }
 
 function run(...args) {
-  return spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+  const result = spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8' });
+  assert.ifError(result.error);
+  return result;
 }
 
 test('init creates Harness infrastructure, project-owned skills, and agent discovery links', () => {
@@ -23,7 +25,7 @@ test('init creates Harness infrastructure, project-owned skills, and agent disco
   const result = run('init', directory);
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /Materialized 6 Harness artifact groups/);
-  assert.ok(fs.readFileSync(path.join(directory, '.scaffold/metadata.md'), 'utf8').includes(`Scaffold Version: ${packageInfo.version}`));
+  assert.ok(fs.readFileSync(path.join(directory, '.scaffold/agent-guide.md'), 'utf8').includes(`Last Reviewed Scaffold Version: ${packageInfo.version}`));
   assert.equal(fs.existsSync(path.join(directory, 'knowledge/problem')), false);
   assert.ok(fs.existsSync(path.join(directory, '.scaffold/knowledge-schema.md')));
   assert.ok(fs.existsSync(path.join(directory, '.scaffold/templates/problem')));
@@ -46,15 +48,15 @@ test('init creates Harness infrastructure, project-owned skills, and agent disco
   }
 });
 
-test('init materializes the complete local Harness and update --diff is non-mutating', () => {
+test('init materializes the complete local Harness and diff is non-mutating', () => {
   const directory = temporaryDirectory();
   const initialized = run('init', directory);
   assert.equal(initialized.status, 0, initialized.stderr);
 
-  fs.appendFileSync(path.join(directory, '.scaffold/metadata.md'), '\nLocal metadata only.\n');
-  const unchanged = run('update', '--diff', directory);
+  const unchanged = run('diff', directory);
   assert.equal(unchanged.status, 0, unchanged.stderr);
-  assert.equal(unchanged.stdout.trim(), 'No Harness artifact differences.');
+  assert.match(unchanged.stdout, /Agent Skill Links: complete/);
+  assert.doesNotMatch(unchanged.stdout, /changed: (?!agent-guide\.md)/);
 
   for (const file of [
     'agent-guide.md',
@@ -72,7 +74,7 @@ test('init materializes the complete local Harness and update --diff is non-muta
   const model = path.join(directory, '.scaffold/knowledge-model.md');
   fs.appendFileSync(model, '\nProject addition.\n');
   const before = fs.readFileSync(model, 'utf8');
-  const diff = run('update', '--diff', directory);
+  const diff = run('diff', directory);
   assert.equal(diff.status, 0, diff.stderr);
   assert.match(diff.stdout, /changed: knowledge-model\.md/);
   assert.equal(fs.readFileSync(model, 'utf8'), before);
@@ -89,25 +91,34 @@ test('init preserves an existing project-owned skills directory', () => {
   assert.match(result.stdout, /preserved 1 existing groups/);
 });
 
-test('init preserves a conflicting agent skill entry', () => {
+test('init preserves a conflicting agent skill entry without recording completion', () => {
   const directory = temporaryDirectory();
   const destination = path.join(directory, '.agents/skills/define-change');
   fs.mkdirSync(destination, { recursive: true });
   const result = run('init', directory);
-  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.status, 1, result.stderr);
   assert.ok(fs.lstatSync(destination).isDirectory());
-  assert.match(result.stdout, /Existing agent-skill entries preserved: .agents[\\/]skills[\\/]define-change/);
+  assert.match(result.stdout, /wrong-type: .agents[\\/]skills[\\/]define-change/);
+  assert.doesNotMatch(fs.readFileSync(path.join(directory, '.scaffold/agent-guide.md'), 'utf8'), /^Initialization: complete$/m);
+  fs.rmdirSync(destination);
+  assert.equal(run('init', directory).status, 0);
+  assert.equal(run('init', directory).status, 1);
 });
 
-test('update records review without changing agent links', () => {
+test('removed update commands fail without changing the guide or agent links', () => {
   const directory = temporaryDirectory();
   run('init', directory);
-  const link = path.join(directory, '.agents/skills/define-change');
-  fs.unlinkSync(link);
-  fs.symlinkSync('../../.scaffold/skills/define-change', link, 'dir');
-  const result = run('update', directory);
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(fs.readlinkSync(link), '../../.scaffold/skills/define-change');
+  const guide = path.join(directory, '.scaffold/agent-guide.md');
+  const before = fs.readFileSync(guide);
+  for (const args of [['update', directory], ['update', '--diff', directory]]) {
+    const result = run(...args);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Unknown command: update/);
+    assert.deepEqual(fs.readFileSync(guide), before);
+  }
+  const help = run('--help');
+  assert.match(help.stdout, /scaffold diff/);
+  assert.doesNotMatch(help.stdout, /scaffold update/);
 });
 
 test('agent entry guidance is materialized locally', () => {
@@ -167,7 +178,7 @@ test('status inventories the complete local Harness independently of review curr
   fs.writeFileSync(path.join(root, 'skills'), 'wrong type');
   const incomplete = run('status', directory);
   assert.equal(incomplete.status, 0, incomplete.stderr);
-  assert.match(incomplete.stdout, /Update Review Status: current/);
+  assert.match(incomplete.stdout, /Update Review Status: unknown/);
   assert.match(incomplete.stdout, /Harness Structure: incomplete/);
   assert.match(incomplete.stdout, /Missing or incorrectly typed Harness entries: agent-guide.md, knowledge-model.md, rules\/, templates\/, skills\//);
   assert.doesNotMatch(incomplete.stdout, /Agent Guide:/);
@@ -289,17 +300,15 @@ test('status reports a native project-local skill replacement', () => {
   assert.match(result.stdout, /skills\/verify-change\/SKILL.md/);
 });
 
-test('update preserves project-local replacement content', () => {
+test('diff preserves project-local replacement content', () => {
   const directory = temporaryDirectory();
   run('init', directory);
   const override = path.join(directory, '.scaffold/knowledge-schema.md');
   fs.writeFileSync(override, '# Local Schema\n');
-  const result = run('update', directory);
+  const result = run('diff', directory);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(fs.readFileSync(override, 'utf8'), '# Local Schema\n');
-  assert.match(fs.readFileSync(path.join(directory, '.scaffold/metadata.md'), 'utf8'), /Last Updated:/);
-  assert.match(result.stdout, /attestation/);
-  assert.match(result.stdout, /does not copy, merge, delete/);
+  assert.match(result.stdout, /changed: knowledge-schema\.md/);
 });
 
 test('commands requiring initialization fail clearly', () => {

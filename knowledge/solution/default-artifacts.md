@@ -41,7 +41,7 @@ Relationships:
 
 #### Components and Boundaries
 
-- **The Scaffold repository's `.scaffold/`** is assigned-to [Candidate artifact stewardship](#candidate-artifact-stewardship). Its agent guide, Knowledge Model, Schema, categorized `rules/`, templates, and `skills/` are both the active Harness for developing Scaffold and the single maintained source of its distributed starter bundle. There are no separate root `defaults/` or `skills/` copies. The package includes these distributable artifacts and excludes this repository's local `metadata.md`.
+- **The Scaffold repository's `.scaffold/`** is assigned-to [Candidate artifact stewardship](#candidate-artifact-stewardship). Its agent guide, Knowledge Model, Schema, categorized `rules/`, templates, and `skills/` are both the active Harness for developing Scaffold and the single maintained source of its distributed starter bundle. There are no separate root `defaults/` or `skills/` copies. The package includes these distributable artifacts, including the lifecycle-state section at the end of the guide, without a special state exclusion.
 
 See Shared Architecture for component assignments and interaction boundaries.
 
@@ -105,7 +105,7 @@ Provide concise methods for collecting context, tracing change effects, implemen
 
 - **User-invoked workflow Skills in `.scaffold/skills/`** are assigned-to [Workflow-Skill sequencing](#workflow-skill-sequencing). Their `agents/openai.yaml` interfaces expose project-work lifecycle sequencing, including `reconstruct-project-knowledge` and `learn-from-finding`.
 - **Model-invoked Skills in `.scaffold/skills/`** are assigned-to [Reusable activity guidance](#reusable-activity-guidance). They omit an interface and supply reusable methods in the candidate bundle; initialization materializes them locally for active use.
-- The installed package distributes its bundled `.scaffold/` artifacts to other projects. Initialization copies them into the target project's own `.scaffold/` and creates target-specific metadata. That target-local Harness remains the sole active authority; the installed bundle remains only an initialization and update-review candidate for that project.
+- The installed package distributes its bundled `.scaffold/` artifacts to other projects. Initialization copies them into the target project's own `.scaffold/` and, only after successful initialization and verification, records target-specific lifecycle state at the end of its guide. That target-local Harness remains the sole active authority; the installed bundle remains only an initialization and update-review candidate for that project.
 
 ## Satisfies
 
@@ -177,7 +177,7 @@ Realizes: [Candidate artifact stewardship](#candidate-artifact-stewardship).
 
 Maintain the distributable Harness directly in this repository's `.scaffold/`, replacing the separate root `defaults/` and `skills/` copies. Coding agents otherwise have to distinguish the guidance to edit from an identical copy they must follow, creating wrong-location edits and synchronization work. One maintained file per artifact removes that distinction here; the same Skill, Rule, Model, Schema, Template, or guide is followed locally and shipped.
 
-The trade-off is deliberate coupling: changing distributed guidance changes this repository's active guidance immediately. The shared source must therefore remain suitable for distribution. Practices specific to developing Scaffold belong in repository instructions outside the distributed artifact set. Local metadata is excluded from distribution and artifact comparison; each target project owns its reviewed-version and installation state.
+The trade-off is deliberate coupling: changing distributed guidance changes this repository's active guidance immediately. The shared source must therefore remain suitable for distribution. Practices specific to developing Scaffold belong in repository instructions outside the distributed artifact set. Lifecycle state is kept in the final bounded section of the guide and is included in both distribution and artifact comparison. Each target project owns its reviewed-version and installation state: initialization replaces copied candidate state only on successful completion, and the agent guided by `adopt-harness-update` records actual project state as its final phase. See [Lifecycle state in the agent guide](cli-and-guidance.md#lifecycle-state-in-the-agent-guide).
 
 Initialization and update comparison read the package's `.scaffold/` artifact set. Other projects still receive independent local copies and retain deliberate customization and update adoption. Consolidation changes the source layout, not downstream runtime authority or update-merge behavior. Agent discovery continues linking workflow Skills from each project's `.scaffold/skills/`.
 
@@ -281,6 +281,6 @@ Scope:
 
 Expected evidence:
 
-- the archive contains the complete distributable Harness from `.scaffold/`, including workflow interfaces and model-invoked Skills, without root `defaults/` or `skills/` duplicates or this repository's `metadata.md`, and its manifest requires no self-dependency or repository-local archive;
-- initialization using the extracted package materializes the same artifacts in the target project's `.scaffold/`, generates target-specific metadata, and links workflow discovery to the target-local Skills; and
-- artifact comparison excludes local metadata and reports changes against the bundled Harness without modifying the target's guidance.
+- the archive contains the complete distributable Harness from `.scaffold/`, including workflow interfaces, model-invoked Skills, and the full guide lifecycle-state section without state filtering or root `defaults/` or `skills/` duplicates, and its manifest requires no self-dependency or repository-local archive;
+- initialization using the extracted package materializes the same guidance in the target project's `.scaffold/`, records target-specific state at the end of the guide only after successful completion, and links workflow discovery to the target-local Skills; and
+- the published guide retains its lifecycle-state section, and artifact comparison includes that section and reports changes against the bundled Harness without modifying the target's guidance.

@@ -74,7 +74,7 @@ The entries in this section are Decisions; explicitly superseded entries remain 
 
 Governance and Project Rules may be project-wide in scope without being loaded for every activity. Workflow Phase intent determines relevant categories; agents resolve applicability semantically rather than through a deterministic routing engine. The agent guide owns shared authority resolution and applicability discovery, applicable Project Rules own operational classification guidance, and `collect-context` owns reusable search guidance. Workflow and method Skills consume these policies while defining their own task-specific results. This allocation avoids competing policy copies and lets changes to Model/Schema authority or classification policy remain in their owning artifacts rather than requiring parallel edits to generic Skills.
 
-Lifecycle metadata is conditional evidence, not a prerequisite of context collection. The guide makes its relevance depend on missing lifecycle facts needed by the current task. This preserves access when lifecycle evidence matters without imposing a metadata read on unrelated searches.
+Lifecycle state is recorded in the final bounded section of the agent guide, as defined by [Lifecycle state in the agent guide](cli-and-guidance.md#lifecycle-state-in-the-agent-guide). Its interpretation remains task-dependent evidence, not a prerequisite of unrelated context collection. `status` provides mechanical lifecycle observations; a retired metadata file is not an additional runtime authority.
 
 <a id="verification-approach-and-item-separation"></a>
 
@@ -102,7 +102,7 @@ Expected evidence:
 - Agents can identify phase-relevant guidance without loading every Governance record or Rule.
 - A Skill-guided Phase scenario demonstrates that the caller supplies the evidence target and sufficiency criteria from Phase intent and relevance declarations, with authority constraints supplied by project guidance.
 - Context-collection scenarios return source-located observations separately from evidence-linked inferences, with rationale and material conditions, and identify limits and completion against the supplied criteria. Supported conclusions and unverified hypotheses remain distinguishable; insufficient evidence is reported without forcing a conclusion.
-- Context-collection scenarios distinguish an unrelated search from a task needing otherwise missing lifecycle facts: metadata is consulted only in the latter case. These scenarios demonstrate adaptive guidance use; instruction inspection alone does not demonstrate agent execution.
+- Context-collection scenarios distinguish an unrelated search from a task needing otherwise missing lifecycle facts: the guide lifecycle state is interpreted only as needed for the latter case, without requiring a separate metadata-file read. These scenarios demonstrate adaptive guidance use; instruction inspection alone does not demonstrate agent execution.
 
 Assumptions:
 

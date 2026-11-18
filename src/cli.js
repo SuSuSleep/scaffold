@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { initProject, inspectProject, updateDiff, updateProject } = require('./project');
+const { initProject, inspectProject, diffProject } = require('./project');
 const packageInfo = require('../package.json');
 
 const HELP = `Scaffold ${packageInfo.version}
@@ -10,11 +10,11 @@ const HELP = `Scaffold ${packageInfo.version}
 Usage:
   scaffold init [directory]     Initialize Scaffold in a repository
   scaffold status [directory]   Inspect effective artifacts and update-review state
-  scaffold update --diff [directory]  Compare local Harness artifacts with the installed package bundle
-  scaffold update [directory]   Record your attestation that update review is complete
+  scaffold diff [directory]     Compare local Harness artifacts and inspect agent skill links
 
 Scaffold materializes active Harness guidance in .scaffold/. The installed package
-is only an initialization and update candidate bundle; update never merges it automatically.`;
+is only an initialization and update candidate bundle. Use adopt-harness-update to
+review changes and record completion in the project-local agent guide.`;
 
 function decideHostIntegration(filename, proposed) {
   if (!process.stdin.isTTY || !process.stdout.isTTY) return 'leave';
@@ -42,15 +42,14 @@ async function run(args, { cwd = process.cwd(), output = console } = {}) {
     output.log(packageInfo.version);
     return 0;
   }
-  if (!['init', 'status', 'update'].includes(command)) {
+  if (!['init', 'status', 'diff'].includes(command)) {
     output.error(`Unknown command: ${command}`);
     output.error('Run "scaffold --help" for usage.');
     return 1;
   }
-  const diff = command === 'update' && rest[0] === '--diff';
-  const directoryArgument = diff ? rest[1] : rest[0];
-  if (rest.length > (diff ? 2 : 1) || (!diff && rest[0]?.startsWith('-')) || (diff && directoryArgument?.startsWith('-'))) {
-    output.error(`${command} accepts at most one directory path${command === 'update' ? ' (optionally after --diff)' : ''}.`);
+  const directoryArgument = rest[0];
+  if (rest.length > 1 || directoryArgument?.startsWith('-')) {
+    output.error(`${command} accepts at most one directory path.`);
     return 1;
   }
 
@@ -58,8 +57,7 @@ async function run(args, { cwd = process.cwd(), output = console } = {}) {
   const options = { directory, version: packageInfo.version, packageRoot: path.resolve(__dirname, '..'), decideHostIntegration };
   const result = command === 'init' ? initProject(options)
     : command === 'status' ? inspectProject(options)
-      : diff ? updateDiff(directory, options.packageRoot)
-        : updateProject(options);
+      : diffProject(directory, options.packageRoot);
 
   for (const line of result.lines) output.log(line);
   return result.ok ? 0 : 1;

@@ -11,7 +11,7 @@ Help the project owner deliberately decide which changes from the installed Scaf
 
 ## Entry Conditions
 
-- The running Scaffold version differs from the project's last reviewed version.
+- An installed Scaffold candidate needs review, or local lifecycle state or workflow discovery needs deliberate migration or repair.
 
 ## Phases
 
@@ -23,7 +23,9 @@ Identify the difference between the active project-local Harness and the install
 
 #### Required Outcome
 
-`scaffold update --diff` identifies added, changed, and package-removed candidate artifacts. The active local artifacts and the candidate versions are available for review; no artifact becomes active merely because it appears in the installed package.
+Run `scaffold status` and `scaffold diff`. The diff identifies added, changed, and package-removed candidate artifacts; both commands separately report workflow discovery integrity against local Skills. The active local artifacts and candidate versions are available for review; no artifact becomes active merely because it appears in the installed package. The entire guide, including its final lifecycle-state section, participates in comparison and distribution without filtering. Save the project's supported installation and review facts before adopting candidate guide content; candidate lifecycle values cannot establish this project's completion.
+
+When legacy `.scaffold/metadata.md` exists, inspect it as historical evidence only. Its existence does not prove successful initialization. Assess actual local structure, guidance, host integration, and discovery before migrating its supported facts. Missing guide state or a same-version comparison does not remove the need to inspect these conditions.
 
 #### Suggested Skills
 
@@ -62,7 +64,9 @@ Deliberately adapt project-owned artifacts where the review established a need.
 
 #### Required Outcome
 
-Only owner-approved decisions are applied. Record each artifact as `adopt`, `adapt`, `keep`, `retire`, or `defer`; do not perform an automatic content merge.
+Only owner-approved decisions are applied. Record each artifact as `adopt`, `adapt`, `keep`, `retire`, or `defer`; do not perform an automatic content merge. Preserve actual project lifecycle facts when adopting guide content; do not record the candidate's reviewed version as this project's completed review at this stage.
+
+Reconcile `.agents/skills/<name>` and `.claude/skills/<name>` against the adopted local `.scaffold/skills/<name>` directories that contain both `SKILL.md` and `agents/openai.yaml`. Create missing links, repair approved broken or wrong-target links, and retire approved stale Scaffold links. Inspect wrong-type or conflicting entries before changing them; preserve unrelated host entries and host-owned instructions. Report unresolved conflicts rather than silently overwriting them. Expected names come from local adopted workflows, not the candidate package's collection.
 
 ### Phase — Determine Migration Need
 
@@ -82,7 +86,7 @@ Confirm the selected project-local Harness remains coherent.
 
 #### Required Outcome
 
-Relevant local artifacts, project knowledge, and applicable constraints have been reviewed and no selected change remains unresolved.
+Relevant local artifacts, project knowledge, and applicable constraints have been reviewed and no selected change remains unresolved. Rerun `scaffold status` and `scaffold diff`, inspect missing, broken, wrong-target, wrong-type, and stale workflow links, and verify approved repairs against both hosts. Structural completeness, recorded review currency, host instruction integration, and discovery integrity are distinct observations. An expected project-state diff does not indicate an unfinished adoption. Unresolved required structure, discovery, migration, or adoption work prevents completion; explicitly report any owner-approved integration limitations.
 
 #### Suggested Skills
 
@@ -96,7 +100,20 @@ Record completion only after the update review lifecycle has closed.
 
 #### Required Outcome
 
-The running Scaffold version is eligible to be recorded as reviewed with `scaffold update`.
+Only after adoption, necessary migration, and verification are complete, the executing agent directly writes or replaces the single bounded final section in the project-local `.scaffold/agent-guide.md`:
+
+```markdown
+<!-- scaffold:state:start -->
+## Scaffold Project State
+
+Initialization: complete
+Last Reviewed Scaffold Version: <running Scaffold version>
+Installed At: <supported original installation time, or time initialization was verified complete if unknown>
+Last Updated: <current UTC ISO timestamp>
+<!-- scaffold:state:end -->
+```
+
+Keep this section at the end of the guide and preserve supported original installation facts. Record `Initialization: complete` only after actual initialization has been verified. For a legacy migration, retire `.scaffold/metadata.md` only after the migrated guide state has been successfully written and checked. The final review-state update belongs to this phase, not to a CLI attestation command: `scaffold update` has been removed. Do not omit the section from published artifacts or normalize it out of diffs. Show the owner the adopted decisions, verification results, actual local state, and any retained expected differences; a clean package diff is not required for completion.
 
 ## Required Outcomes
 

@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const METADATA_FILE = 'metadata.md';
+const PROJECT_STATE = /\n?<!-- scaffold:state:start -->[\s\S]*?<!-- scaffold:state:end -->\s*$/;
 const AGENT_FILES = ['AGENTS.md', 'CLAUDE.md'];
 const AGENT_SKILL_DIRECTORIES = ['.agents/skills', '.claude/skills'];
 const MANAGED_BLOCK = /<!-- scaffold:start -->[\s\S]*?<!-- scaffold:end -->/;
@@ -22,23 +22,25 @@ function scaffoldDirectory(directory) {
   return path.join(directory, '.scaffold');
 }
 
-function metadataPath(directory) {
-  return path.join(scaffoldDirectory(directory), METADATA_FILE);
+function guidePath(directory) {
+  return path.join(scaffoldDirectory(directory), 'agent-guide.md');
 }
 
 function timestamp() {
   return new Date().toISOString();
 }
 
-function metadata({ lastReviewedVersion, installedAt, updatedAt }) {
+function projectState({ lastReviewedVersion, installedAt }) {
   const lines = [
-    '# Scaffold Metadata',
+    '<!-- scaffold:state:start -->',
+    '## Scaffold Project State',
     '',
+    'Initialization: complete',
     `Last Reviewed Scaffold Version: ${lastReviewedVersion}`,
-    'Harness Artifacts: project-local',
     `Installed At: ${installedAt}`,
+    `Last Updated: ${installedAt}`,
+    '<!-- scaffold:state:end -->',
   ];
-  if (updatedAt) lines.push(`Last Updated: ${updatedAt}`);
   return `${lines.join('\n')}\n`;
 }
 
@@ -51,14 +53,15 @@ Read \`.scaffold/agent-guide.md\` before meaningful project work.
 `;
 }
 
-function readMetadata(directory) {
-  const file = metadataPath(directory);
-  if (!fs.existsSync(file)) return null;
-  const contents = fs.readFileSync(file, 'utf8');
-  const field = (name) => contents.match(new RegExp(`^${name}:\\s*(.+)$`, 'm'))?.[1];
+function readProjectState(directory) {
+  const file = guidePath(directory);
+  if (!isFile(file)) return null;
+  const contents = fs.readFileSync(file, 'utf8').match(PROJECT_STATE)?.[0];
+  if (!contents) return null;
+  const field = (name) => contents.match(new RegExp(`^${name}:[ \\t]*(.+)$`, 'm'))?.[1]?.trim();
   return {
-    contents,
-    lastReviewedVersion: field('Last Reviewed Scaffold Version') || field('Scaffold Version'),
+    complete: field('Initialization') === 'complete' && Boolean(field('Installed At')),
+    lastReviewedVersion: field('Last Reviewed Scaffold Version'),
     installedAt: field('Installed At'),
     updatedAt: field('Last Updated'),
   };
@@ -66,22 +69,41 @@ function readMetadata(directory) {
 
 function workflowSkillNames(skillsRoot) {
   return directoryEntries(skillsRoot, (entry) => entry.isDirectory()
-    && fs.existsSync(path.join(skillsRoot, entry.name, 'SKILL.md'))
-    && fs.existsSync(path.join(skillsRoot, entry.name, 'agents', 'openai.yaml'))).sort();
+    && isFile(path.join(skillsRoot, entry.name, 'SKILL.md'))
+    && isFile(path.join(skillsRoot, entry.name, 'agents', 'openai.yaml'))).sort();
 }
 
-function copyMissing(source, destination) {
-  if (fs.existsSync(destination)) return false;
-  fs.mkdirSync(path.dirname(destination), { recursive: true });
-  fs.cpSync(source, destination, { recursive: true });
-  return true;
+function entryAt(file) {
+  try { return fs.lstatSync(file); } catch (error) {
+    if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return null;
+    throw error;
+  }
+}
+
+function copyMissing(source, destination, isGuide = false) {
+  const sourceEntry = fs.statSync(source);
+  const existing = entryAt(destination);
+  if (existing && (existing.isSymbolicLink() || existing.isDirectory() !== sourceEntry.isDirectory()
+      || (!existing.isDirectory() && !existing.isFile()))) {
+    throw new Error(`Harness entry has an incompatible type; existing content preserved: ${destination}`);
+  }
+  if (sourceEntry.isDirectory()) {
+    fs.mkdirSync(destination, { recursive: true });
+    for (const name of fs.readdirSync(source)) copyMissing(path.join(source, name), path.join(destination, name));
+  } else if (!existing) {
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    // Imported package state must never mark a partially initialized target complete.
+    if (isGuide) fs.writeFileSync(destination, fs.readFileSync(source, 'utf8').replace(PROJECT_STATE, '').trimEnd() + '\n');
+    else fs.copyFileSync(source, destination, fs.constants.COPYFILE_EXCL);
+  }
+  return !existing;
 }
 
 function materializeHarness(directory, packageRoot) {
   const root = scaffoldDirectory(directory);
   const source = scaffoldDirectory(packageRoot);
   const entries = [...HARNESS_FILES, ...HARNESS_DIRECTORIES];
-  const created = entries.filter((name) => copyMissing(path.join(source, name), path.join(root, name)));
+  const created = entries.filter((name) => copyMissing(path.join(source, name), path.join(root, name), name === 'agent-guide.md'));
   return { created, preserved: entries.length - created.length };
 }
 
@@ -105,7 +127,8 @@ function synchronizeAgentSkills(directory) {
       }
       if (existing) {
         const existingTarget = existing.isSymbolicLink() ? fs.readlinkSync(destination) : null;
-        if (existingTarget === target) {
+        if (existingTarget !== null && isDirectory(destination)
+            && fs.realpathSync(destination) === fs.realpathSync(path.join(skillsRoot, name))) {
           linked.push(path.join(relativeDirectory, name));
         } else if (existingTarget === legacyTarget) {
           fs.unlinkSync(destination);
@@ -125,14 +148,12 @@ function synchronizeAgentSkills(directory) {
 
 function initProject({ directory, version, packageRoot, decideHostIntegration }) {
   const root = scaffoldDirectory(directory);
-  if (fs.existsSync(metadataPath(directory))) {
-    return { ok: false, lines: [`Scaffold is already initialized in ${directory}.`, 'Use "scaffold status" to inspect it or "scaffold update" to update its metadata.'] };
+  if (readProjectState(directory)?.complete) {
+    return { ok: false, lines: [`Scaffold is already initialized in ${directory}.`, 'Use "scaffold status" to inspect it or adopt-harness-update to review changes.'] };
   }
 
   fs.mkdirSync(directory, { recursive: true });
   fs.mkdirSync(root, { recursive: true });
-  const now = timestamp();
-  fs.writeFileSync(metadataPath(directory), metadata({ lastReviewedVersion: version, installedAt: now }), 'utf8');
   const harness = materializeHarness(directory, packageRoot);
   const agentSkills = synchronizeAgentSkills(directory);
   const preserved = [];
@@ -157,12 +178,30 @@ function initProject({ directory, version, packageRoot, decideHostIntegration })
   const integration = preserved.length
     ? `Existing agent instructions preserved: ${preserved.join(', ')}. Add the Scaffold guidance to them manually.`
     : 'Created AGENTS.md and CLAUDE.md to direct coding agents to the Scaffold guide.';
+  const issues = inspectAgentSkills(directory);
+  const missing = missingHarnessStructure(directory);
+  if (issues.length || missing.length) return { ok: false, lines: [
+    'Scaffold initialization is incomplete; existing content is preserved. Resolve the reported entries and retry scaffold init.',
+    ...missing.map((name) => `Missing or incorrectly typed Harness entry: ${name}`),
+    ...agentSkillLines(issues),
+    integration,
+  ] };
+  const guide = guidePath(directory);
+  const contents = fs.readFileSync(guide, 'utf8').replace(PROJECT_STATE, '').trimEnd();
+  const temporary = `${guide}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(temporary, `${contents}\n\n${projectState({ lastReviewedVersion: version, installedAt: timestamp() })}`, 'utf8');
+    fs.renameSync(temporary, guide);
+  } catch (error) {
+    if (fs.existsSync(temporary)) fs.unlinkSync(temporary);
+    throw error;
+  }
   return { ok: true, lines: [
     `Initialized Scaffold in ${directory}.`,
     `Materialized ${harness.created.length} Harness artifact groups in .scaffold/; preserved ${harness.preserved} existing groups.`,
     `Linked ${agentSkills.linked.length} user-invoked skills for Codex and Claude Code.${agentSkills.conflicts.length ? ` Existing agent-skill entries preserved: ${agentSkills.conflicts.join(', ')}.` : ''}`,
     'All active Harness guidance is project-local; the installed package remains an initialization and update candidate bundle.',
-    `Created ${path.relative(directory, root)}/metadata.md and materialized Harness guidance.`,
+    'Recorded initialization completion in .scaffold/agent-guide.md as the final step.',
     integration,
   ] };
 }
@@ -275,8 +314,57 @@ function projectArtifactFiles(directory) {
   return files;
 }
 
-function updateDiff(directory, packageRoot) {
-  if (!readMetadata(directory)) return { ok: false, lines: [`Scaffold is not initialized in ${directory}.`, 'Run "scaffold init" first.'] };
+function missingHarnessStructure(directory) {
+  const root = scaffoldDirectory(directory);
+  return [
+    ...HARNESS_FILES.filter((name) => !isFile(path.join(root, name))),
+    ...HARNESS_DIRECTORIES.filter((name) => !isDirectory(path.join(root, name))).map((name) => `${name}/`),
+  ];
+}
+
+function inspectAgentSkills(directory) {
+  const skillsRoot = path.join(scaffoldDirectory(directory), 'skills');
+  const expected = workflowSkillNames(skillsRoot);
+  const issues = [];
+  for (const host of AGENT_SKILL_DIRECTORIES) {
+    const hostRoot = path.join(directory, host);
+    if (entryAt(hostRoot) && !isDirectory(hostRoot)) {
+      issues.push(`wrong-type: ${host} (expected a directory)`);
+      continue;
+    }
+    for (const name of expected) {
+      const destination = path.join(hostRoot, name);
+      const relative = path.join(host, name);
+      const entry = entryAt(destination);
+      if (!entry) issues.push(`missing: ${relative}`);
+      else if (!entry.isSymbolicLink()) issues.push(`wrong-type: ${relative} (expected a symbolic link)`);
+      else if (!fs.existsSync(destination)) issues.push(`broken: ${relative} -> ${fs.readlinkSync(destination)}`);
+      else if (!isDirectory(destination)
+          || fs.realpathSync(destination) !== fs.realpathSync(path.join(skillsRoot, name))) {
+        issues.push(`wrong-target: ${relative} -> ${fs.readlinkSync(destination)}`);
+      }
+    }
+    if (!isDirectory(hostRoot)) continue;
+    for (const name of fs.readdirSync(hostRoot)) {
+      const destination = path.join(hostRoot, name);
+      if (expected.includes(name) || !entryAt(destination)?.isSymbolicLink()) continue;
+      const target = path.resolve(hostRoot, fs.readlinkSync(destination));
+      const scaffoldRoots = [skillsRoot, path.join(directory, 'skills')];
+      if (scaffoldRoots.some((root) => {
+        const relative = path.relative(root, target);
+        return relative && relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+      })) issues.push(`stale: ${path.join(host, name)} -> ${fs.readlinkSync(destination)}`);
+    }
+  }
+  return issues;
+}
+
+function agentSkillLines(issues) {
+  return [`Agent Skill Links: ${issues.length ? 'incomplete' : 'complete'}`, ...issues.map((issue) => `  ${issue}`)];
+}
+
+function diffProject(directory, packageRoot) {
+  if (!isDirectory(scaffoldDirectory(directory))) return { ok: false, lines: [`Scaffold is not initialized in ${directory}.`, 'Run "scaffold init" first.'] };
   const project = projectArtifactFiles(directory);
   const candidate = candidateFiles(packageRoot);
   const names = new Set([...project.keys(), ...candidate.keys()]);
@@ -285,20 +373,20 @@ function updateDiff(directory, packageRoot) {
     if (!candidate.has(name)) return [`package-removed: ${name}`];
     return fs.readFileSync(project.get(name), 'utf8') === fs.readFileSync(candidate.get(name), 'utf8') ? [] : [`changed: ${name}`];
   });
-  return { ok: true, lines: lines.length ? lines : ['No Harness artifact differences.'] };
+  return { ok: true, lines: [
+    ...(lines.length ? lines : ['No Harness artifact differences.']),
+    ...agentSkillLines(inspectAgentSkills(directory)),
+  ] };
 }
 
 function inspectProject({ directory, version, packageRoot }) {
-  const details = readMetadata(directory);
-  if (!details) return { ok: false, lines: [`Scaffold is not initialized in ${directory}.`, 'Run "scaffold init" first.'] };
+  if (!isDirectory(scaffoldDirectory(directory))) return { ok: false, lines: [`Scaffold is not initialized in ${directory}.`, 'Run "scaffold init" first.'] };
+  const details = readProjectState(directory);
   const artifacts = resolvedArtifacts(directory);
   const ruleSet = resolvedRules(directory);
-  const reviewRequired = details.lastReviewedVersion !== version;
+  const reviewRequired = details?.lastReviewedVersion !== version;
   const root = scaffoldDirectory(directory);
-  const missingStructure = [
-    ...HARNESS_FILES.filter((name) => !isFile(path.join(root, name))),
-    ...HARNESS_DIRECTORIES.filter((name) => !isDirectory(path.join(root, name))).map((name) => `${name}/`),
-  ];
+  const missingStructure = missingHarnessStructure(directory);
   const artifactLines = [
     ...artifacts.flatMap((artifact) => [artifact.label, `  source: ${artifact.source}`, `  path: ${artifact.path}`]),
     'Project Rules:',
@@ -311,32 +399,24 @@ function inspectProject({ directory, version, packageRoot }) {
   return { ok: true, lines: [
     `Scaffold project: ${directory}`,
     `Installed Scaffold Version: ${version}`,
-    `Project Harness Version: ${details.lastReviewedVersion || 'unknown'}`,
-    `Update Review Status: ${reviewRequired ? 'required' : 'current'}`,
+    `Initialization Status: ${details?.complete ? 'complete' : 'incomplete or unrecorded'}`,
+    `Project Harness Version: ${details?.lastReviewedVersion || 'unknown'}`,
+    `Update Review Status: ${!details?.lastReviewedVersion ? 'unknown' : reviewRequired ? 'required' : 'current'}`,
     `Harness Structure: ${missingStructure.length ? 'incomplete' : 'complete'}`,
     ...(missingStructure.length ? [`Missing or incorrectly typed Harness entries: ${missingStructure.join(', ')}`] : []),
     `Package Candidate Root: ${packageRoot}`,
     ...artifactLines,
     'Agent Integration:',
-    ...AGENT_FILES.map((filename) => `  ${filename}: ${fs.existsSync(path.join(directory, filename)) && MANAGED_BLOCK.test(fs.readFileSync(path.join(directory, filename), 'utf8')) ? 'configured' : 'integration required'}`),
+    ...AGENT_FILES.map((filename) => `  ${filename}: ${isFile(path.join(directory, filename)) && MANAGED_BLOCK.test(fs.readFileSync(path.join(directory, filename), 'utf8')) ? 'configured' : 'integration required'}`),
+    ...agentSkillLines(inspectAgentSkills(directory)),
     `Active Harness Artifacts: ${[...projectArtifactFiles(directory).keys()].sort().join(', ') || 'none'}`,
     `Project-local Rules: ${ruleSet.rules.length ? ruleSet.rules.map((rule) => path.relative(scaffoldDirectory(directory), rule.path)).join(', ') : 'none'}`,
     ...(fs.existsSync(ruleSet.legacy) ? [`Legacy monolithic Project Rules require deliberate migration and are ignored: ${ruleSet.legacy}`] : []),
     ...ruleSet.invalid.map((rule) => `Invalid Project Rule identity (expected a dotted identity in the H1 heading): ${rule.path}`),
     ...ruleSet.duplicates.map((duplicate) => `Duplicate project Project Rule identity ${duplicate.identity}: ${duplicate.paths.join(', ')}`),
-    ...(reviewRequired ? ['Run "scaffold update --diff", review the candidate changes with adopt-harness-update, then use "scaffold update" to record completion.'] : []),
+    ...(fs.existsSync(path.join(root, 'metadata.md')) ? ['Legacy .scaffold/metadata.md is not active lifecycle state; use adopt-harness-update for deliberate migration.'] : []),
+    ...(reviewRequired ? ['Run "scaffold diff" and review the candidate changes with adopt-harness-update; its final step records completion in the local agent guide.'] : []),
   ] };
 }
 
-function updateProject({ directory, version }) {
-  const details = readMetadata(directory);
-  if (!details) return { ok: false, lines: [`Scaffold is not initialized in ${directory}.`, 'Run "scaffold init" first.'] };
-  const now = timestamp();
-  fs.writeFileSync(metadataPath(directory), metadata({ lastReviewedVersion: version, installedAt: details.installedAt || now, updatedAt: now }), 'utf8');
-  return { ok: true, lines: [
-    `Recorded your attestation that Scaffold version ${version} has been reviewed.`,
-    'This command records review completion only; it does not copy, merge, delete, or otherwise change Harness artifacts.',
-  ] };
-}
-
-module.exports = { initProject, inspectProject, updateDiff, updateProject };
+module.exports = { initProject, inspectProject, diffProject };

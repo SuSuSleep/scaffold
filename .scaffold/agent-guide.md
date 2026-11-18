@@ -3,7 +3,7 @@
 ## Start Every Meaningful Request Here
 
 1. Read the current user request and inspect the repository context.
-2. Use `scaffold status` when active artifact locations, Harness structure, or update-review state are needed. Read `.scaffold/metadata.md` only when the task needs recorded lifecycle information, such as installation or update timestamps, that is not already available in inspected evidence.
+2. Use `scaffold status` when active artifact locations, Harness structure, workflow discovery links, or update-review state are needed. Lifecycle state lives in the bounded final `Scaffold Project State` section of this guide. Use `scaffold diff` to compare local artifacts with the installed candidate bundle, including the entire guide, and inspect local workflow links. `adopt-harness-update` guides deliberate adoption and directly records actual project review state as its final step. A package's state is candidate text, not proof of this project's initialization or review. Legacy `.scaffold/metadata.md` is migration evidence only, never active lifecycle state.
 3. Resolve the active Knowledge Model from `.scaffold/knowledge-model.md`. Read that active Model before materially interpreting, creating, updating, or reviewing Project Knowledge.
 4. Resolve every active Scaffold artifact from `.scaffold/`: Knowledge Model, Knowledge Schema, Skills, Templates, and Project Rules are project-local runtime authority. The installed package is a candidate bundle for initialization and deliberate update review, never a runtime fallback. Template availability does not make it applicable; the active Knowledge Schema selects applicable template types.
 5. Resolve the active Knowledge Schema before materially interpreting, creating, updating, or reviewing Project Knowledge. Apply each authority within its domain: active Knowledge Model for semantic meaning, active Knowledge Schema for representation, applicable Template for starting structure and local completion instructions, and existing Project Knowledge for local coherence. Do not infer semantic meaning solely from template headings or resolve cross-authority inconsistency through an invented global precedence rule. A purely mechanical repository operation need not load the Schema.
@@ -65,3 +65,12 @@ Use relative Markdown links from the referring file for cross-document relations
 Treat title changes as locator changes: regenerate anchors and repair affected references. Search existing subjects before creation and reconcile parallel path, title, or normalized-fragment collisions. The same title in different files is allowed; distinct titles or paths do not establish different meaning. Neither a locator nor a clean Git merge establishes semantic identity.
 
 Use `migrate-references` for reference repair and document or object conflicts. It delegates read-only per-context assessment with source-version or occurrence provenance to subagents and returns a proposal for independent reconciliation; a workflow does not invoke another workflow. Distinguish locator collisions, equivalent meaning, and contradictory claims. Use evidence-backed descriptive disambiguation or consolidation, and seek owner direction through reconciliation when meaning or referring intent remains materially uncertain. Recheck source and target content before applying mappings. Repair incoming, same-document, and outgoing relative references; retain no old numeric/title aliases, superseded files, or redirect stubs. Report external-reference and search limits. Semantic review remains agent-mediated.
+
+<!-- scaffold:state:start -->
+## Scaffold Project State
+
+Initialization: complete
+Last Reviewed Scaffold Version: 0.3.5
+Installed At: 2026-09-07T18:49:32.882Z
+Last Updated: 2026-11-18T14:47:49.445Z
+<!-- scaffold:state:end -->
