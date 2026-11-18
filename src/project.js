@@ -146,7 +146,7 @@ function synchronizeAgentSkills(directory) {
   return { linked, conflicts };
 }
 
-function initProject({ directory, version, packageRoot, decideHostIntegration }) {
+async function initProject({ directory, version, packageRoot, decideHostIntegration }) {
   const root = scaffoldDirectory(directory);
   if (readProjectState(directory)?.complete) {
     return { ok: false, lines: [`Scaffold is already initialized in ${directory}.`, 'Use "scaffold status" to inspect it or adopt-harness-update to review changes.'] };
@@ -164,7 +164,7 @@ function initProject({ directory, version, packageRoot, decideHostIntegration })
       if (MANAGED_BLOCK.test(contents)) {
         fs.writeFileSync(destination, contents.replace(MANAGED_BLOCK, agentInstruction().match(MANAGED_BLOCK)[0]), 'utf8');
       } else {
-        const decision = decideHostIntegration?.(filename, agentInstruction()) || 'leave';
+        const decision = await decideHostIntegration?.(filename, agentInstruction()) || 'leave';
         if (decision === 'add') {
           fs.writeFileSync(destination, `${contents}${contents.endsWith('\n') ? '\n' : '\n\n'}${agentInstruction()}`, 'utf8');
         } else {

@@ -1,6 +1,6 @@
 'use strict';
 
-const fs = require('node:fs');
+const readline = require('node:readline');
 const path = require('node:path');
 const { initProject, inspectProject, diffProject } = require('./project');
 const packageInfo = require('../package.json');
@@ -16,20 +16,24 @@ Scaffold materializes active Harness guidance in .scaffold/. The installed packa
 is only an initialization and update candidate bundle. Use adopt-harness-update to
 review changes and record completion in the project-local agent guide.`;
 
-function decideHostIntegration(filename, proposed) {
-  if (!process.stdin.isTTY || !process.stdout.isTTY) return 'leave';
-  const readAnswer = () => {
-    const buffer = Buffer.alloc(1024);
-    const bytes = fs.readSync(0, buffer, 0, buffer.length, null);
-    return buffer.subarray(0, bytes).toString('utf8').trim().toLowerCase();
+async function decideHostIntegration(filename, proposed, { input = process.stdin, output = process.stdout } = {}) {
+  if (!input.isTTY || !output.isTTY || input.readableEnded || input.destroyed) return 'leave';
+  const reader = readline.createInterface({ input, terminal: false });
+  const answers = reader[Symbol.asyncIterator]();
+  const readAnswer = async (prompt) => {
+    output.write(prompt);
+    const { value, done } = await answers.next();
+    return done ? '' : value.trim().toLowerCase();
   };
-  process.stdout.write(`\n${filename} is host-owned and has no Scaffold block.\n[a]dd Scaffold instruction, [l]eave unchanged, or [s]how proposed change: `);
-  let answer = readAnswer();
-  if (answer === 's' || answer === 'show') {
-    process.stdout.write(`\n${proposed}\nChoose [a]dd or [l]eave unchanged: `);
-    answer = readAnswer();
+  try {
+    let answer = await readAnswer(`\n${filename} is host-owned and has no Scaffold block.\n[a]dd Scaffold instruction, [l]eave unchanged, or [s]how proposed change: `);
+    if (answer === 's' || answer === 'show') {
+      answer = await readAnswer(`\n${proposed}\nChoose [a]dd or [l]eave unchanged: `);
+    }
+    return answer === 'a' || answer === 'add' ? 'add' : 'leave';
+  } finally {
+    reader.close();
   }
-  return answer === 'a' || answer === 'add' ? 'add' : 'leave';
 }
 
 async function run(args, { cwd = process.cwd(), output = console } = {}) {
@@ -55,7 +59,7 @@ async function run(args, { cwd = process.cwd(), output = console } = {}) {
 
   const directory = path.resolve(cwd, directoryArgument || '.');
   const options = { directory, version: packageInfo.version, packageRoot: path.resolve(__dirname, '..'), decideHostIntegration };
-  const result = command === 'init' ? initProject(options)
+  const result = command === 'init' ? await initProject(options)
     : command === 'status' ? inspectProject(options)
       : diffProject(directory, options.packageRoot);
 
@@ -63,4 +67,4 @@ async function run(args, { cwd = process.cwd(), output = console } = {}) {
   return result.ok ? 0 : 1;
 }
 
-module.exports = { HELP, run };
+module.exports = { HELP, run, decideHostIntegration };

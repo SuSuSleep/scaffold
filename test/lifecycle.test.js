@@ -34,7 +34,7 @@ function snapshot(directory) {
   });
 }
 
-test('failed initialization clears imported completion and resumes missing children without overwriting local content', (t) => {
+test('failed initialization clears imported completion and resumes missing children without overwriting local content', async (t) => {
   const directory = fixture(t);
   const source = fixture(t);
   fs.cpSync(path.join(repository, '.scaffold'), path.join(source, '.scaffold'), { recursive: true });
@@ -49,31 +49,31 @@ test('failed initialization clears imported completion and resumes missing child
     if (++calls === 2) throw new Error('injected link failure');
     return original(...args);
   };
-  try { assert.throws(() => initProject(options), /injected link failure/); }
+  try { await assert.rejects(() => initProject(options), /injected link failure/); }
   finally { fs.symlinkSync = original; }
   assert.doesNotMatch(fs.readFileSync(guide(directory), 'utf8'), /^Initialization: complete$/m);
   assert.match(run(directory, 'status').stdout, /Initialization Status: incomplete or unrecorded/);
   assert.equal(fs.existsSync(path.join(directory, '.scaffold/metadata.md')), false);
   fs.unlinkSync(path.join(directory, '.scaffold/skills/define-change/agents/openai.yaml'));
-  assert.equal(initProject(options).ok, true);
+  assert.equal((await initProject(options)).ok, true);
   assert.equal(fs.readFileSync(custom, 'utf8'), '# Preserve custom content\n');
   assert.ok(fs.existsSync(path.join(directory, '.scaffold/skills/define-change/agents/openai.yaml')));
   const content = fs.readFileSync(guide(directory), 'utf8');
   assert.match(content, /^Initialization: complete$/m);
   assert.match(content, new RegExp(`Last Reviewed Scaffold Version: ${packageInfo.version.replaceAll('.', '\\.')}`));
   assert.doesNotMatch(content, /Installed At: imported/);
-  assert.equal(initProject(options).ok, false);
+  assert.equal((await initProject(options)).ok, false);
 });
 
-test('a failed final state commit leaves initialization retryable', (t) => {
+test('a failed final state commit leaves initialization retryable', async (t) => {
   const directory = fixture(t);
   const options = { directory, packageRoot: repository, version: packageInfo.version };
   const original = fs.renameSync;
   fs.renameSync = () => { throw new Error('injected final commit failure'); };
-  try { assert.throws(() => initProject(options), /injected final commit failure/); }
+  try { await assert.rejects(() => initProject(options), /injected final commit failure/); }
   finally { fs.renameSync = original; }
   assert.doesNotMatch(fs.readFileSync(guide(directory), 'utf8'), /^Initialization: complete$/m);
-  assert.equal(initProject(options).ok, true);
+  assert.equal((await initProject(options)).ok, true);
   assert.deepEqual(fs.readdirSync(path.dirname(guide(directory))).filter((name) => name.endsWith('.tmp')), []);
 });
 
