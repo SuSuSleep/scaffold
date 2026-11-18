@@ -22,9 +22,11 @@ Interaction context:
 
 ### Incremental brownfield reconstruction
 
-The Harness must support incremental reconstruction of durable project knowledge from an existing repository without treating implementation as unquestionable project intent.
+The Harness must support incremental reconstruction of durable project knowledge from an existing repository without treating implementation as unquestionable project intent. Reconstruction must compare the available documentation by meaning with the active Schema and applicable Templates, distinguish equivalent content in a different representation from genuine knowledge gaps, and recover evidence-supported content before asking the user. A missing heading alone does not establish missing knowledge or authorize inventing an obligation.
 
 Reconstruction must preserve established stakeholder terminology, including terms that originated in implementation, while distinguishing its agreed domain meaning from internal identifiers and representations. Shared usage alone must not make the current enum, field, complete state set, or transitions an intended business obligation. Where domain meaning or intended behavior lacks sufficient evidence, that uncertainty remains Inferred or Unknown; retaining or renaming a term does not resolve it. Classification follows [Operational knowledge-space partitioning](knowledge-authority-and-customization.md#operational-knowledge-space-partitioning).
+
+Within the requested scope, reconstruction must finish independently supportable work before consolidating material questions for the user. It must identify which unresolved answers block which work, avoid dependent inferences, edits, or next-level questions until those answers arrive, and continue unrelated evidence collection. Supported inferences retain explicit evidence and confidence limits; they are not accepted truth. When unresolved scope or authority leaves no independent work possible, the current question set is ready for clarification. Reconstruction supplies a proposed normal-knowledge delta and question/dependency handoff rather than accepting knowledge itself; subsequent acceptance follows [Independently reconciled Project Knowledge](change-lifecycle-and-reconciliation.md#independently-reconciled-project-knowledge).
 
 Relationships:
 
@@ -76,8 +78,11 @@ When:
 Then:
 
 - it distinguishes accepted, Inferred, and Unknown conclusions without treating implementation as unquestionable intent;
-- it retains established stakeholder terms and their agreed meanings without requiring the current internal spelling, representation, complete enum, or transitions solely because code or shared usage contains them; and
-- it leaves unsupported domain meanings or lifecycle obligations Inferred or Unknown instead of treating familiar names as evidence of accepted intent.
+- it retains established stakeholder terms and their agreed meanings without requiring the current internal spelling, representation, complete enum, or transitions solely because code or shared usage contains them;
+- it leaves unsupported domain meanings or lifecycle obligations Inferred or Unknown instead of treating familiar names as evidence of accepted intent;
+- it maps equivalent old-document content to the active Schema and applicable Templates, distinguishes structural differences from genuine gaps, and searches relevant evidence before identifying content as unrecoverable;
+- it completes independently supported reconstruction and collects unresolved decisions before asking the user, while keeping work dependent on unanswered questions pending; and
+- its handoff distinguishes supported proposed content, evidence-backed inference, unknowns, completed independent work, and currently answerable questions with evidence, alternatives and effects, and blocked dependencies. Normal Project Knowledge is not written or accepted by reconstruction itself.
 
 <a id="findings-become-durable-knowledge-only-with-justified-scope"></a>
 

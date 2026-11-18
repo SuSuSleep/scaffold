@@ -7,7 +7,7 @@ Scaffold must establish an acceptance-first lifecycle for meaningful changes and
 Interaction context:
 
 - A meaningful change is defined, reviewed for acceptance, and routed to downstream work.
-- A proposed Project Knowledge delta is reconciled against its accepted Git baseline through distinct writer/reviewer iterations, with immediate user clarification of unresolved conflicts or material ambiguities.
+- A proposed Project Knowledge delta is reconciled against its accepted Git baseline through distinct writer/reviewer iterations, with consolidated user clarification after independent work is completed and dependent work is held for actual answers.
 
 ## Actors and Goals
 
@@ -33,7 +33,7 @@ Relationships:
 
 ### Independently reconciled Project Knowledge
 
-The Harness must support Git-backed, iterative reconciliation of a Project Knowledge change. A fresh writer execution may update candidate knowledge, and a distinct fresh reviewer execution must inspect the resulting repository state before reconciliation can complete. When a reviewer reports a conflict or material ambiguity that authoritative evidence cannot resolve, the Harness must immediately ask the user to choose how to resolve it, with evidence, viable selectable alternatives and effects, and the affected candidate knowledge. Candidate knowledge becomes accepted automatically after a clean independent review.
+The Harness must support Git-backed, iterative reconciliation of a Project Knowledge change. A fresh writer execution may update candidate knowledge, and a distinct fresh reviewer execution must inspect the resulting repository state before reconciliation can complete. When authoritative evidence cannot resolve a conflict or material ambiguity, the Harness must collect the needed user decisions and complete all remaining independent analysis, candidate updates, and review within the requested scope before presenting a consolidated question list. Each question must identify the evidence, viable selectable alternatives and effects, affected candidate knowledge, and work blocked by its answer. An unanswered question must not be treated as an assumed answer or used to extend dependent reasoning, edits, or follow-up questions. When no independent work remains, clarification is due; the Harness must not indefinitely postpone it. Candidate knowledge becomes accepted automatically after a clean independent review.
 
 Relationships:
 
@@ -83,7 +83,8 @@ Then:
 
 - each writer and reviewer uses a distinct fresh subagent context;
 - the reviewer inspects the candidate knowledge diff and current repository state without modifying reviewed Project Knowledge;
-- unresolved findings remain non-accepted and, when they require user direction, immediately prompt the user with the evidence, viable selectable alternatives and effects, and affected candidate knowledge;
-- a user clarification refreshes context and repeats the loop with fresh writer and reviewer contexts;
+- unresolved findings remain non-accepted; the agent completes independent work and collects all independently assessable findings before presenting currently answerable user decisions together with evidence, viable selectable alternatives and effects, affected candidate knowledge, and blocked work;
+- unanswered prerequisites block dependent reasoning, edits, and follow-up questions without blocking unrelated work; the agent preserves the unresolved baseline content or explicit candidate uncertainty instead of inventing an answer;
+- a user clarification refreshes context and repeats the loop with fresh writer and reviewer contexts; partial answers release only the portions whose prerequisites are now settled, while silence, elapsed time, or a suggested default does not supply an answer;
 - a clean review automatically accepts the candidate; and
 - completion shows the changed Project Knowledge records and a concise semantic delta.

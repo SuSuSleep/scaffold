@@ -8,7 +8,7 @@
 
 ### Accepted-change lifecycle management
 
-Guide meaningful work from project initialization through change definition, iterative Project Knowledge reconciliation, immediate conflict clarification when needed, automatic acceptance after clean independent review, appropriate downstream routing, implementation, verification, knowledge update, artifact evolution, and explicit migration when ordinary replacement is insufficient.
+Guide meaningful work from project initialization through change definition, iterative Project Knowledge reconciliation, consolidated conflict clarification after independent work, automatic acceptance after clean independent review, appropriate downstream routing, implementation, verification, knowledge update, artifact evolution, and explicit migration when ordinary replacement is insufficient.
 
 Relationships:
 
@@ -37,7 +37,7 @@ Relationships:
 
 Realizes: [Accepted-change lifecycle management](#accepted-change-lifecycle-management)
 
-Require `reconcile-project-change` to obtain a clean independent review of candidate Project Knowledge, immediately seek user direction for unresolved conflicts or material ambiguities, and route a clean candidate to acceptance and implementation when applicable. A writer cannot accept its own change and a reviewer cannot modify the candidate it reviews.
+Require `reconcile-project-change` to obtain a clean independent review of candidate Project Knowledge, collect unresolved conflicts or material ambiguities for consolidated user direction after independent work, holding dependent work for actual answers, and route a clean candidate to acceptance and implementation when applicable. A writer cannot accept its own change and a reviewer cannot modify the candidate it reviews.
 
 #### Components and Boundaries
 
@@ -115,7 +115,7 @@ Relationships:
 
 #### Components and Boundaries
 
-- **Project-local workflow Skills in `.scaffold/skills/`** are assigned-to [Workflow lifecycle definition](#workflow-lifecycle-definition), [Acceptance-gate enforcement](#acceptance-gate-enforcement), and [Candidate-state boundary](#candidate-state-boundary). Their user interfaces define the normal Project Knowledge path: define, reconcile candidate knowledge, immediately clarify unresolved conflicts with the user, automatically accept a clean candidate, and implement when needed, as well as specialized work categories. The update-review workflow examines the two-way package candidate diff, explains additions and behavioral changes, and discusses material adoption choices with the project owner.
+- **Project-local workflow Skills in `.scaffold/skills/`** are assigned-to [Workflow lifecycle definition](#workflow-lifecycle-definition), [Acceptance-gate enforcement](#acceptance-gate-enforcement), and [Candidate-state boundary](#candidate-state-boundary). Their user interfaces define the normal Project Knowledge path: define, reconcile candidate knowledge, complete independent work and consolidate unresolved decisions for the user without assuming answers, automatically accept a clean candidate, and implement when needed, as well as specialized work categories. The update-review workflow examines the two-way package candidate diff, explains additions and behavioral changes, and discusses material adoption choices with the project owner.
 - **`.scaffold/skills/collect-context/`**, **`.scaffold/skills/analyze-change-impact/`**, **`.scaffold/skills/analyze-rule-conflicts/`**, **`.scaffold/skills/implement-with-tdd/`**, and **`.scaffold/skills/verify-change/`** are project-local model-invoked Skills assigned-to [Reusable method guidance](#reusable-method-guidance). The installed package supplies corresponding candidate Skills only for initialization and update review.
 - **The project-local agent guide** owns the shared convention for loading named internal Skills and supplying Scaffold policy to their callers. Workflow and tactical Skills depend on that convention rather than maintaining separate copies.
 - A workflow Skill may use a model-invoked Skill, but a phase is complete when its required outcome is achieved. Project Rules may require a method, such as TDD, without changing the workflow Skill.
@@ -146,13 +146,13 @@ Returning an inference from context collection does not accept it as Project Kno
 
 ### Git-backed candidate knowledge and independent reconciliation
 
-For Project Knowledge, reconciliation records a Git baseline that represents the accepted state and reviews the candidate Project-Knowledge diff against that baseline. Every writer and reviewer iteration uses a fresh subagent context; the two roles must be distinct. “Fresh” means the cleanest available context: the agent independently reads the current repository and receives findings as evidence, not the previous agent’s confidence. A reviewer-discovered conflict or material ambiguity, including one missed in an earlier phase, makes the candidate `NOT ACCEPTABLE` until authoritative evidence resolves it or the user provides direction. When user direction is needed, the agent immediately asks how to resolve the matter, identifying the conflict and evidence, viable selectable alternatives and their effects, and affected candidate knowledge. The answer refreshes reconciliation context and begins a fresh writer/reviewer iteration. Blocking conflicts and unresolved ambiguities remain non-accepted. A clean independent review automatically accepts the candidate; `REVIEW_UNAVAILABLE` remains an operational result rather than an acceptance state. On completion, the workflow shows the changed Project Knowledge records and a concise semantic delta, while Git remains available for detailed inspection.
+For Project Knowledge, reconciliation records a Git baseline that represents the accepted state and reviews the candidate Project-Knowledge diff against that baseline. Every writer and reviewer iteration uses a fresh subagent context; the two roles must be distinct. “Fresh” means the cleanest available context: the agent independently reads the current repository and receives findings as evidence, not the previous agent’s confidence. A reviewer-discovered conflict or material ambiguity, including one missed in an earlier phase, makes the candidate `NOT ACCEPTABLE` until authoritative evidence resolves it or the user provides direction. When user direction is needed, the executing host collects the questions and their dependencies while completing independent analysis, candidate changes, and review within the requested scope. The writer preserves unresolved baseline portions or explicit candidate uncertainty; the reviewer continues all independent checks and returns the complete available findings rather than stopping at the first question. Neither role may assume an unanswered owner decision or extend dependent inferences, edits, or next-level questions from it. At the point where no further independent work remains, the host presents the currently answerable questions together, identifying evidence, viable alternatives and effects, affected candidate knowledge, and blocked work. If an unresolved scope or authority choice blocks all work, that point is reached immediately. The answer refreshes reconciliation context and begins a fresh writer/reviewer iteration. Partial answers release only the portions with settled prerequisites; silence, elapsed time, or a proposed default is not an answer. Blocking conflicts and unresolved ambiguities remain non-accepted. A clean independent review automatically accepts the candidate; `REVIEW_UNAVAILABLE` remains an operational result rather than an acceptance state. On completion, the workflow shows the changed Project Knowledge records and a concise semantic delta, while Git remains available for detailed inspection.
 
 <a id="evidence-led-definition-and-non-mutating-handoff"></a>
 
 ### Evidence-led definition and non-mutating handoff
 
-`define-change` establishes a shared picture before proposing a Project Knowledge delta. It researches facts available in the repository, active knowledge, Rules, and tools; resolves material user decisions in prerequisite-aware rounds; and carries settled decisions, scenarios, assumptions, unknowns, and affected knowledge into its handoff. It does not create, edit, or draft Project Knowledge. Candidate knowledge mutation belongs only to a fresh `update-knowledge` writer within `reconcile-project-change`, followed by independent review; an unresolved conflict or material ambiguity prompts an immediate user question before a fresh iteration.
+`define-change` establishes a shared picture before proposing a Project Knowledge delta. It researches facts available in the repository, active knowledge, Rules, and tools; resolves material user decisions in prerequisite-aware rounds; and carries settled decisions, scenarios, assumptions, unknowns, and affected knowledge into its handoff. It does not create, edit, or draft Project Knowledge. Candidate knowledge mutation belongs only to a fresh `update-knowledge` writer within `reconcile-project-change`, followed by independent review; reconciliation consolidates unresolved decisions after independent work and waits for their answers before dependent work or a fresh answer-dependent iteration.
 
 <a id="explicit-specialization-update-adoption-and-migration"></a>
 
@@ -182,7 +182,7 @@ Verifies:
 
 Scope:
 
-- independent review as the gate before downstream implementation routing, with immediate user clarification only when a conflict or material ambiguity prevents a clean review.
+- independent review as the gate before downstream implementation routing, with consolidated clarification after independent work and no acceptance while material questions remain unresolved.
 
 Expected evidence:
 
@@ -231,8 +231,8 @@ Verifies:
 
 Scope:
 
-- reviewer-discovered conflicts or unresolved ambiguities during reconciliation, including immediate user decision routing and return to a fresh iteration.
+- reviewer-discovered conflicts or unresolved ambiguities during reconciliation, including question collection, blocked dependencies, consolidated user decision routing, and return to a fresh iteration.
 
 Expected evidence:
 
-- A reviewer reports a candidate with a conflict or material ambiguity, including one missed earlier, as `NOT ACCEPTABLE`; if authoritative evidence cannot resolve it, the agent immediately asks the user with the conflict and evidence, viable selectable alternatives and their effects, and affected candidate knowledge. The user clarification refreshes context and is followed by distinct fresh writer and reviewer executions. The conflict or ambiguity remains non-accepted until a clean review, which automatically accepts the candidate and shows the changed knowledge records with a concise semantic delta.
+- A scenario containing multiple independent findings and a dependent follow-up shows the writer completing resolvable candidate work and the read-only reviewer collecting all independent findings before reporting `NOT ACCEPTABLE`. The host then presents the currently answerable questions together with evidence, alternatives and effects, affected knowledge, and blocked work. Before answers arrive, dependent inferences, edits, and next-level questions remain held while unrelated work proceeds; the unresolved baseline or explicit candidate uncertainty is retained. A partial reply releases only settled dependencies, silence or elapsed time releases none, and an all-blocked scenario requests clarification without inventing more work. User clarification refreshes context and is followed by distinct fresh writer and reviewer executions. The conflict or ambiguity remains non-accepted until a clean review, which automatically accepts the candidate and shows the changed knowledge records with a concise semantic delta.

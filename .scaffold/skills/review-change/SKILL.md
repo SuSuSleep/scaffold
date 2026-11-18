@@ -75,6 +75,8 @@ Report whether the candidate can complete reconciliation; do not accept it or mu
 
 The reviewer reports `ACCEPTABLE` only when, within the proposed change and materially affected scope, no material semantic contradiction, unresolved ambiguity, incoherent relationship, Schema or Model violation, applicable knowledge or Rule violation, materially stale dependent knowledge, authoritative reliance on `Inferred` or `Unknown`, or a finding that needs user direction remains. Otherwise it reports `NOT ACCEPTABLE` with findings classified as Resolvable, User Input Needed, Blocking Conflict, or Unresolved Ambiguity. The reviewer does not modify Project Knowledge or treat a writer summary as evidence.
 
+Continue all independently assessable checks within scope and return the available findings together rather than stopping at the first user-needed decision. Carry pending question/dependency context, identify checks blocked by unanswered decisions, and give evidence, affected knowledge, viable alternatives and effects, and blocked work for new questions. Do not assume answers or extend dependent reasoning or next-level questions. Unreviewed dependent portions and unresolved questions prevent `ACCEPTABLE`; do not narrow the proposal to hide them. Return findings to the coordinator for consolidated clarification rather than independently prompting the user.
+
 ## Required Outcomes
 
 - Semantic concepts are valid.

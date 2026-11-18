@@ -382,7 +382,7 @@ test('Project Knowledge reconciliation separates writer, reviewer, direct user i
   assert.match(reconciliation, /fresh writer subagent/);
   assert.match(reconciliation, /distinct fresh reviewer subagent/);
   assert.doesNotMatch(reconciliation, /AWAITING_(?:OWNER_REVIEW|USER_DECISION)/);
-  assert.match(reconciliation, /immediately asks the user/);
+  assert.match(reconciliation, /consolidated question list/);
   assert.match(reconciliation, /clean independent review automatically accepts/);
   assert.match(reconciliation, /shows the changed Project Knowledge/);
   assert.match(reconciliation, /REVIEW_UNAVAILABLE/);

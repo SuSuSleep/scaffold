@@ -49,7 +49,7 @@ See Shared Architecture for component assignments and interaction boundaries.
 
 ### Evidence-based knowledge reconstruction
 
-Provide a workflow for recovering durable Problem, Governance, and Solution knowledge from existing repository evidence while preserving material uncertainty.
+Provide a workflow for recovering durable Problem, Governance, and Solution knowledge from existing repository evidence, comparing existing documentation with the active representation by meaning, completing independently supportable reconstruction, and consolidating unresolved questions while preserving material uncertainty.
 
 Relationships:
 
@@ -163,7 +163,9 @@ Relationships:
 
 Realizes: [Workflow-Skill sequencing](#workflow-skill-sequencing).
 
-The reconstruction workflow applies the active `core.knowledge-space-partition` Rule to shared terminology and implementation evidence, using the classification design in [Policy-guided partitioning without a semantic CLI validator](knowledge-architecture.md#policy-guided-partitioning-without-a-semantic-cli-validator). Its evidence analysis must distinguish support for a stakeholder term, support for its domain meaning and intended behavior, and evidence of technical realization; these are not interchangeable. Established implementation-origin vocabulary can be retained without accepting the surrounding state machine as business intent. Unsupported meanings or obligations retain the existing Inferred or Unknown treatment and required owner review. The partition Rule and reconstruction Skill carry this guidance; their presence does not by itself demonstrate a successful agent-run reconstruction scenario.
+The reconstruction workflow applies the active `core.knowledge-space-partition` Rule to shared terminology and implementation evidence, using the classification design in [Policy-guided partitioning without a semantic CLI validator](knowledge-architecture.md#policy-guided-partitioning-without-a-semantic-cli-validator). Its evidence analysis must distinguish support for a stakeholder term, support for its domain meaning and intended behavior, and evidence of technical realization; these are not interchangeable. Established implementation-origin vocabulary can be retained without accepting the surrounding state machine as business intent. Unsupported meanings or obligations retain the existing Inferred or Unknown treatment and required owner review. The reconstruction Skill guides the executing host to inventory the active Schema and applicable Templates, map equivalent existing content regardless of its current heading or location, distinguish representation differences from genuine knowledge gaps, and search relevant repository and owner-provided evidence for those gaps. Search completion is bounded by the requested subjects and sufficient evidence, rather than requiring an exhaustive repository scan; optional or nonapplicable Template sections are not missing obligations. A required structural section can be empty when no applicable knowledge exists; Template headings alone do not establish missing semantics.
+
+The host completes independent reconstruction within the requested scope and collects questions with evidence, alternatives and effects, affected subjects, and blocked dependencies. It neither assumes unanswered decisions nor extends dependent reasoning, edits, or next-level questions; unresolved scope or authority that blocks all progress makes the current questions due immediately. Supported inference is evidence-linked and remains Inferred; unsupported content remains Unknown. Reconstruction supplies a non-mutating proposed normal-knowledge delta and question/dependency handoff. The caller routes it to reconciliation rather than nesting workflows or asking the same unanswered questions again; reconciliation preserves the pending questions and independent work. These decisions implement [Incremental brownfield reconstruction](../problem/knowledge-reconstruction-and-learning.md#incremental-brownfield-reconstruction) and align with [Git-backed candidate knowledge and independent reconciliation](change-lifecycle-and-methods.md#git-backed-candidate-knowledge-and-independent-reconciliation). The partition Rule and reconstruction Skill carry this guidance; their presence does not by itself demonstrate a successful agent-run reconstruction scenario.
 
 Relationships:
 
@@ -248,8 +250,10 @@ Scope:
 Expected evidence:
 
 - reconstruction guidance preserves evidence, scope, and uncertainty;
-- established stakeholder terms retain their agreed meanings with the partitioning required by [Operational knowledge-space partitioning](../problem/knowledge-authority-and-customization.md#operational-knowledge-space-partitioning), while current internal identifiers, enums, and transitions are not promoted to business obligations solely from code or shared usage; and
-- unsupported domain meanings and intended lifecycle behavior remain Inferred or Unknown even when names are familiar or have been reworded.
+- established stakeholder terms retain their agreed meanings with the partitioning required by [Operational knowledge-space partitioning](../problem/knowledge-authority-and-customization.md#operational-knowledge-space-partitioning), while current internal identifiers, enums, and transitions are not promoted to business obligations solely from code or shared usage;
+- unsupported domain meanings and intended lifecycle behavior remain Inferred or Unknown even when names are familiar or have been reworded;
+- a Skill-guided scenario with old-document content under different headings and genuine evidence gaps maps equivalent content without inventing semantics, recovers independently supported gaps, and hands off proposed content and unresolved dependencies without mutating normal Project Knowledge; and
+- independent reconstruction completes before a consolidated question set, while unanswered prerequisites prevent dependent inference, edits, and follow-up questions; an all-blocked scope/authority decision is asked when independent work is exhausted. Scenario execution is needed to demonstrate these adaptive outcomes; text inspection alone establishes only instruction coverage.
 
 <a id="findings-are-generalized-with-justified-scope"></a>
 

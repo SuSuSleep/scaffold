@@ -86,7 +86,7 @@ Constrains:
 
 Concept: Constraint
 
-When reconciling a Project Knowledge change, Git must distinguish the accepted baseline from candidate Project Knowledge. A writer’s repository edits are candidate state, not accepted truth, until a distinct fresh reviewer completes a clean review, which automatically accepts the candidate. A reviewer-reported conflict or material ambiguity remains non-accepted and is immediately put to the user for resolution when authoritative evidence cannot resolve it. This integration does not replace Git’s normal branching, commit, or review practices.
+When reconciling a Project Knowledge change, Git must distinguish the accepted baseline from candidate Project Knowledge. A writer’s repository edits are candidate state, not accepted truth, until a distinct fresh reviewer completes a clean review, which automatically accepts the candidate. A reviewer-reported conflict or material ambiguity remains non-accepted when authoritative evidence cannot resolve it. Reconciliation completes independent work within scope and then presents consolidated currently answerable questions. Unanswered prerequisites cannot authorize dependent reasoning or changes; partial replies release only settled dependencies, and silence or elapsed time is not direction. The candidate remains non-accepted until a clean independent review after the required answers. This integration does not replace Git’s normal branching, commit, or review practices.
 
 Constrains:
 
