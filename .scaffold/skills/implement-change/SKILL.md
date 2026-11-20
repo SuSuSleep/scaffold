@@ -50,6 +50,8 @@ Determine the change's effects on behavior, interfaces, tests, and durable knowl
 
 Relevant obligations or other durable expectations, constraints, implementation areas, evidence boundaries, and durable knowledge updates are identified.
 
+For affected software call chains, material failure outcomes, handling owners, propagation, downstream execution and side effects, and verification needs are identified before dependent implementation begins. Material unresolved contract or handling-policy questions are explicit; independent settled work may proceed. This outcome applies whether or not TDD is selected.
+
 #### Relevant Knowledge
 
 - Applicable active-Model constraints.
@@ -58,6 +60,7 @@ Relevant obligations or other durable expectations, constraints, implementation 
 
 - verification.*
 - security.*
+- coding.*
 
 #### Suggested Skills
 
@@ -72,6 +75,8 @@ Make the accepted change while preserving applicable constraints.
 #### Required Outcome
 
 The implementation satisfies the accepted change, applicable constraints are preserved, and required durable knowledge is kept current.
+
+Affected failure paths follow the established handling responsibilities and caller-visible expectations, including any applicable retry, recovery, or partial-completion behavior. Discoveries that materially change accepted expectations return through reconciliation before dependent handling is implemented.
 
 #### Relevant Knowledge
 
@@ -97,6 +102,8 @@ Demonstrate that the completed change satisfies its accepted expectations withou
 
 Proportionate verification is complete and any remaining limits or risks are known.
 
+Material outcomes identified during impact analysis are matched to verification evidence or explicit coverage limits. Verification checks error propagation and translation, downstream execution, and side effects as applicable; success-path evidence alone does not demonstrate failure handling.
+
 #### Relevant Knowledge
 
 - Applicable active-Model constraints.
@@ -105,6 +112,7 @@ Proportionate verification is complete and any remaining limits or risks are kno
 
 - verification.*
 - security.*
+- coding.*
 
 #### Suggested Skills
 
