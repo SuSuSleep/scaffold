@@ -1,6 +1,6 @@
 ---
 name: evolve-project-rules
-description: Deliberately add, revise, or retire project-local Rules while reviewing the local Rule collection.
+description: Deliberately add, revise, or retire project-local Rules and review the effective collection for conflicts. Use when changing reusable engineering practices or operating guidance; Knowledge Model, Schema, Skill, and Template changes belong to evolve-project-artifact.
 ---
 
 # Evolve Project Rules

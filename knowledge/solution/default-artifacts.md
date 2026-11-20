@@ -103,7 +103,7 @@ Provide concise methods for collecting context, tracing change effects, implemen
 
 #### Components and Boundaries
 
-- **User-invoked workflow Skills in `.scaffold/skills/`** are assigned-to [Workflow-Skill sequencing](#workflow-skill-sequencing). Their `agents/openai.yaml` interfaces expose project-work lifecycle sequencing, including `reconstruct-project-knowledge` and `learn-from-finding`.
+- **User-invoked workflow Skills in `.scaffold/skills/`** are assigned-to [Workflow-Skill sequencing](#workflow-skill-sequencing). Their `SKILL.md` instructions define project-work lifecycle sequencing, including `reconstruct-project-knowledge` and `learn-from-finding`; frontmatter descriptions guide selection under [Description-led workflow selection](change-lifecycle-and-methods.md#description-led-workflow-selection). Their `agents/openai.yaml` files provide UI metadata and serve as Scaffold's existing workflow-classification convention. Native discovery is supplied by the target-local links described in [Workflow discovery against local Skills](cli-and-guidance.md#workflow-discovery-against-local-skills).
 - **Model-invoked Skills in `.scaffold/skills/`** are assigned-to [Reusable activity guidance](#reusable-activity-guidance). They omit an interface and supply reusable methods in the candidate bundle; initialization materializes them locally for active use.
 - The installed package distributes its bundled `.scaffold/` artifacts to other projects. Initialization copies them into the target project's own `.scaffold/` and, only after successful initialization and verification, records target-specific lifecycle state at the end of its guide. That target-local Harness remains the sole active authority; the installed bundle remains only an initialization and update-review candidate for that project.
 
@@ -139,7 +139,7 @@ Relationships:
 
 ### Workflow Skills sequence; model-invoked Skills advise
 
-User-invoked workflow Skills own ordered phases, phase intent, and required outcomes. Model-invoked Skills are reusable methods that a workflow Skill may use and Project Rules may require, but they do not replace workflow sequencing.
+Workflow Skills own ordered phases, phase intent, and required outcomes. Model-invoked Skills are reusable methods that a workflow Skill may use and Project Rules may require, but they do not replace workflow sequencing. This role distinction leaves normal automatic workflow selection and explicit user invocation available; it does not impose an invocation policy. [Description-led workflow selection](change-lifecycle-and-methods.md#description-led-workflow-selection) defines selection and the guide inventory without duplicating workflow applicability here.
 
 <a id="superseded-pending-candidate-bundle-materialization"></a>
 

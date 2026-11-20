@@ -1,6 +1,6 @@
 ---
 name: evolve-project-artifact
-description: Deliberately add or replace a local Scaffold artifact and reconcile dependent guidance and knowledge.
+description: Deliberately add or replace a project-local Knowledge Model, Knowledge Schema, Skill, or Template and reconcile its dependencies. Use for Harness artifact customization with full-replacement semantics; Project Rule changes belong to evolve-project-rules.
 ---
 
 # Evolve Project Artifact

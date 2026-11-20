@@ -1,6 +1,6 @@
 ---
 name: adopt-harness-update
-description: Review and safely adopt a new installed Scaffold version before recording the update review.
+description: Review an installed Scaffold candidate against the project-local Harness and apply owner-selected adoption choices. Use for update review, workflow discovery repair, or legacy lifecycle-state migration; complete necessary project migration before recording review completion.
 ---
 
 # Adopt Harness Update

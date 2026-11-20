@@ -1,6 +1,6 @@
 ---
 name: reconstruct-project-knowledge
-description: Recover durable Project Knowledge from repository evidence while preserving warranted uncertainty.
+description: Recover durable Project Knowledge from repository evidence when asked to reconstruct project documentation, document an existing subsystem, or recover knowledge from a codebase. Preserve supported inference and unknowns; proposed normal Project Knowledge goes through reconciliation before acceptance.
 ---
 
 # Reconstruct Project Knowledge

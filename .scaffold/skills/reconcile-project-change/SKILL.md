@@ -1,6 +1,6 @@
 ---
 name: reconcile-project-change
-description: Reconcile a proposed Project Knowledge change through independent writing, consolidated user clarification, and automatic clean-review acceptance.
+description: Reconcile a sufficiently defined proposed Project Knowledge change through independent writing, review, consolidated clarification, and automatic clean-review acceptance. Use when a proposal needs candidate edits, independent review, or acceptance; implementation follows acceptance.
 ---
 
 # Reconcile Project Change

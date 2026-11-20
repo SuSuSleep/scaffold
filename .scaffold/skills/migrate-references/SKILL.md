@@ -1,6 +1,6 @@
 ---
 name: migrate-references
-description: Prepare and verify repository reference repair and document or object conflict resolution after renames, parallel changes, reorganization, or representation changes.
+description: Prepare and verify reference repair and document or object conflict resolution after renames, moves, splits, merges, removals, parallel changes, or representation changes. Use for broken locators, duplicate subjects, or conflicting document meanings; proposed knowledge changes require independent reconciliation.
 ---
 
 # Migrate References

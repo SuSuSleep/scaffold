@@ -1,6 +1,6 @@
 ---
 name: migrate-project
-description: Safely adapt a project when an approved Scaffold candidate update needs deliberate migration.
+description: Adapt a project when an approved Scaffold candidate update requires deliberate migration beyond ordinary artifact replacement. Use for incompatible semantic or representation changes; candidate adoption choices and final update-review recording belong to adopt-harness-update.
 ---
 
 # Migrate Project

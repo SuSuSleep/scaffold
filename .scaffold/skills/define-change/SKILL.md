@@ -1,6 +1,6 @@
 ---
 name: define-change
-description: Turn an ambiguous request, problem, requirement, or discovered need into a proposed Project Knowledge change ready for reconciliation.
+description: Define an ambiguous request, problem, requirement, or discovered need when the intended Project Knowledge change is not yet sufficiently clear. Produces a proposed delta for reconciliation without editing Project Knowledge; a sufficiently defined proposal can proceed directly to reconcile-project-change.
 ---
 
 # Define Change

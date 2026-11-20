@@ -117,7 +117,7 @@ Relationships:
 
 - **Project-local workflow Skills in `.scaffold/skills/`** are assigned-to [Workflow lifecycle definition](#workflow-lifecycle-definition), [Acceptance-gate enforcement](#acceptance-gate-enforcement), and [Candidate-state boundary](#candidate-state-boundary). Their user interfaces define the normal Project Knowledge path: define, reconcile candidate knowledge, complete independent work and consolidate unresolved decisions for the user without assuming answers, automatically accept a clean candidate, and implement when needed, as well as specialized work categories. The update-review workflow examines the two-way package candidate diff, explains additions and behavioral changes, and discusses material adoption choices with the project owner.
 - **`.scaffold/skills/collect-context/`**, **`.scaffold/skills/analyze-change-impact/`**, **`.scaffold/skills/analyze-rule-conflicts/`**, **`.scaffold/skills/implement-with-tdd/`**, and **`.scaffold/skills/verify-change/`** are project-local model-invoked Skills assigned-to [Reusable method guidance](#reusable-method-guidance). The installed package supplies corresponding candidate Skills only for initialization and update review.
-- **The project-local agent guide** owns the shared convention for loading named internal Skills and supplying Scaffold policy to their callers. Workflow and tactical Skills depend on that convention rather than maintaining separate copies.
+- **The project-local agent guide** owns the shared convention for selecting workflows from their descriptions, loading full Skill instructions before use, loading named internal Skills, and supplying Scaffold policy to their callers. It retains a linked workflow-name inventory for discovery. Workflow and tactical Skills depend on that convention rather than maintaining separate copies.
 - A workflow Skill may use a model-invoked Skill, but a phase is complete when its required outcome is achieved. Project Rules may require a method, such as TDD, without changing the workflow Skill.
 
 ## Satisfies
@@ -138,9 +138,21 @@ The entries in this section are Decisions; explicitly superseded entries remain 
 
 ### Workflow Skill owns outcomes; model-invoked Skill owns method
 
-User-invoked workflow Skills own sequence, phase intent, entry conditions, and completion outcomes. Model-invoked Skills are tactical, reusable method guidance. For context collection, the caller selects the search content and defines sufficient evidence; the reusable method does not select a Scaffold source inventory or redefine the caller's assignment. The agent guide resolves Scaffold-specific authority, applicable guidance, and invocation policy; applicable Project Rules supply operational knowledge-classification policy. Workflow and method Skills retain task-specific outcomes and relevant-guidance declarations without restating Model/Schema authority, classification procedures, or the default knowledge taxonomy. This keeps a project free to require or replace an implementation method without creating hidden workflow branches or changing the intended work result. Project Knowledge review is read-only and feeds reconciliation; artifact and Rule evolution retain their own workflow Skills.
+Workflow Skills own sequence, phase intent, entry conditions, and completion outcomes; their workflow role does not require explicit user invocation. Model-invoked Skills are tactical, reusable method guidance. For context collection, the caller selects the search content and defines sufficient evidence; the reusable method does not select a Scaffold source inventory or redefine the caller's assignment. The agent guide resolves Scaffold-specific authority, applicable guidance, and invocation policy; applicable Project Rules supply operational knowledge-classification policy. Workflow and method Skills retain task-specific outcomes and relevant-guidance declarations without restating Model/Schema authority, classification procedures, or the default knowledge taxonomy. This keeps a project free to require or replace an implementation method without creating hidden workflow branches or changing the intended work result. Project Knowledge review is read-only and feeds reconciliation; artifact and Rule evolution retain their own workflow Skills.
 
 Returning an inference from context collection does not accept it as Project Knowledge. A proposed durable knowledge change still follows reconciliation and independent review; the lookup result supplies evidence and reasoning to its caller rather than acceptance authority.
+
+<a id="description-led-workflow-selection"></a>
+
+### Description-led workflow selection
+
+Realizes: [Workflow lifecycle definition](#workflow-lifecycle-definition).
+
+Use each workflow's `SKILL.md` frontmatter `description` to guide the existing agent host's contextual workflow selection. Descriptions state applicability and meaningful boundaries with adjacent workflows so that the agent can distinguish their responsibilities before loading full instructions. Prefer descriptions exposed by the host; when the host does not expose them, read the project-local workflow descriptions. Read the selected Skill's full body before applying it. Selection remains adaptive agent behavior, and the workflow owns the choice of internal supporting Skills.
+
+The agent guide keeps a plain linked inventory of workflow names, including update adoption, rather than repeating request descriptions or a request-to-workflow table. This preserves a visible entry point while keeping applicability with the Skill that owns it. The trade-off is reliance on useful, distinct descriptions and a local-read fallback when native host discovery does not expose them. Shared lifecycle, authority, and internal-Skill loading policy remains in the guide.
+
+Workflow role and invocation policy are separate concerns: normal automatic selection and explicit user invocation remain available. Preserve the existing interface-bearing workflow classification and discovery-link convention in [Workflow discovery against local Skills](cli-and-guidance.md#workflow-discovery-against-local-skills); this selection design adds no role field, invocation flag, CLI behavior, or host adapter.
 
 <a id="git-backed-candidate-knowledge-and-independent-reconciliation"></a>
 
@@ -198,10 +210,11 @@ Verifies:
 
 Scope:
 
-- separation between Workflow outcomes and project-selected methods.
+- description-led workflow selection and separation between Workflow outcomes and project-selected methods.
 
 Expected evidence:
 
+- A Skill-guided scenario selects an applicable workflow using host-exposed descriptions or the local-description fallback, reads its full instructions before use, and leaves internal supporting-Skill choice to that workflow. The guide exposes linked workflow names without a duplicate request-routing table. Instruction inspection alone does not demonstrate adaptive selection.
 - A Project Rule can require a method without changing a Workflow's required outcome.
 - Changes confined to Model/Schema authority resolution or classification policy are made in the guide and applicable Rules without copying those policies into Workflow or method Skills. Task-specific review, representation, migration, and lifecycle outcomes remain explicit.
 

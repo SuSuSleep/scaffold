@@ -9,24 +9,31 @@
 5. Resolve the active Knowledge Schema before materially interpreting, creating, updating, or reviewing Project Knowledge. Apply each authority within its domain: active Knowledge Model for semantic meaning, active Knowledge Schema for representation, applicable Template for starting structure and local completion instructions, and existing Project Knowledge for local coherence. Do not infer semantic meaning solely from template headings or resolve cross-authority inconsistency through an invented global precedence rule. A purely mechanical repository operation need not load the Schema.
 6. Resolve material ambiguity from authoritative project evidence first; ask the user only when unresolved ambiguity would materially change the durable knowledge outcome.
 
-## Choose Guidance by Request Type
+## Choose a Workflow
 
-| Request | User-invoked workflow Skill | Model-invoked Skills |
-| --- | --- | --- |
-| Establish or adopt Scaffold in a repository | `initialize-project` | `collect-context` |
-| Reconstruct documentation or recover durable knowledge from an existing repository area | `reconstruct-project-knowledge` | `collect-context` |
-| Define an ambiguous request, problem, requirement, or discovered need | `define-change` | `collect-context`, `analyze-change-impact` |
-| Reconcile a proposed Project Knowledge change | `reconcile-project-change` | `collect-context`, `analyze-change-impact` |
-| Independently review a reconciliation candidate | `reconcile-project-change` (which delegates `review-change`) | `collect-context`, `review-change`; `analyze-change-impact` when tracing dependent change effects |
-| Implement an accepted change | `implement-change` | `collect-context`, `analyze-change-impact`, `verify-change` |
-| Mutate Project Knowledge during reconciliation | `reconcile-project-change` (which delegates `update-knowledge`) | `collect-context`, `analyze-change-impact`, `update-knowledge` |
-| Repair references or resolve document/object conflicts after renames, moves, splits, merges, removals, or parallel changes | `migrate-references` | `collect-context`, `analyze-change-impact`, `verify-change` |
-| Deliberately add, replace, or retire project-local Rules | `evolve-project-rules` | `analyze-rule-conflicts` |
-| Deliberately replace or add a Schema, Skill, or Template | `evolve-project-artifact` | `collect-context`, `analyze-change-impact` |
-| Turn a defect, incident, or security finding into reusable knowledge | `learn-from-finding` | `collect-context`, `verify-change` |
-| Adapt to an incompatible Scaffold change | `migrate-project` | `collect-context`, `analyze-change-impact`, `verify-change` |
+Select the applicable workflow using the `description` in each workflow's `SKILL.md` frontmatter. Prefer descriptions exposed by the agent host; if they are unavailable, read the project-local workflow descriptions. Read the selected workflow's full `SKILL.md` before applying it, including its entry conditions. An explicit user invocation is optional.
 
-Workflow Skills are the high-level user interface. They define ordered Phases and their required outcomes, and expose an `agents/openai.yaml` interface so a user can call them directly. Skills without an interface are model-invoked components: tactical methods such as `collect-context`, and internal lifecycle steps such as `update-knowledge` and `review-change`. A workflow Skill may use model-invoked Skills, never another workflow Skill. A project may replace a Skill as a local artifact.
+### Workflow Skills
+
+The bundled workflow inventory is below. Projects may add, replace, or retire local Skills; use the active project-local collection when selecting a workflow.
+
+- [adopt-harness-update](skills/adopt-harness-update/SKILL.md)
+- [define-change](skills/define-change/SKILL.md)
+- [evolve-project-artifact](skills/evolve-project-artifact/SKILL.md)
+- [evolve-project-rules](skills/evolve-project-rules/SKILL.md)
+- [implement-change](skills/implement-change/SKILL.md)
+- [initialize-project](skills/initialize-project/SKILL.md)
+- [learn-from-finding](skills/learn-from-finding/SKILL.md)
+- [migrate-project](skills/migrate-project/SKILL.md)
+- [migrate-references](skills/migrate-references/SKILL.md)
+- [reconcile-project-change](skills/reconcile-project-change/SKILL.md)
+- [reconstruct-project-knowledge](skills/reconstruct-project-knowledge/SKILL.md)
+
+### Workflow and Supporting Skill Conventions
+
+Workflow Skills are the high-level interface and own ordered Phases, required outcomes, and the supporting Skills used within their Phases. Scaffold's existing discovery convention identifies workflow directories by the presence of both `SKILL.md` and `agents/openai.yaml`, then links them into `.agents/skills/` for Codex and `.claude/skills/` for Claude Code. The YAML file supplies UI metadata; its presence is a Scaffold classification convention, not a host invocation policy. Its `interface.short_description` is display text; workflow selection uses the `SKILL.md` frontmatter `description`.
+
+Skills without that interface are internal model-invoked components: tactical methods such as `collect-context`, and internal lifecycle steps such as `update-knowledge` and `review-change`. A workflow Skill may use model-invoked Skills, never another workflow Skill. A project may replace a Skill as a local artifact.
 
 The authority and applicability conventions in this guide apply to every Workflow and model-invoked Skill. Before knowledge work, resolve and read the applicable classification Rules; use their Markdown as operating policy. Skills declare task-specific outcomes, classification results, material relationships, and relevant guidance without restating Model/Schema authority or classification procedures. Generic Skills must not fix the default knowledge taxonomy or representation. Compatible Model, Schema, and Rule customization is resolved through the active authorities; reconcile a Skill only when its task-specific outcomes or methods also need to change.
 
@@ -38,7 +45,7 @@ Use `define-change` when the requested Project Knowledge semantics are not suffi
 
 Use `update-knowledge` only as the writer step in `reconcile-project-change`; it produces candidate state and cannot accept it.
 
-Use `reconstruct-project-knowledge` for requests such as “reconstruct project documentation,” “document this existing subsystem,” or “recover knowledge from this codebase.” Map existing content by meaning to the active Schema and applicable Templates, distinguishing representation differences from genuine gaps; seek sufficient evidence for relevant gaps within the requested scope. Treat implementation as evidence, not unquestionable intent; record exceptional `Inferred` and `Unknown` states. Complete independently supported reconstruction before consolidating questions, preserve unanswered dependencies without speculative extensions, and carry proposed content and the question/dependency handoff forward without writing normal Project Knowledge or restarting unanswered questions. When reconstruction changes normal Project Knowledge, send its proposed delta through `reconcile-project-change`. A link to an `Inferred` or `Unknown` record requires project-owner review before material reliance or acceptance.
+During reconstruction, map existing content by meaning to the active Schema and applicable Templates, distinguishing representation differences from genuine gaps; seek sufficient evidence for relevant gaps within the requested scope. Treat implementation as evidence, not unquestionable intent; record exceptional `Inferred` and `Unknown` states. Complete independently supported reconstruction before consolidating questions, preserve unanswered dependencies without speculative extensions, and carry proposed content and the question/dependency handoff forward without writing normal Project Knowledge or restarting unanswered questions. When reconstruction changes normal Project Knowledge, send its proposed delta through `reconcile-project-change`. A link to an `Inferred` or `Unknown` record requires project-owner review before material reliance or acceptance.
 
 ## Knowledge Discipline
 

@@ -1,6 +1,6 @@
 ---
 name: learn-from-finding
-description: Analyze a finding and turn it into appropriately scoped reusable Project Knowledge when justified.
+description: Analyze a defect, incident, security finding, or other observed problem to determine whether reusable Project Knowledge is justified. Use for root-cause and scope analysis before proposing durable reusable knowledge; proposed knowledge still requires reconciliation.
 ---
 
 # Learn From Finding

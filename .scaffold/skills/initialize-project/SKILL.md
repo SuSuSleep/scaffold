@@ -1,6 +1,6 @@
 ---
 name: initialize-project
-description: Establish trusted knowledge, Scaffold guidance, and project structure for useful work to begin.
+description: Establish Scaffold guidance, project structure, and a lightweight trusted knowledge foundation in a new or existing repository. Use when initializing or first adopting Scaffold; detailed knowledge recovery for an existing subsystem belongs to reconstruct-project-knowledge.
 ---
 
 # Initialize Project

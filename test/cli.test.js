@@ -125,7 +125,7 @@ test('agent entry guidance is materialized locally', () => {
   const directory = temporaryDirectory();
   run('init', directory);
   const guide = fs.readFileSync(path.join(directory, '.scaffold/agent-guide.md'), 'utf8');
-  assert.match(guide, /Choose Guidance by Request Type/);
+  assert.match(guide, /Choose a Workflow/);
   assert.match(guide, /project-local runtime authority/);
   assert.doesNotMatch(guide, /currently installed Scaffold package/);
 });
@@ -407,10 +407,12 @@ test('reconstruction workflow preserves evidence confidence and uncertainty', ()
   assert.match(workflow, /reconcile-project-change/);
 });
 
-test('agent guidance routes brownfield reconstruction requests to the reconstruction workflow', () => {
+test('workflow inventory links reconstruction guidance and its description owns request matching', () => {
   const guide = fs.readFileSync(path.resolve(__dirname, '../.scaffold/agent-guide.md'), 'utf8');
-  assert.match(guide, /Reconstruct documentation or recover durable knowledge from an existing repository area \| `reconstruct-project-knowledge`/);
-  assert.match(guide, /reconstruct project documentation/);
+  const skill = fs.readFileSync(path.resolve(__dirname, '../.scaffold/skills/reconstruct-project-knowledge/SKILL.md'), 'utf8');
+  const description = skill.match(/^description: (.+)$/m)[1];
+  assert.match(guide, /\[reconstruct-project-knowledge\]\(skills\/reconstruct-project-knowledge\/SKILL\.md\)/);
+  assert.match(description, /reconstruct project documentation/);
   assert.match(guide, /exceptional `Inferred` and `Unknown` states/);
   assert.match(guide, /reconcile-project-change/);
 });

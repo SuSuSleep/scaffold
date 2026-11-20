@@ -1,6 +1,6 @@
 ---
 name: implement-change
-description: Implement an accepted change, verify it proportionately, and reconcile resulting durable knowledge.
+description: Implement and verify a change whose Project Knowledge has been accepted through reconcile-project-change. Use to realize an accepted change and keep resulting durable knowledge current; unresolved intent or an unaccepted proposal needs definition or reconciliation first.
 ---
 
 # Implement Change
