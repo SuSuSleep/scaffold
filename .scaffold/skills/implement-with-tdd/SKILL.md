@@ -1,13 +1,15 @@
 ---
 name: implement-with-tdd
-description: Implement software changes with test-driven development. Use when the user requests TDD or active Project Rules require it, to define behavior with a failing test, make the smallest passing change, and refactor safely.
+description: Implement software changes with test-driven development. Use when the user requests TDD or active Project Rules require it, to define behavior with failing unit and integration tests before implementation, make the smallest passing change, and refactor safely.
 ---
 
 # Implement with TDD
 
 1. Identify the behavior and acceptance expectation to demonstrate from the supplied change, constraints, and relevant existing tests.
 2. Use TDD when the user requests it or the Project Rules require it. Otherwise, treat it as an optional strategy; do not impose it.
-3. Express one intended behavior in a focused failing test.
-4. Make the smallest production change that makes the test pass.
-5. Refactor only while the relevant verification remains green.
-6. Run the relevant tests and report the result, including any constraint that prevented full verification. Do not encode project-specific testing strategy in this Skill.
+3. For each behavior increment, define both unit tests for the individual behavior and integration tests for the affected interactions between components or across boundaries. Unit tests alone do not satisfy this TDD method.
+4. Write both levels of tests before changing production code for that increment. Keep dependencies outside each test's verification boundary controlled; integration tests must exercise the actual interaction being verified rather than substitute it.
+5. Run the new or updated unit and integration tests before implementation. Confirm that each fails because the intended behavior is missing or incorrect, rather than because of broken setup or unrelated errors. If either level cannot run, report the constraint and do not claim a completed failing-test step for that level.
+6. Only after confirming the intended failures at both levels, make the smallest production change that makes both sets of tests pass. Do not defer integration tests until after implementation.
+7. Refactor only while the relevant unit and integration tests remain green. Repeat the failing-test, passing-change, and refactoring cycle for each behavior increment.
+8. Run the relevant regression tests and report the unit and integration results separately, including the observed failures before implementation and any constraint that prevented full verification. Do not encode project-specific frameworks or test commands in this Skill.
