@@ -38,6 +38,7 @@ Relationships:
 - Related-to: [Project-local active Harness authority](../problem/knowledge-authority-and-customization.md#project-local-active-harness-authority).
 - Related-to: [Hybrid responsibility architecture](hybrid-agent-tool-architecture.md#hybrid-responsibility-architecture).
 - Related-to: [Explicit hybrid responsibility allocation](../problem/hybrid-system-architecture.md#explicit-hybrid-responsibility-allocation).
+- Related-to: [Language-aware lint conformance](language-aware-linting.md#language-aware-lint-conformance), whose local language Rules and preset assets provide active starter sources, with the agent-run initialization Skill adopting established project configurations while preserving customized local content; CLI materialization only copies the local starter guidance.
 
 #### Components and Boundaries
 

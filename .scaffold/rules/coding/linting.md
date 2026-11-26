@@ -1,0 +1,18 @@
+# coding.linting
+
+## Applies When
+
+- Establishing implementation scope, changing code, or verifying implementation
+- Establishing the initial project lint Rule baseline
+
+## Guidance
+
+- Identify the languages of affected source files using file contents, extensions, manifests, and package boundaries. Resolve applicable local language Rules, including mixed-language changes; a repository's primary language does not cover every changed file.
+- Use the active source recorded in the applicable local language Rule. Starter Rules point to the local `.scaffold` presets by default, without a mandatory source-choice question. A retained user selection or direct task instruction can override a default or initialized source. Ask only when a source is missing, ambiguous, or conflicts with applicable guidance; continue independent work.
+- A language Rule records language/file applicability, configuration source, working directory, tool/dependencies, and check/fix commands. Paths are relative to the project root unless the Rule specifies another base. A selected source names a concrete configuration path, including a local preset when chosen. For monorepos, retain separate selections by package/scope rather than applying one package's configuration everywhere.
+- During `initialize-project` Skill execution, inspect existing project lint configurations and their applicable scopes, scripts, and CI evidence. Replace starter source references with the established project configurations and compatible working directories, toolchains, and commands. Keep the preset for scopes without an existing configuration; preserve original configuration files and customized local choices. Resolve competing configurations from evidence or request direction when their applicability remains ambiguous. This is agent-run initialization work, not CLI discovery.
+- During ordinary implementation, use the recorded source explicitly. Do not rediscover a replacement, merge in a preset, or fall back when a source is missing or invalid. Honor composition intentionally declared by the source. Resolve conflicting selections through current user direction and applicable project authority.
+- Apply the local `lint-code` Skill to plan checks, repair code, and verify the result. Existing project scripts may be used only after confirming their working directory, source selection, targets, and exit behavior; discovering a script does not select its configuration.
+- Fix code within the accepted scope and preserve behavior. Do not disable rules, add suppressions, broaden exclusions, change the selected source, or use always-success flags merely to pass. Inspect automatic fixes; repair remaining diagnostics manually when safe. Material behavior or policy changes require their own reconciliation.
+- A final non-mutating check must use the same selected source and intended file coverage. Report the language/scope, source, tool version, working directory, command, outcome, remaining diagnostics, and ignored or unverified affected files. Missing tools/dependencies, invalid configuration, interrupted commands, and skipped files are not a pass. Tool installation follows existing project authorization; do not silently download tools through a runner.
+- Extend language support by adding a uniquely identified local coding Rule with the same information and, when useful, a local preset. Generic Skills consume that guidance without a language dispatcher update. Maintain Rules through `evolve-project-rules` and supporting Skill assets through `evolve-project-artifact`; installed-package content remains an update candidate, never a runtime fallback.

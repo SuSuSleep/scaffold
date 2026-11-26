@@ -25,6 +25,8 @@ Establish the request, constraints, and relevant project context.
 
 The requested change, applicable rules, relevant durable knowledge, and affected scope are understood.
 
+Identify the languages and package boundaries of affected code and resolve applicable local lint Rules. Establish the active sources (local preset defaults, initialized project sources, or user overrides), available tools, and check/fix commands using `lint-code` in its plan stage. A missing or unusable source blocks dependent lint work without blocking independent implementation; do not switch sources through runtime discovery or request a source choice for an already valid default.
+
 #### Relevant Knowledge
 
 - Applicable active-Model constraints.
@@ -39,6 +41,7 @@ The requested change, applicable rules, relevant durable knowledge, and affected
 #### Suggested Skills
 
 - collect-context
+- lint-code
 
 ### Phase — Determine Impact
 
@@ -78,6 +81,8 @@ The implementation satisfies the accepted change, applicable constraints are pre
 
 Affected failure paths follow the established handling responsibilities and caller-visible expectations, including any applicable retry, recovery, or partial-completion behavior. Discoveries that materially change accepted expectations return through reconciliation before dependent handling is implemented.
 
+Use `lint-code` in its repair stage for affected code with resolved selections. Inspect automatic fixes, repair remaining lint diagnostics within scope, and preserve accepted behavior without weakening the selected rules. Reassess languages and selections when implementation adds files or crosses package boundaries.
+
 #### Relevant Knowledge
 
 - Applicable active-Model constraints.
@@ -91,6 +96,7 @@ Affected failure paths follow the established handling responsibilities and call
 #### Suggested Skills
 
 - implement-with-tdd
+- lint-code
 
 ### Phase — Verify Result
 
@@ -103,6 +109,8 @@ Demonstrate that the completed change satisfies its accepted expectations withou
 Proportionate verification is complete and any remaining limits or risks are known.
 
 Material outcomes identified during impact analysis are matched to verification evidence or explicit coverage limits. Verification checks error propagation and translation, downstream execution, and side effects as applicable; success-path evidence alone does not demonstrate failure handling.
+
+Use `lint-code` in its verify stage for final non-mutating checks of all affected language scopes. Report selected sources, actual coverage and results; missing selections, unavailable tools, configuration failures, skipped files, or remaining violations must not be reported as lint success.
 
 #### Relevant Knowledge
 
@@ -117,6 +125,7 @@ Material outcomes identified during impact analysis are matched to verification 
 #### Suggested Skills
 
 - verify-change
+- lint-code
 
 ### Phase — Reconcile Knowledge
 

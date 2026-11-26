@@ -1,0 +1,7 @@
+# Scaffold preset revision 1. Default source in the local Python coding Rule.
+preview = false
+unsafe-fixes = false
+fix = false
+
+[lint]
+select = ["E4", "E7", "E9", "F"]

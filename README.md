@@ -45,6 +45,33 @@ Use `migrate-references` for reference repair and document or object conflicts, 
 
 When a new Scaffold version cannot be adopted through ordinary replacement, use the `migrate-project` workflow Skill. Migration remains an explicit, project-owned activity; Scaffold does not perform automatic semantic migrations.
 
+## Language-aware linting
+
+`implement-change` uses the internal `lint-code` Skill to identify affected languages and package boundaries, repair lint violations, and rerun non-mutating checks. Initial language Rules cover JavaScript/TypeScript with ESLint and Python with Ruff. Mixed-language changes resolve each affected scope separately.
+
+Configuration sources default to the local `.scaffold/skills/lint-code/configs/` presets. During the `initialize-project` Skill's **Establish Project Rule Baseline** phase, the agent inspects existing project lint configurations, scripts and CI evidence, then replaces starter source references with applicable project configurations. Without an existing source, it retains the preset; no initial selection prompt is needed. This is Skill-guided agent work: the `scaffold init` CLI only copies the Harness and does not discover or adopt lint sources.
+
+The Skill records project-relative paths and compatible working directories, toolchains and check/fix commands in `.scaffold/rules/coding/lint-javascript-typescript.md` or `lint-python.md`. It preserves original configuration files and customized user choices, records separate sources for package-specific scopes, and asks for direction when competing candidates cannot be resolved from evidence. A Rule retaining the default JS/TS source looks like:
+
+```markdown
+- Configuration source: `.scaffold/skills/lint-code/configs/eslint.config.mjs`.
+- Working directory: project root.
+```
+
+Users can still override a source in a local Rule or select one for a single task, such as `eslint.config.mjs` or `backend/pyproject.toml`. Ordinary implementation reads the recorded source instead of discovering replacements. A missing or invalid active source never causes fallback to another config, and the installed Scaffold package is never a runtime source.
+
+Preset assets live under `.scaffold/skills/lint-code/configs/`. The [JavaScript/TypeScript Rule](.scaffold/rules/coding/lint-javascript-typescript.md) and [Python Rule](.scaffold/rules/coding/lint-python.md) describe their dependencies, scope and command templates. Install tools through the project's chosen dependency workflow when authorized; materializing or recording a source does not install tools or prove conformance. Presets are starting points: project wrappers can deliberately compose them and add runtime globals, framework rules, or project-specific settings. The ESLint preset uses [ESLint flat configuration](https://eslint.org/docs/latest/use/configure/configuration-files) and [typescript-eslint recommended rules](https://typescript-eslint.io/getting-started/); the Ruff preset uses [explicit configuration](https://docs.astral.sh/ruff/configuration/).
+
+Local Rules and assets can be updated through their existing evolution workflows. Add another language by supplying a uniquely identified coding Rule with applicability, a local default source, working directory, toolchain and check/fix commands; no generic Skill or CLI dispatcher change is required. The agent reports passed checks, remaining violations and unverified scopes separately, including ignored files and unavailable tools. The same active local Rules apply while developing Scaffold; a preset reference does not imply its dependencies are installed.
+
+Real preset integration tests are optional in the dependency-free test suite. To run them, provide an isolated directory containing `node_modules` with ESLint, `@eslint/js`, `typescript-eslint`, and compatible TypeScript, plus a Ruff executable:
+
+```bash
+SCAFFOLD_LINT_TEST_TOOLS=/path/to/tool-directory \
+SCAFFOLD_RUFF=/path/to/ruff \
+node --test test/lint-presets.test.js
+```
+
 ## Development
 
 The repository’s `.scaffold/` is the single maintained source for both its active Harness and the distributed starter bundle. Edit guidance there; the same files are followed locally and packaged for other projects. There are no separate root `defaults/` or `skills/` copies. The package explicitly includes the agent guide, Knowledge Model, Schema, Rules, Templates, and Skills. The guide’s final lifecycle-state section is included unchanged in the published bundle and in comparison; initialization records target-specific state only after successful completion. Practices specific to developing Scaffold belong in repository instructions outside the distributed Harness.

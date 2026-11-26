@@ -47,5 +47,5 @@ Enable projects to define and verify intentional responsibility boundaries among
 - The default Harness supports vendor-neutral definition of non-AI and hybrid solutions that use existing general-purpose agent hosts. Scaffold's current host-integration scope includes Codex and Claude Code.
 - Scaffold does not implement an AI agent, model runtime, or inference system. Hybrid-architecture support does not by itself add another vendor adapter or require a machine-readable tool manifest.
 - Scaffold does not replace Git, issue tracking, CI/CD, or project-management systems; it does not require Scrum, TDD, a knowledge graph, or a vector database.
-- No repository-wide formatter, linter, or additional code-style convention was identified from the available repository configuration and documentation.
+- The active local [coding Rules](../.scaffold/rules/coding/) provide the lint baseline for Scaffold development. No additional repository-specific formatter or code-style convention was identified from the available repository configuration and documentation; the Rules remain the authority for lint sources and procedures.
 - No repository evidence identified pull-request, branching, release, or CI conventions beyond use of Git and the documented pre-release test-suite expectation. Those conventions remain unresolved rather than inferred.

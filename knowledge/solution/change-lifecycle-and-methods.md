@@ -112,6 +112,7 @@ Relationships:
 - Related-to: [Agent-mediated semantic validation](../governance/product-operating-boundaries.md#agent-mediated-semantic-validation).
 - Related-to: [Adaptive behavior guidance](hybrid-agent-tool-architecture.md#adaptive-behavior-guidance).
 - Related-to: [Phase-relevant guidance discovery](governance-context-resolution.md#phase-relevant-guidance-discovery).
+- Related-to: [Language-aware lint conformance](language-aware-linting.md#language-aware-lint-conformance) provides implementation-time language detection, resolution of defaults or sources established by the `initialize-project` workflow, explicit overrides, repair, and verification through the supporting `lint-code` Skill.
 
 #### Components and Boundaries
 
