@@ -1,0 +1,95 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ github.ref_name }}
+
+jobs:
+  verify:
+    if: github.repository == 'SuSuSleep/scaffold' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20', '24']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Validate committed release identity
+        run: node scripts/release.cjs validate "$RELEASE_TAG"
+      - name: Install package dependencies
+        run: npm ci --ignore-scripts
+      - name: Pin the release packing npm CLI
+        if: matrix.node == '24'
+        run: npm install --global npm@11.21.3 --ignore-scripts
+      - name: Install isolated lint verification tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/scaffold-lint-tools" --no-save --package-lock=false --ignore-scripts eslint@10.15.0 @eslint/js@10.0.1 typescript@5.9.3 typescript-eslint@8.74.0
+          python -m venv "$RUNNER_TEMP/scaffold-ruff"
+          "$RUNNER_TEMP/scaffold-ruff/bin/python" -m pip install --disable-pip-version-check ruff==0.17.6
+      - name: Run all tests including real lint preset checks
+        run: npm test
+        env:
+          SCAFFOLD_LINT_TEST_TOOLS: ${{ runner.temp }}/scaffold-lint-tools
+          SCAFFOLD_RUFF: ${{ runner.temp }}/scaffold-ruff/bin/ruff
+      - name: Pack and verify the release archive once
+        if: matrix.node == '24'
+        run: node scripts/release.cjs pack "$RELEASE_TAG"
+      - name: Preserve the verified archive and integrity record
+        if: matrix.node == '24'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: release-${{ github.ref_name }}
+          path: release-artifacts/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: verify
+    if: github.repository == 'SuSuSleep/scaffold' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Install the trusted-publishing npm CLI
+        run: npm install --global npm@11.21.3 --ignore-scripts
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: release-${{ github.ref_name }}
+          path: release-artifacts/
+      - name: Publish the verified archive to npm and GitHub Releases
+        run: node scripts/release.cjs publish "$RELEASE_TAG"
+        env:
+          GH_TOKEN: ${{ github.token }}

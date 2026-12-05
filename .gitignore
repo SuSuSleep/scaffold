@@ -6,3 +6,4 @@
 !.agents/skills/**
 node_modules/
 *.tgz
+release-artifacts/

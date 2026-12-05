@@ -21,6 +21,7 @@ Relationships:
 - Satisfies: [Materialized Harness initialization](../problem/knowledge-authority-and-customization.md#materialized-harness-initialization).
 - Related-to: [Usable Markdown-first guidance](../problem/knowledge-reconstruction-and-learning.md#usable-markdown-first-guidance).
 - Related-to: [Markdown-first core operation](../governance/product-operating-boundaries.md#markdown-first-core-operation).
+- Related-to: [Verified tagged publication](package-release.md#verified-tagged-publication), which delivers this repository's verified bundle through npm and GitHub Releases without imposing its delivery process on adopting projects.
 - [Package candidate and starter artifact provision](#package-candidate-and-starter-artifact-provision) supersedes [Superseded: shared guidance artifact provision](#superseded-shared-guidance-artifact-provision). [Superseded: shared guidance artifact provision](#superseded-shared-guidance-artifact-provision) remains as historical traceability only; package artifacts are candidates for initialization and update review rather than active runtime guidance.
 
 #### Responsibilities

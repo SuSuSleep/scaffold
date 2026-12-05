@@ -82,6 +82,8 @@ node --test test/lint-presets.test.js
 
 ## Development
 
+Stable release tags trigger GitHub Actions to verify the committed version, run the tests, and publish the same checked `.tgz` to npm and GitHub Releases. A tag such as `v0.4.1` must match `package.json` and both lockfile version fields. Configure npm Trusted Publishing once before the first run; see the repository's [release procedure](https://github.com/SuSuSleep/scaffold/blob/main/.github/RELEASING.md) for setup, tagging, and recovery.
+
 The repository’s `.scaffold/` is the single maintained source for both its active Harness and the distributed starter bundle. Edit guidance there; the same files are followed locally and packaged for other projects. There are no separate root `defaults/` or `skills/` copies. The package explicitly includes the agent guide, Knowledge Model, Schema, Rules, Templates, and Skills. The guide’s final lifecycle-state section is included unchanged in the published bundle and in comparison; initialization records target-specific state only after successful completion. Practices specific to developing Scaffold belong in repository instructions outside the distributed Harness.
 
 ```bash
