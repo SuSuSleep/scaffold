@@ -49,6 +49,39 @@ Use `migrate-references` for reference repair and document or object conflicts, 
 
 When a new Scaffold version cannot be adopted through ordinary replacement, use the `migrate-project` workflow Skill. Migration remains an explicit, project-owned activity; Scaffold does not perform automatic semantic migrations.
 
+## Specialized Writing Agent
+
+Use `$init-writing-agent` to delegate writing to a separate `codex exec` process with its own local basic instructions. The entry Skill, owner-provided `SOUL.md`, launch script, and discovery metadata live in `.scaffold/skills/init-writing-agent/`. The main agent passes the task and context; the Writing Agent chooses its own methods. Optional internal `skills/` and `prompts/` can be added locally; the first version needs neither.
+
+The extension requires Bash, Node.js 20 or later, and an authenticated Codex CLI supporting `model_instructions_file`. Pass the writing task through stdin and native `codex exec` options as arguments:
+
+```bash
+bash .scaffold/skills/init-writing-agent/scripts/invoke.sh \
+  --sandbox read-only --ephemeral <<'TASK'
+Rewrite this sentence in plain English: We will utilize the existing mechanism.
+TASK
+```
+
+The launcher preserves the working directory, input, output, diagnostics, and process outcome. It applies the Soul only to the child invocation and does not edit project or global configuration. Other applicable host/project instructions and configuration may still be loaded; this is not complete context isolation. Existing projects adopt this new Skill through `adopt-harness-update`.
+
+## Interview answers
+
+Use `$write-interview-answer` with an interview question, company/role/culture context, and your source facts. It launches a direct writer and a fresh reviewer under the Writing Agent Soul. The reviewer receives the original context and first draft, improving the listener's understanding only where needed. An effective draft stays unchanged. The result contains narrative issues, a revised spoken answer, and material limitations when applicable.
+
+The public Skill and its two internal Skills and Prompts live in `.scaffold/skills/write-interview-answer/`. The workflow reuses the project-local `init-writing-agent` launcher and Soul. To invoke the runner directly, pass JSON on stdin:
+
+```bash
+bash .scaffold/skills/write-interview-answer/scripts/invoke.sh <<'CONTEXT'
+{
+  "question": "Why did you choose an incremental rollout?",
+  "companyCultureContext": "Engineering role; values measured risk and clear communication.",
+  "sourceFacts": "I chose a small traffic share to detect compatibility problems before expanding. No timing or revenue metrics were collected."
+}
+CONTEXT
+```
+
+`question` and `sourceFacts` are required nonempty strings; `companyCultureContext` is optional. The runner accepts no CLI arguments. It inherits the configured model and working directory, uses two fresh ephemeral read-only Codex invocations, cleans temporary results, and writes only the successful final response to stdout. Diagnostics go to stderr; failed or empty stages stop without retries or a draft fallback. The experimental no-Skills/no-external-sources/no-file-edits instructions are separate test controls, not production Prompt requirements. Inherited host guidance and Skills can still affect either process.
+
 ## Language-aware linting
 
 `implement-change` uses the internal `lint-code` Skill to identify affected languages and package boundaries, repair lint violations, and rerun non-mutating checks. Initial language Rules cover JavaScript/TypeScript with ESLint and Python with Ruff. Mixed-language changes resolve each affected scope separately.

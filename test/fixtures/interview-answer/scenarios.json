@@ -1,0 +1,28 @@
+{
+  "focusedAnswer": {
+    "question": "Why did you choose an incremental rollout instead of a full migration?",
+    "companyCultureContext": "Fictional company Northstar Systems, software engineering role. Values measured risk and clear communication. This is test context, not a claim about a real company.",
+    "sourceFacts": "I compared a full migration with an incremental rollout. I chose a small share of traffic so we could detect compatibility problems before expanding. That gave us a clear point to pause and fix problems while limiting the impact. We caught a compatibility issue on that small traffic share, paused, fixed it, and then expanded. I learned to make the decision to expand depend on observed behavior rather than optimism. The broader project also included a dashboard redesign with three color themes and a hiring plan. No revenue, timing, or percentage improvement was measured."
+  },
+  "materialLimitation": {
+    "question": "How much did your deployment checklist reduce deployment time?",
+    "companyCultureContext": "Fictional engineering role that values evidence-based claims.",
+    "sourceFacts": "I simplified the deployment checklist by removing obsolete steps and clarifying the order of the remaining steps. Two teammates said the checklist was easier to follow. We did not collect deployment timing or error-rate data. I cannot quantify a time improvement or establish that deployments became faster."
+  },
+  "effectiveDraft": {
+    "context": {
+      "question": "Why did you choose an incremental rollout instead of a full migration?",
+      "companyCultureContext": "Fictional engineering role; values measured risk.",
+      "sourceFacts": "I chose an incremental rollout so we could test compatibility on a small share of traffic before expanding. It gave us a clear point to pause and fix problems while keeping the impact limited."
+    },
+    "draft": "I chose an incremental rollout because it let us test compatibility on a small share of traffic before expanding. That gave us a clear point to pause and fix problems while keeping the impact limited."
+  },
+  "narrativeIssues": {
+    "context": {
+      "question": "Why did you choose an incremental rollout instead of a full migration?",
+      "companyCultureContext": "Fictional engineering role; values measured risk and clear communication.",
+      "sourceFacts": "I compared a full migration with incremental rollout. I chose incremental rollout because a small traffic share let us detect compatibility problems before expanding. We found a compatibility issue, paused, fixed it, and then expanded. I learned to base expansion on observed behavior. The project also included a dashboard redesign with three themes, which did not affect this rollout decision."
+    },
+    "draft": "The project included a dashboard redesign with three themes, and there was a lot to coordinate. I chose incremental rollout. We found an issue, fixed it, and expanded. We wanted to find compatibility problems on a small share of traffic before expanding, which is why I chose incremental rollout. The approach helped us find issues before expanding. I learned to base expansion on observed behavior."
+  }
+}

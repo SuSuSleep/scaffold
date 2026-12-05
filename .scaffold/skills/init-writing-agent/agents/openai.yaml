@@ -1,0 +1,4 @@
+interface:
+  display_name: "Initialize Writing Agent"
+  short_description: "Delegate writing to a specialized Codex agent"
+  default_prompt: "Use $init-writing-agent to delegate this writing task with its source material and constraints."

@@ -23,11 +23,13 @@ The bundled workflow inventory is below. Projects may add, replace, or retire lo
 - [evolve-project-rules](skills/evolve-project-rules/SKILL.md)
 - [implement-change](skills/implement-change/SKILL.md)
 - [initialize-project](skills/initialize-project/SKILL.md)
+- [init-writing-agent](skills/init-writing-agent/SKILL.md)
 - [learn-from-finding](skills/learn-from-finding/SKILL.md)
 - [migrate-project](skills/migrate-project/SKILL.md)
 - [migrate-references](skills/migrate-references/SKILL.md)
 - [reconcile-project-change](skills/reconcile-project-change/SKILL.md)
 - [reconstruct-project-knowledge](skills/reconstruct-project-knowledge/SKILL.md)
+- [write-interview-answer](skills/write-interview-answer/SKILL.md)
 
 ### Workflow and Supporting Skill Conventions
 
@@ -77,7 +79,7 @@ Use `migrate-references` for reference repair and document or object conflicts. 
 ## Scaffold Project State
 
 Initialization: complete
-Last Reviewed Scaffold Version: 0.3.5
+Last Reviewed Scaffold Version: 0.4.1
 Installed At: 2026-09-07T18:49:32.882Z
-Last Updated: 2026-11-18T14:47:49.445Z
+Last Updated: 2026-12-05T12:52:00.909Z
 <!-- scaffold:state:end -->

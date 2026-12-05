@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write Interview Answer"
+  short_description: "Draft and revise a source-grounded interview answer"
+  default_prompt: "Use $write-interview-answer with my interview question, company context, and source facts."
