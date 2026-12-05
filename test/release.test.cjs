@@ -171,8 +171,11 @@ function publicationFixture(t) {
       return ok();
     }
     if (command === 'gh' && args[0] === 'api') {
-      if (!state.release) {return { status: 1, stdout: 'HTTP/2.0 404 Not Found\r\n\r\n{"message":"Not Found"}', stderr: 'gh: Not Found (HTTP 404)' };}
-      return ok('HTTP/2.0 200 OK\r\n\r\n' + JSON.stringify(state.release));
+      const byTag = args[2].includes('/releases/tags/');
+      if (byTag && (!state.release || state.release.draft)) {
+        return { status: 1, stdout: 'HTTP/2.0 404 Not Found\r\n\r\n{"message":"Not Found"}', stderr: 'gh: Not Found (HTTP 404)' };
+      }
+      return ok('HTTP/2.0 200 OK\r\n\r\n' + JSON.stringify(byTag ? state.release : state.release ? [state.release] : []));
     }
     if (command === 'gh' && args[0] === 'release' && args[1] === 'create') {
       assert.ok(args.includes('--verify-tag'));
@@ -283,9 +286,9 @@ test('GitHub lookup, upload, source identity and asset-byte conflicts remain vis
     assert.equal(context.calls.some(([, , verb]) => ['create', 'upload'].includes(verb)), false);
   }
   delete context.state.failures['gh api'];
-  context.state.release = { tag_name: '0.4.0', draft: false, prerelease: false, assets: [] };
+  context.state.release = { tag_name: context.record.tag, draft: false, prerelease: true, assets: [] };
   assert.throws(context.publish, /identity|tag|GitHub/i);
-  context.state.release.tag_name = context.record.tag;
+  context.state.release.prerelease = false;
   context.state.failures['gh release'] = { status: 1, stdout: '', stderr: 'upload failed' };
   assert.throws(context.publish, /GitHub|upload/i);
   delete context.state.failures['gh release'];
@@ -302,4 +305,23 @@ test('tampering with the handoff archive fails before any registry calls', (t) =
   fs.appendFileSync(path.join(context.directory, 'release-artifacts', context.record.filename), 'tampered');
   assert.throws(context.publish, /integrity|archive/i);
   assert.equal(context.calls.length, 0);
+});
+
+
+test('GitHub lookup finds drafts across release-list pages and rejects invalid responses', () => {
+  const { githubRelease } = releaseHelper();
+  const draft = { tag_name: '0.4.1', draft: true, prerelease: false, assets: [] };
+  const calls = [];
+  const execute = (command, args) => {
+    calls.push([command, ...args]);
+    const releases = args[2].endsWith('page=1')
+      ? Array.from({ length: 100 }, (_, i) => ({ tag_name: `other-${i}` })) : [draft];
+    return { status: 0, stdout: 'HTTP/2.0 200 OK\n\n' + JSON.stringify(releases) };
+  };
+  assert.deepEqual(githubRelease(execute, '.', '0.4.1'), draft);
+  assert.equal(calls.length, 2);
+  assert.ok(calls[1][3].endsWith('page=2'));
+  for (const response of ['{}', '[null]', JSON.stringify([draft, draft])]) {
+    assert.throws(() => githubRelease(() => ({ status: 0, stdout: 'HTTP/2.0 200 OK\n\n' + response }), '.', '0.4.1'), /GitHub|response|duplicate/i);
+  }
 });

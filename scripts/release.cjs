@@ -110,19 +110,29 @@ function packRelease({ directory = process.cwd(), tag, execute = executeCommand 
 }
 
 function githubRelease(execute, directory, tag) {
-  const result = execute('gh', ['api', '--include', `repos/${REPOSITORY}/releases/tags/${tag}`], directory);
-  if (result.error) { throw new Error(`GitHub lookup: ${result.error.message}`); }
-  const response = String(result.stdout || '');
-  const status = Number(response.match(/^HTTP\/[\d.]+\s+(\d{3})\b/)?.[1]);
-  if (status === 404) { return null; }
-  if (result.status !== 0 || status !== 200) { throw new Error(`GitHub lookup failed (HTTP ${status || 'unknown'}): ${result.stderr || ''}`); }
-  const boundary = response.match(/\r?\n\r?\n/);
-  if (!boundary) { throw new Error('GitHub lookup returned an invalid response'); }
-  const release = json(response.slice(boundary.index + boundary[0].length), 'GitHub lookup');
-  if (release?.tag_name !== tag || typeof release.draft !== 'boolean' || release.prerelease !== false || !Array.isArray(release.assets)) {
-    throw new Error('GitHub release identity or response does not match the stable release tag');
+  for (let page = 1; ; page++) {
+    const result = execute('gh', ['api', '--include', `repos/${REPOSITORY}/releases?per_page=100&page=${page}`], directory);
+    if (result.error) { throw new Error(`GitHub lookup: ${result.error.message}`); }
+    const response = String(result.stdout || '');
+    const status = Number(response.match(/^HTTP\/[\d.]+\s+(\d{3})\b/)?.[1]);
+    if (result.status !== 0 || status !== 200) { throw new Error(`GitHub lookup failed (HTTP ${status || 'unknown'}): ${result.stderr || ''}`); }
+    const boundary = response.match(/\r?\n\r?\n/);
+    if (!boundary) { throw new Error('GitHub lookup returned an invalid response'); }
+    const releases = json(response.slice(boundary.index + boundary[0].length), 'GitHub lookup');
+    if (!Array.isArray(releases) || releases.some((release) => !release || typeof release.tag_name !== 'string')) {
+      throw new Error('GitHub release list returned an invalid response');
+    }
+    const matches = releases.filter((release) => release.tag_name === tag);
+    if (matches.length > 1) { throw new Error('GitHub release list has duplicate matching tags'); }
+    if (matches.length === 1) {
+      const release = matches[0];
+      if (typeof release.draft !== 'boolean' || release.prerelease !== false || !Array.isArray(release.assets)) {
+        throw new Error('GitHub release identity or response does not match the stable release tag');
+      }
+      return release;
+    }
+    if (releases.length < 100) { return null; }
   }
-  return release;
 }
 
 function verifyGitHubAsset(execute, directory, record) {
@@ -206,4 +216,4 @@ if (require.main === module) {
   try { main(); } catch (error) { console.error(`release: ${error.message}`); process.exitCode = 1; }
 }
 
-module.exports = { validateMetadata, validateSource, packRelease, publishRelease };
+module.exports = { validateMetadata, validateSource, packRelease, publishRelease, githubRelease };
