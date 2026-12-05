@@ -49,6 +49,10 @@ See Shared Architecture for component assignments and interaction boundaries.
 
 Support reusable methods without allowing a model-invoked Skill to redefine a workflow Skill's sequence and required outcomes.
 
+Relationships:
+
+- Satisfies: [TDD by default with local policy ownership](../problem/change-lifecycle-and-reconciliation.md#tdd-by-default-with-local-policy-ownership).
+
 #### Responsibilities
 
 Uses shared Responsibilities [Reusable method guidance](#reusable-method-guidance) defined in Shared Architecture.
@@ -105,7 +109,7 @@ See Shared Architecture for component assignments and interaction boundaries.
 
 Realizes: [Method-flexible work guidance](#method-flexible-work-guidance) and [Context and impact collection](#context-and-impact-collection)
 
-Provide concise Skills for methods such as context collection, change impact analysis, optional TDD, and verification without embedding project policy or complete lifecycle logic in a Skill. Context collection takes its target, completion criteria, and applicable scope and authority constraints from its caller, and returns source-located observations, evidence-linked inferences with rationale and material conditions, limits, and a completion assessment. Supported conclusions are distinguished from unverified hypotheses, and insufficient evidence does not require an inference. The external agent host executes these adaptive methods; the Skill supplies guidance rather than an independent runtime.
+Provide concise Skills for methods such as context collection, change impact analysis, TDD under the active local policy, and verification without embedding project policy or complete lifecycle logic in a Skill. Context collection takes its target, completion criteria, and applicable scope and authority constraints from its caller, and returns source-located observations, evidence-linked inferences with rationale and material conditions, limits, and a completion assessment. Supported conclusions are distinguished from unverified hypotheses, and insufficient evidence does not require an inference. The external agent host executes these adaptive methods; the Skill supplies guidance rather than an independent runtime.
 
 Relationships:
 
@@ -127,6 +131,7 @@ Relationships:
   - [Accepted-change lifecycle](../problem/change-lifecycle-and-reconciliation.md#accepted-change-lifecycle)
 - [Method-flexible work guidance](#method-flexible-work-guidance) satisfies:
   - [Accepted-change lifecycle](../problem/change-lifecycle-and-reconciliation.md#accepted-change-lifecycle)
+  - [TDD by default with local policy ownership](../problem/change-lifecycle-and-reconciliation.md#tdd-by-default-with-local-policy-ownership)
 - [Context and impact collection](#context-and-impact-collection) supports [Accepted-change lifecycle management](#accepted-change-lifecycle-management) and [Method-flexible work guidance](#method-flexible-work-guidance).
 - [Project Knowledge reconciliation](#project-knowledge-reconciliation) satisfies:
   - [Independently reconciled Project Knowledge](../problem/change-lifecycle-and-reconciliation.md#independently-reconciled-project-knowledge)
@@ -134,6 +139,14 @@ Relationships:
 ## Design and Decisions
 
 The entries in this section are Decisions; explicitly superseded entries remain historical.
+
+<a id="starter-tdd-policy-in-a-local-rule"></a>
+
+### Starter TDD policy in a local Rule
+
+Supply `verification.tdd` in the distributed Rule collection so newly adopting projects receive an active test-first policy without an additional user request. The agent guided by `initialize-project` retains that baseline while reviewing explicit project alternatives and conflicts. The `implement-change` workflow resolves it before realization, and the host follows the existing `implement-with-tdd` method when the Rule applies. Test scope, test-first sequencing, and exception procedures belong to the local Rule and method Skill rather than being duplicated in durable knowledge.
+
+Keeping the requirement in a replaceable Rule preserves local policy ownership and method-flexible workflows. The host performs adaptive implementation and interprets test outcomes; the Skill provides instructions, and existing test tools execute checks. CLI materialization copies guidance without running tests or enforcing a deterministic TDD gate. Existing initialized projects receive this as a candidate for deliberate update adoption; a package update does not silently replace their policy.
 
 <a id="workflow-skill-owns-outcomes-model-invoked-skill-owns-method"></a>
 
@@ -184,6 +197,70 @@ Model-invoked Skills remain concise, tactical, and reusable across workflow Skil
 Change definition, candidate knowledge writing, implementation, artifact evolution, and migration use this method to identify affected elements and consistency work. Update adoption separates candidate-change effects from project-specific trade-offs and owner decisions; `analyze-rule-conflicts` retains Rule conflict analysis. Finding learning retains root-cause and generalization outcomes without assigning them to change impact analysis. Independent review may use change impact tracing to inspect dependent knowledge, while semantic and representation review remain the reviewer's responsibility.
 
 ## Verification Items
+
+<a id="starter-tdd-policy-materialization"></a>
+
+### Starter TDD policy materialization
+
+Verifies:
+
+- [New adoption receives the TDD baseline](../problem/change-lifecycle-and-reconciliation.md#new-adoption-receives-the-tdd-baseline).
+
+Scope:
+
+- package contents and ordinary materialization of the local default Rule.
+
+Expected evidence:
+
+- an extracted package supplies the TDD Rule to a newly initialized project without executing tests or overwriting customized local Rule content.
+
+<a id="initialization-retains-the-tdd-default"></a>
+
+### Initialization retains the TDD default
+
+Verifies:
+
+- [New adoption receives the TDD baseline](../problem/change-lifecycle-and-reconciliation.md#new-adoption-receives-the-tdd-baseline).
+
+Scope:
+
+- agent execution of the initialization Rule-baseline phase.
+
+Expected evidence:
+
+- the host retains the supplied TDD policy without an opt-in question or an unsupported inference from existing test files. Copying or inspecting Skill text alone does not establish this adaptive result.
+
+<a id="default-test-first-implementation"></a>
+
+### Default test-first implementation
+
+Verifies:
+
+- [Behavior changes follow the test-first default](../problem/change-lifecycle-and-reconciliation.md#behavior-changes-follow-the-test-first-default).
+
+Scope:
+
+- host-guided software implementation and actual test-tool outcomes under the default policy.
+
+Expected evidence:
+
+- a representative behavior change records intended failing tests before production changes and passing tests afterward, including affected interaction coverage; blocked test prerequisites remain explicit rather than producing a false TDD completion claim. Non-behavior changes do not require artificial failing tests.
+
+<a id="local-testing-policy-customization"></a>
+
+### Local testing policy customization
+
+Verifies:
+
+- [Explicit local testing policy remains owned by the project](../problem/change-lifecycle-and-reconciliation.md#explicit-local-testing-policy-remains-owned-by-the-project).
+
+Scope:
+
+- agent resolution of explicit project testing policy during initialization or Rule evolution.
+
+Expected evidence:
+
+- an explicit local alternative is preserved or deliberately reconciled, genuine conflicts are surfaced, and test structure alone does not replace the starter policy.
 
 <a id="project-knowledge-reconciliation-gate"></a>
 

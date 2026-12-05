@@ -60,7 +60,7 @@ Constrains:
 
 Concept: Constraint
 
-The initial product does not replace Git, issue tracking, CI/CD, or project-management systems; require Scrum, TDD, a knowledge graph, or a vector database; automatically reconcile conflicting documentation; preserve every temporary execution artifact as durable knowledge; or maintain compatibility through configuration inheritance. Model Migration Crosswalks record project-owned decisions but do not automate semantic migration. Migration and conflict resolution remain deliberate, project-owned work.
+The initial product does not replace Git, issue tracking, CI/CD, or project-management systems; require Scrum, a knowledge graph, or a vector database; automatically reconcile conflicting documentation; preserve every temporary execution artifact as durable knowledge; or maintain compatibility through configuration inheritance. TDD is the starter implementation policy under [TDD by default with local policy ownership](../problem/change-lifecycle-and-reconciliation.md#tdd-by-default-with-local-policy-ownership), and projects retain authority to change that local Rule. Model Migration Crosswalks record project-owned decisions but do not automate semantic migration. Migration and conflict resolution remain deliberate, project-owned work.
 
 Constrains:
 

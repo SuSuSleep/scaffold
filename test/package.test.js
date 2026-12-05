@@ -37,6 +37,7 @@ test('the actual package contains the current Harness and initializes independen
   assert.equal(result.status, 0, result.stderr);
   const [manifest] = JSON.parse(result.stdout);
   const packaged = manifest.files.map((file) => file.path);
+  assert.ok(packaged.includes('.scaffold/rules/verification/tdd.md'), 'new adopters must receive the default TDD Rule');
   const expected = filesUnder(path.join(repository, '.scaffold'))
     .map((name) => `.scaffold/${name}`).sort();
   assert.deepEqual(packaged.filter((name) => name.startsWith('.scaffold/')).sort(), expected);
@@ -77,7 +78,16 @@ test('the actual package contains the current Harness and initializes independen
       path.join(target, '.scaffold/skills/migrate-references'));
   }
   assert.match(run('status', target), /Harness Structure: complete/);
+  assert.match(run('status', target), /Rule: verification\.tdd/);
   assert.match(run('diff', target), /Agent Skill Links: complete/);
+  const customizedTarget = path.join(temporary, 'customized-target');
+  const customRulePath = path.join(customizedTarget, '.scaffold/rules/verification/tdd.md');
+  const customRule = '# verification.tdd\n\n## Applies When\n\n- Changes to the payment service\n\n## Guidance\n\n- Use the project-owned test-first policy for this scope.\n';
+  fs.mkdirSync(path.dirname(customRulePath), { recursive: true });
+  fs.writeFileSync(customRulePath, customRule);
+  run('init', customizedTarget);
+  assert.equal(fs.readFileSync(customRulePath, 'utf8'), customRule);
+  assert.match(run('status', customizedTarget), /Rule: verification\.tdd/);
   const guide = path.join(target, '.scaffold/agent-guide.md');
   fs.appendFileSync(guide, '\nProject-owned change.\n');
   const before = fs.readFileSync(guide);

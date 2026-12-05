@@ -86,6 +86,8 @@ Applicable code and style conventions, reusable testing practices and quality ga
 
 Revise local Rules only from explicit repository instructions, existing engineering documentation, build or CI conventions, formatter or linter configuration, test structure, or other strong evidence. Do not invent a project convention: leave it undefined or record the uncertainty. Review overlapping local Rules for compatible specialization, semantic contradiction, redundancy, or unknown intent.
 
+Retain the materialized `verification.tdd` Rule as the starter testing policy without asking the user to opt in or supply another per-task TDD request. This is an explicit Harness default, not an inferred team convention. Review evidence for test commands, unit and integration boundaries, and prerequisites needed to follow it. Existing tests or framework dependencies alone do not establish an alternative policy. Preserve customized local Rules and explicit user choices; resolve genuine conflicts with project guidance through the applicable Rule-evolution process. An owner may deliberately revise or retire the default. Retaining the Rule does not install a test framework or demonstrate a completed TDD cycle.
+
 Establish language lint sources as part of this agent-run Phase:
 
 - Start from the active local `.scaffold` preset sources in the starter language Rules; no initial source-selection question is required.

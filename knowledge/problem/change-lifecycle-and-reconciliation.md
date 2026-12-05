@@ -29,6 +29,20 @@ Relationships:
 - Satisfied-by: [Method-flexible work guidance](../solution/change-lifecycle-and-methods.md#method-flexible-work-guidance).
 - Related-to: [Initial product scope boundaries](../governance/product-operating-boundaries.md#initial-product-scope-boundaries).
 
+<a id="tdd-by-default-with-local-policy-ownership"></a>
+
+### TDD by default with local policy ownership
+
+The starter Harness must require test-driven development for additions or changes to software behavior and defect fixes without a separate user opt-in. Initialization must retain that supplied baseline unless explicit project guidance or user direction establishes a deliberate local alternative. Projects must remain able to revise or retire the local policy. Existing tests or a test framework alone do not establish an alternative policy.
+
+The default must require observing relevant tests fail for the intended missing behavior before changing production code, followed by passing tests and safe refactoring. Verification remains proportionate to the changed behavior; purely documentary, formatting, or equivalent mechanical changes must not require artificial failing tests. Unavailable test prerequisites must remain visible rather than being treated as completed TDD or silently authorizing implementation before tests.
+
+Relationships:
+
+- Related-to: [Accepted-change lifecycle](#accepted-change-lifecycle).
+- Related-to: [Project-local Project Rule collection](knowledge-authority-and-customization.md#project-local-project-rule-collection).
+- Satisfied-by: [Method-flexible work guidance](../solution/change-lifecycle-and-methods.md#method-flexible-work-guidance).
+
 <a id="independently-reconciled-project-knowledge"></a>
 
 ### Independently reconciled Project Knowledge
@@ -62,6 +76,72 @@ When:
 Then:
 
 - review establishes acceptance before its selected downstream Workflow begins.
+
+<a id="new-adoption-receives-the-tdd-baseline"></a>
+
+### New adoption receives the TDD baseline
+
+For:
+
+- [TDD by default with local policy ownership](#tdd-by-default-with-local-policy-ownership)
+
+Given:
+
+- a project adopts the starter Harness without an established alternative testing policy.
+
+When:
+
+- guidance is materialized and the agent-run initialization workflow establishes the Rule baseline.
+
+Then:
+
+- an active local TDD policy is present and retained without asking the user to opt in; and
+- supplying the policy does not claim that tests have run or that a testing framework has been installed.
+
+<a id="behavior-changes-follow-the-test-first-default"></a>
+
+### Behavior changes follow the test-first default
+
+For:
+
+- [TDD by default with local policy ownership](#tdd-by-default-with-local-policy-ownership)
+
+Given:
+
+- the default TDD policy applies to an accepted software behavior change or defect fix.
+
+When:
+
+- the agent implements the change.
+
+Then:
+
+- relevant tests demonstrate the intended missing behavior before production code changes, then pass after implementation;
+- test scope remains proportionate, including real affected interactions where their verification is required;
+- unavailable test prerequisites are reported without a false completion claim or an implicit switch to tests after implementation; and
+- changes outside the policy's behavior scope do not acquire artificial failing tests merely to imitate TDD.
+
+<a id="explicit-local-testing-policy-remains-owned-by-the-project"></a>
+
+### Explicit local testing policy remains owned by the project
+
+For:
+
+- [TDD by default with local policy ownership](#tdd-by-default-with-local-policy-ownership)
+
+Given:
+
+- project guidance or user direction establishes a deliberate scoped alternative to the starter TDD policy.
+
+When:
+
+- initialization or later Rule evolution resolves the applicable policy.
+
+Then:
+
+- explicit project choices are preserved or deliberately reconciled rather than overwritten by the starter bundle;
+- actual policy conflicts remain visible until resolved; and
+- ordinary test files or framework dependencies alone are not interpreted as a decision to replace the default.
 
 <a id="project-knowledge-is-independently-reconciled"></a>
 
