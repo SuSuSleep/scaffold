@@ -33,10 +33,10 @@ function json(text, label) {
 }
 
 function validateMetadata(tag, manifest, lock) {
-  if (typeof tag !== 'string' || !/^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(tag) || tag.trim() !== tag) {
-    throw new Error('Release tag must be canonical vMAJOR.MINOR.PATCH (stable versions only)');
+  if (typeof tag !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(tag) || tag.trim() !== tag) {
+    throw new Error('Release tag must be canonical MAJOR.MINOR.PATCH without a prefix (stable versions only)');
   }
-  const version = tag.slice(1);
+  const version = tag;
   if (manifest.version !== version || lock.version !== version || lock.packages?.['']?.version !== version) {
     throw new Error(`Release version mismatch: tag=${version}, manifest=${manifest.version}, lock=${lock.version}, lock package=${lock.packages?.['']?.version}`);
   }
@@ -189,7 +189,7 @@ function publishRelease({ directory = process.cwd(), tag, execute = executeComma
 function main(args = process.argv.slice(2)) {
   const [command, tag] = args;
   if (args.length !== 2 || !['validate', 'pack', 'publish'].includes(command)) {
-    throw new Error('Usage: node scripts/release.cjs <validate|pack|publish> <vMAJOR.MINOR.PATCH>');
+    throw new Error('Usage: node scripts/release.cjs <validate|pack|publish> <MAJOR.MINOR.PATCH>');
   }
   if (process.env.GITHUB_ACTIONS === 'true' && (process.env.GITHUB_REPOSITORY !== REPOSITORY || process.env.GITHUB_REF_TYPE !== 'tag' || process.env.GITHUB_REF_NAME !== tag)) {
     throw new Error('Release execution requires the intended repository and matching pushed tag');

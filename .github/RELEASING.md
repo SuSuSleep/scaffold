@@ -1,6 +1,6 @@
 # Releasing Scaffold
 
-Commit matching versions in `package.json` and both lockfile version fields, then push a stable `vMAJOR.MINOR.PATCH` tag. The [release workflow](workflows/release.yml) validates the committed version, tests on Node 20 and 24, and publishes one verified archive to npm and GitHub Releases.
+Commit matching versions in `package.json` and both lockfile version fields, then push a stable `MAJOR.MINOR.PATCH` tag without a prefix. The [release workflow](workflows/release.yml) validates the committed version, tests on Node 20 and 24, and publishes one verified archive to npm and GitHub Releases.
 
 This repository publishes `@sususleep/scaffold` from `SuSuSleep/scaffold`.
 
@@ -27,9 +27,9 @@ Use an npm account with package publishing rights. See [npm Trusted Publishing](
 For the prepared `0.4.1` release, first commit the version files and workflow changes, then tag that commit:
 
 ```bash
-git tag -a v0.4.1 -m "Release 0.4.1"
+git tag -a 0.4.1 -m "Release 0.4.1"
 git push origin main
-git push origin v0.4.1
+git push origin 0.4.1
 ```
 
 Use the intended release branch; this example uses `main`. The tagged commit must contain the workflow, helper, and matching version files.
@@ -37,13 +37,13 @@ Use the intended release branch; this example uses `main`. The tagged commit mus
 For later releases, from a clean working tree on the intended branch:
 
 ```bash
-npm version patch -m "Release %s"
+npm version patch --tag-version-prefix="" -m "Release %s"
 git push origin main --follow-tags
 ```
 
-`npm version` updates both files and creates a commit and annotated tag. Use `minor` or an explicit stable version as needed. See [npm version](https://docs.npmjs.com/cli/v11/commands/npm-version/). Keep unrelated changes out of the release commit.
+`npm version` updates both files and creates a commit and annotated tag. The empty `--tag-version-prefix` produces a numeric tag instead of npm's default prefix. Use `minor` or an explicit stable version as needed. See [npm version](https://docs.npmjs.com/cli/v11/commands/npm-version/). Keep unrelated changes out of the release commit.
 
-Only canonical stable tags such as `v0.4.1` are supported. Prerelease tags, build metadata, leading-zero components, and mismatches fail validation before publication. Branch pushes do not trigger publication. The workflow publishes stable versions to npm's `latest` dist-tag.
+Only unprefixed canonical stable tags such as `0.4.1` are supported. Tags such as `v0.4.1` do not trigger this workflow. Prerelease tags, build metadata, leading-zero components, and mismatches fail validation before publication. Branch pushes do not trigger publication. The workflow publishes stable versions to npm's `latest` dist-tag.
 
 ## What the workflow verifies
 

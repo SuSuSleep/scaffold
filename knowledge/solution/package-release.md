@@ -55,7 +55,7 @@ The workflow-to-helper interface includes tag and repository identity, committed
 
 ### Committed version is the release source
 
-Require the manifest and both lockfile package-version locations to match the stable tag. Reject unsupported tag forms and branch-triggered publication. The pipeline does not derive and rewrite package versions from a tag or push corrective version commits. This preserves a reproducible association among tagged source, package version, and release attachment.
+Require the manifest and both lockfile package-version locations to match the stable `MAJOR.MINOR.PATCH` tag without a prefix. Reject unsupported tag forms and branch-triggered publication. The pipeline does not derive and rewrite package versions from a tag or push corrective version commits. This preserves a reproducible association among tagged source, package version, and release attachment.
 
 Repository-specific workflow code and release procedures live outside the distributed Harness. The package's recorded project initialization and update-review state remains ordinary bundle content; release preparation does not fabricate a new Harness review attestation.
 

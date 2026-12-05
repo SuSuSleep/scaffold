@@ -15,7 +15,7 @@ Maintainers should publish a verified Scaffold version by pushing its release ta
 
 ### Release tags identify committed versions
 
-A pushed stable release tag must identify the version already committed in the package manifest and both package-version locations in the lockfile. The initial supported tag form is canonical `vMAJOR.MINOR.PATCH`, without leading-zero components, prerelease identifiers, or build metadata. Unsupported tags and version mismatches must stop release work before publication. The pipeline must not rewrite versions or create corrective commits.
+A pushed stable release tag must identify the version already committed in the package manifest and both package-version locations in the lockfile. The supported tag form is canonical `MAJOR.MINOR.PATCH`, without a prefix, leading-zero components, prerelease identifiers, or build metadata. Unsupported tags and version mismatches must stop release work before publication. The pipeline must not rewrite versions or create corrective commits.
 
 Relationships:
 

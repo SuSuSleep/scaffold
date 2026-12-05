@@ -49,7 +49,7 @@ function fixture(t) {
   for (const args of [
     ['init', '--quiet'], ['add', '.'],
     ['-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '--quiet', '-m', 'fixture'],
-    ['tag', 'v0.4.1'],
+    ['tag', '0.4.1'],
   ]) {assert.equal(run('git', args, directory).status, 0);}
   return directory;
 }
@@ -59,7 +59,7 @@ test('release identity accepts a matching stable tag without mutating metadata',
   const manifest = config();
   const lock = lockfile();
   const before = JSON.stringify({ manifest, lock });
-  const result = validateMetadata('v0.4.1', manifest, lock);
+  const result = validateMetadata('0.4.1', manifest, lock);
   assert.equal(result.version, '0.4.1');
   assert.equal(result.filename, 'sususleep-scaffold-0.4.1.tgz');
   assert.equal(JSON.stringify({ manifest, lock }), before);
@@ -67,30 +67,30 @@ test('release identity accepts a matching stable tag without mutating metadata',
 
 test('unsupported tags, each version mismatch and wrong publication identity are rejected', () => {
   const { validateMetadata } = releaseHelper();
-  for (const tag of ['0.4.1', 'v01.4.1', 'v0.04.1', 'v0.4.01', 'v0.4.1-rc.1', 'v0.4.1+build', 'main', 'v0.4.1\n', 'v0.4.1;echo bad']) {
+  for (const tag of ['v0.4.1', '01.4.1', '0.04.1', '0.4.01', '0.4.1-rc.1', '0.4.1+build', 'main', '0.4.1\n', '0.4.1;echo bad']) {
     assert.throws(() => validateMetadata(tag, config(), lockfile()), /tag/i, tag);
   }
   const changedManifest = config();
   changedManifest.version = '0.4.2';
-  assert.throws(() => validateMetadata('v0.4.1', changedManifest, lockfile()), /version/i);
+  assert.throws(() => validateMetadata('0.4.1', changedManifest, lockfile()), /version/i);
   for (const location of ['root', 'package']) {
     const lock = lockfile();
     if (location === 'root') {lock.version = '0.4.2';}
     else {lock.packages[''].version = '0.4.2';}
-    assert.throws(() => validateMetadata('v0.4.1', config(), lock), /version/i);
+    assert.throws(() => validateMetadata('0.4.1', config(), lock), /version/i);
   }
   for (const patch of [
     { name: '@someone/other' },
     { repository: { type: 'git', url: 'git+https://github.com/other/repo.git' } },
     { publishConfig: { access: 'restricted', registry: 'https://registry.npmjs.org/' } },
     { publishConfig: { access: 'public', registry: 'https://example.invalid/' } },
-  ]) {assert.throws(() => validateMetadata('v0.4.1', { ...config(), ...patch }, lockfile()), /identity|repository|registry|public/i);}
+  ]) {assert.throws(() => validateMetadata('0.4.1', { ...config(), ...patch }, lockfile()), /identity|repository|registry|public/i);}
 });
 
 test('real tagged-source preparation packs and initializes the complete archive without changing versions', (t) => {
   const directory = fixture(t);
   const before = ['package.json', 'package-lock.json'].map((file) => fs.readFileSync(path.join(directory, file), 'utf8'));
-  const result = run(process.execPath, [helper, 'pack', 'v0.4.1'], directory);
+  const result = run(process.execPath, [helper, 'pack', '0.4.1'], directory);
   assert.equal(result.status, 0, result.stderr);
   const record = JSON.parse(fs.readFileSync(path.join(directory, 'release-artifacts/release.json'), 'utf8'));
   const archive = path.join(directory, 'release-artifacts', record.filename);
@@ -108,6 +108,19 @@ test('real tagged-source preparation packs and initializes the complete archive 
   assert.equal(fs.existsSync(path.join(extracted, 'package/scripts/release.cjs')), false);
 });
 
+test('npm version with an empty prefix creates a matching numeric release tag', (t) => {
+  const { validateSource } = releaseHelper();
+  const directory = fixture(t);
+  for (const [key, value] of [['user.name', 'Release Test'], ['user.email', 'release@example.invalid']]) {
+    assert.equal(run('git', ['config', key, value], directory).status, 0);
+  }
+  const bumped = run('npm', ['version', 'patch', '--tag-version-prefix=', '-m', 'Release %s'], directory);
+  assert.equal(bumped.status, 0, bumped.stdout + bumped.stderr);
+  const tags = run('git', ['tag', '--list'], directory).stdout.trim().split('\n');
+  assert.deepEqual(tags, ['0.4.1', '0.4.2']);
+  assert.equal(validateSource(directory, '0.4.2').version, '0.4.2');
+});
+
 test('tag mismatch and uncommitted or wrongly tagged version files fail before npm pack', (t) => {
   const { packRelease } = releaseHelper();
   const directory = fixture(t);
@@ -116,29 +129,29 @@ test('tag mismatch and uncommitted or wrongly tagged version files fail before n
     if (command === 'npm') {packCalls.push(args);}
     return run(command, args, cwd);
   };
-  assert.throws(() => packRelease({ directory, tag: 'v0.4.2', execute }), /version|tag/i);
+  assert.throws(() => packRelease({ directory, tag: '0.4.2', execute }), /version|tag/i);
   fs.appendFileSync(path.join(directory, 'package.json'), '\n');
-  assert.throws(() => packRelease({ directory, tag: 'v0.4.1', execute }), /committed|modified|clean/i);
+  assert.throws(() => packRelease({ directory, tag: '0.4.1', execute }), /committed|modified|clean/i);
   assert.equal(packCalls.length, 0);
   assert.equal(fs.existsSync(path.join(directory, 'release-artifacts/release.json')), false);
   assert.equal(run('git', ['checkout', '--', 'package.json'], directory).status, 0);
   fs.writeFileSync(path.join(directory, 'src/untracked.js'), 'module.exports = true;\n');
-  assert.throws(() => packRelease({ directory, tag: 'v0.4.1', execute }), /untracked|committed/i);
+  assert.throws(() => packRelease({ directory, tag: '0.4.1', execute }), /untracked|committed/i);
   fs.unlinkSync(path.join(directory, 'src/untracked.js'));
   fs.appendFileSync(path.join(directory, 'src/project.js'), '\n// uncommitted implementation\n');
-  assert.throws(() => packRelease({ directory, tag: 'v0.4.1', execute }), /modified|clean|committed/i);
+  assert.throws(() => packRelease({ directory, tag: '0.4.1', execute }), /modified|clean|committed/i);
   assert.equal(run('git', ['checkout', '--', 'src/project.js'], directory).status, 0);
   fs.writeFileSync(path.join(directory, 'change.txt'), 'next commit');
   assert.equal(run('git', ['add', '.'], directory).status, 0);
   assert.equal(run('git', ['-c', 'user.name=Release Test', '-c', 'user.email=release@example.invalid', 'commit', '--quiet', '-m', 'different commit'], directory).status, 0);
-  assert.throws(() => packRelease({ directory, tag: 'v0.4.1', execute }), /tag|HEAD/i);
+  assert.throws(() => packRelease({ directory, tag: '0.4.1', execute }), /tag|HEAD/i);
   assert.equal(packCalls.length, 0);
 });
 
 function publicationFixture(t) {
   const api = releaseHelper();
   const directory = fixture(t);
-  api.packRelease({ directory, tag: 'v0.4.1' });
+  api.packRelease({ directory, tag: '0.4.1' });
   const output = path.join(directory, 'release-artifacts');
   const record = JSON.parse(fs.readFileSync(path.join(output, 'release.json'), 'utf8'));
   const calls = [];
@@ -270,7 +283,7 @@ test('GitHub lookup, upload, source identity and asset-byte conflicts remain vis
     assert.equal(context.calls.some(([, , verb]) => ['create', 'upload'].includes(verb)), false);
   }
   delete context.state.failures['gh api'];
-  context.state.release = { tag_name: 'v0.4.0', draft: false, prerelease: false, assets: [] };
+  context.state.release = { tag_name: '0.4.0', draft: false, prerelease: false, assets: [] };
   assert.throws(context.publish, /identity|tag|GitHub/i);
   context.state.release.tag_name = context.record.tag;
   context.state.failures['gh release'] = { status: 1, stdout: '', stderr: 'upload failed' };
