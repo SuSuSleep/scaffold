@@ -42,6 +42,17 @@ Relationships:
 
 - Satisfied-by: [Verified tagged publication](../solution/package-release.md#verified-tagged-publication).
 
+<a id="confirm-requested-tagged-release-outcomes"></a>
+
+### Confirm requested tagged release outcomes
+
+When a maintainer requests publication with an exact release tag, the release assistance must follow that release through its pipeline and confirm the actual destination results. Completion must identify the intended source and version, successful pipeline execution, and matching published package and release attachment. A successful tag push or pipeline status alone must not establish publication success. Failed, partial, pending, and unverifiable outcomes must remain explicit without changing the requested version or unrelated work.
+
+Relationships:
+
+- Satisfied-by: [Verified tagged publication](../solution/package-release.md#verified-tagged-publication).
+- Related-to: [Respect project-defined completion](pipeline-completion.md#respect-project-defined-completion).
+
 ## Acceptance Criteria
 
 <a id="matching-release-tag-preserves-source-version"></a>
@@ -163,3 +174,43 @@ When:
 Then:
 
 - the affected operation fails visibly, preserves existing artifacts, and reports any completed or uncertain earlier stage without claiming full release success.
+
+<a id="requested-release-completion-is-verified"></a>
+
+### Requested release completion is verified
+
+For:
+
+- [Confirm requested tagged release outcomes](#confirm-requested-tagged-release-outcomes)
+
+Given:
+
+- a maintainer authorizes publication of an exact tag whose committed source and versions satisfy the release prerequisites.
+
+When:
+
+- release assistance completes the requested publication.
+
+Then:
+
+- its result identifies the matching source tag and pipeline execution, confirms the intended npm version and configured distribution tag, and confirms a public matching GitHub Release whose downloadable package bytes agree with npm and the verified release archive.
+
+<a id="unconfirmed-requested-releases-remain-explicit"></a>
+
+### Unconfirmed requested releases remain explicit
+
+For:
+
+- [Confirm requested tagged release outcomes](#confirm-requested-tagged-release-outcomes)
+
+Given:
+
+- a requested release has failed, completed only part of publication, remains in progress, or cannot be verified with the available access.
+
+When:
+
+- release assistance reports the current outcome.
+
+Then:
+
+- it identifies completed and unresolved stages, preserves the intended version and existing artifacts, and reports the blocking prerequisite or next action without claiming release success.

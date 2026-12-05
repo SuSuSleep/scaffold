@@ -27,6 +27,7 @@ The bundled workflow inventory is below. Projects may add, replace, or retire lo
 - [learn-from-finding](skills/learn-from-finding/SKILL.md)
 - [migrate-project](skills/migrate-project/SKILL.md)
 - [migrate-references](skills/migrate-references/SKILL.md)
+- [publish-release](skills/publish-release/SKILL.md)
 - [reconcile-project-change](skills/reconcile-project-change/SKILL.md)
 - [reconstruct-project-knowledge](skills/reconstruct-project-knowledge/SKILL.md)
 - [write-interview-answer](skills/write-interview-answer/SKILL.md)

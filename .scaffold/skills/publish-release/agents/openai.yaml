@@ -1,0 +1,3 @@
+interface:
+  display_name: "Publish Release"
+  short_description: "Push release tags and verify project pipeline outcomes"

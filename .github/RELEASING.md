@@ -24,6 +24,8 @@ Use an npm account with package publishing rights. See [npm Trusted Publishing](
 
 ## Tag a version
 
+Use the project-local [publish-release Skill](../.scaffold/skills/publish-release/SKILL.md) with the exact prepared tag, for example: `Use $publish-release to publish 0.4.2 and confirm the npm and GitHub Release results.` It verifies committed identity, creates and pushes the tag, then uses the internal [monitor-pipeline method](../.scaffold/skills/monitor-pipeline/SKILL.md) to follow the matching execution and verify this repository's npm and GitHub Release results. Prepare and commit the matching version first; the Skill does not choose a version or merge branches automatically.
+
 For the prepared `0.4.1` release, first commit the version files and workflow changes, then tag that commit:
 
 ```bash
