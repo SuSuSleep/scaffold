@@ -33,6 +33,16 @@ function select(directory, language, config) {
   fs.writeFileSync(rule, content.replace(/^- Configuration source: `[^`]+`\./m, `- Configuration source: \`${config}\`.`));
 }
 
+function eslintFixture(t) {
+  const directory = fixture(t);
+  fs.symlinkSync(path.join(path.resolve(tools), 'node_modules'), path.join(directory, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
+  return {
+    directory,
+    cli: path.join(directory, 'node_modules/eslint/bin/eslint.js'),
+    config: '.scaffold/skills/lint-code/configs/eslint.config.mjs',
+  };
+}
+
 test('CLI materialization preserves explicit sources and local presets while supplying active defaults', (t) => {
   const localRule = '# coding.lint-javascript-typescript\n\n## Applies When\n\n- JS changes\n\n## Guidance\n\n- Configuration source: `config/team.mjs`.\n';
   const directory = fixture(t, (root) => {
@@ -78,10 +88,11 @@ test('CLI init leaves existing configuration adoption to the initialize-project 
 test('real ESLint checks and repairs JS/TS using the explicit preset instead of discoverable config', {
   skip: !tools && 'Set SCAFFOLD_LINT_TEST_TOOLS to a directory containing the documented node_modules toolchain',
 }, (t) => {
-  const directory = fixture(t);
-  fs.symlinkSync(path.join(path.resolve(tools), 'node_modules'), path.join(directory, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
-  const cli = path.join(directory, 'node_modules/eslint/bin/eslint.js');
-  const config = '.scaffold/skills/lint-code/configs/eslint.config.mjs';
+  const { directory, cli, config } = eslintFixture(t);
+  fs.writeFileSync(path.join(directory, 'tsconfig.json'), JSON.stringify({
+    compilerOptions: { target: 'ES2022', strict: true },
+    include: ['sample.ts'],
+  }));
   select(directory, 'javascript-typescript', config);
   // A competing discoverable config must not replace or merge into the selection.
   fs.writeFileSync(path.join(directory, 'eslint.config.mjs'), 'export default [{ rules: { "no-debugger": "off" } }];\n');
@@ -158,4 +169,186 @@ test('real Ruff checks, safe fixes, coverage and non-mutating verification honor
   const excluded = run(ruff, ['check', '--config', 'excluded.toml', '--force-exclude', '--show-files', '--', ...files], directory);
   assert.equal(excluded.status, 0, excluded.stderr);
   assert.equal(excluded.stdout.trim(), '');
+});
+
+test('ESLint preset detects callback, Promise executor and unreachable-loop errors without a TS project', {
+  skip: !tools && 'Set SCAFFOLD_LINT_TEST_TOOLS to the documented toolchain directory',
+}, (t) => {
+  const { directory, cli, config } = eslintFixture(t);
+  const file = path.join(directory, 'behavior.mjs');
+  fs.writeFileSync(file, [
+    'export const mapped = [1].map((value) => { String(value); });',
+    'export const pending = new Promise(() => { return 42; });',
+    'export function first(values) {',
+    '  for (const value of values) { return value; }',
+    '}',
+    '',
+  ].join('\n'));
+  const args = [cli, '--no-config-lookup', '--config', config, '--no-cache', '--max-warnings', '0', '--format', 'json', '--', 'behavior.mjs'];
+  const initial = run(process.execPath, args, directory);
+  assert.equal(initial.status, 1, initial.stderr);
+  const rules = JSON.parse(initial.stdout).flatMap((item) => item.messages.map((message) => message.ruleId));
+  for (const rule of ['array-callback-return', 'no-promise-executor-return', 'no-unreachable-loop']) {
+    assert.ok(rules.includes(rule), `expected ${rule}: ${initial.stdout}`);
+  }
+  fs.writeFileSync(file, [
+    'export const mapped = [1].map((value) => String(value));',
+    'export const pending = Promise.resolve(42);',
+    'export function first(values) { return values[0]; }',
+    '// forEach does not need a return value.',
+    'export function visit(values) { values.forEach((value) => { String(value); }); }',
+    '',
+  ].join('\n'));
+  const final = run(process.execPath, args, directory);
+  assert.equal(final.status, 0, final.stdout + final.stderr);
+  assert.equal(fs.existsSync(path.join(directory, 'tsconfig.json')), false);
+});
+
+test('typed Promise rules require project coverage and use the nearest package tsconfig', {
+  skip: !tools && 'Set SCAFFOLD_LINT_TEST_TOOLS to the documented toolchain directory',
+}, (t) => {
+  const { directory, cli, config } = eslintFixture(t);
+  const scope = path.join(directory, 'packages/service');
+  fs.mkdirSync(scope, { recursive: true });
+  const file = path.join(scope, 'task.ts');
+  fs.writeFileSync(file, [
+    'function operation(): Promise<void> { return Promise.resolve(); }',
+    'function run(callback: () => void): void { callback(); }',
+    'operation();',
+    'run(operation);',
+    '',
+  ].join('\n'));
+  const args = [cli, '--no-config-lookup', '--config', config, '--no-cache', '--max-warnings', '0', '--format', 'json', '--', 'packages/service/task.ts'];
+  const uncovered = run(process.execPath, args, directory);
+  assert.equal(uncovered.status, 1, uncovered.stdout + uncovered.stderr);
+  const parseErrors = JSON.parse(uncovered.stdout).flatMap((item) => item.messages);
+  assert.ok(parseErrors.some((message) => message.fatal && /project service|tsconfig/i.test(message.message)), uncovered.stdout);
+  fs.writeFileSync(path.join(scope, 'tsconfig.json'), JSON.stringify({
+    compilerOptions: { target: 'ES2022', strict: true },
+    include: ['task.ts'],
+  }));
+  const initial = run(process.execPath, args, directory);
+  assert.equal(initial.status, 1, initial.stderr);
+  const rules = JSON.parse(initial.stdout).flatMap((item) => item.messages.map((message) => message.ruleId));
+  assert.ok(rules.includes('@typescript-eslint/no-floating-promises'), initial.stdout);
+  assert.ok(rules.includes('@typescript-eslint/no-misused-promises'), initial.stdout);
+  fs.writeFileSync(file, [
+    'function operation(): Promise<void> { return Promise.resolve(); }',
+    'export async function execute(): Promise<void> { await operation(); }',
+    'export function run(callback: () => Promise<void>): Promise<void> { return callback(); }',
+    '',
+  ].join('\n'));
+  const before = fs.readFileSync(file, 'utf8');
+  const final = run(process.execPath, args, directory);
+  assert.equal(final.status, 0, final.stdout + final.stderr);
+  assert.equal(fs.readFileSync(file, 'utf8'), before);
+  // A present tsconfig still must include the file; no implicit default-project escape.
+  fs.writeFileSync(path.join(scope, 'tsconfig.json'), JSON.stringify({ include: ['other.ts'] }));
+  const excluded = run(process.execPath, args, directory);
+  assert.equal(excluded.status, 1, excluded.stdout + excluded.stderr);
+  assert.ok(JSON.parse(excluded.stdout).some((item) => item.messages.some((message) => message.fatal)), excluded.stdout);
+});
+
+test('Ruff preset detects the six added rules, keeps unsafe fixes disabled and honors import-order exceptions', {
+  skip: !ruff && 'Set SCAFFOLD_RUFF to the Ruff executable',
+}, (t) => {
+  const directory = fixture(t);
+  const config = '.scaffold/skills/lint-code/configs/ruff.toml';
+  const file = path.join(directory, 'behavior.py');
+  fs.writeFileSync(file, [
+    'import sys',
+    'import os',
+    'from pathlib import Path',
+    '',
+    'version = sys.version',
+    'path = os.fspath(Path("."))',
+    '',
+    'def collect(value, items=[]):',
+    '    items.append(value)',
+    '    return items',
+    '',
+    'def cleanup():',
+    '    try:',
+    '        raise ValueError("original")',
+    '    finally:',
+    '        return 1',
+    '',
+    'callbacks = []',
+    'for index in range(3):',
+    '    callbacks.append(lambda: index)',
+    '',
+    'def translate():',
+    '    try:',
+    '        raise ValueError("original")',
+    '    except ValueError:',
+    '        raise RuntimeError("translated")',
+    '',
+    'answer = 42  # noqa: F401',
+    '',
+  ].join('\n'));
+  const args = ['check', '--config', config, '--no-cache', '--force-exclude', '--no-fix-only'];
+  const initial = run(ruff, [...args, '--no-fix', '--output-format', 'json', '--', 'behavior.py'], directory);
+  assert.equal(initial.status, 1, initial.stderr);
+  const rules = JSON.parse(initial.stdout).map((message) => message.code);
+  for (const rule of ['B006', 'B012', 'B023', 'B904', 'RUF100', 'I001']) {
+    assert.ok(rules.includes(rule), `expected ${rule}: ${initial.stdout}`);
+  }
+  const fixed = run(ruff, [...args, '--fix', '--no-unsafe-fixes', '--', 'behavior.py'], directory);
+  assert.equal(fixed.status, 1, fixed.stdout + fixed.stderr);
+  const afterFix = fs.readFileSync(file, 'utf8');
+  assert.ok(afterFix.indexOf('import os') < afterFix.indexOf('import sys'));
+  assert.doesNotMatch(afterFix, /noqa/);
+  assert.match(afterFix, /items=\[\]/); // B006's unsafe rewrite was not applied.
+  fs.writeFileSync(file, [
+    'import os',
+    'import sys',
+    'from pathlib import Path',
+    '',
+    'version = sys.version',
+    'path = os.fspath(Path("."))',
+    '',
+    'def collect(value, items=None):',
+    '    if items is None:',
+    '        items = []',
+    '    items.append(value)',
+    '    return items',
+    '',
+    'def cleanup():',
+    '    try:',
+    '        return 1',
+    '    finally:',
+    '        pass',
+    '',
+    'callbacks = []',
+    'for index in range(3):',
+    '    callbacks.append(lambda index=index: index)',
+    '',
+    'def translate():',
+    '    try:',
+    '        raise ValueError("original")',
+    '    except ValueError as error:',
+    '        raise RuntimeError("translated") from error',
+    '',
+    'answer = 42',
+    '',
+  ].join('\n'));
+  const before = fs.readFileSync(file, 'utf8');
+  const final = run(ruff, [...args, '--no-fix', '--', 'behavior.py'], directory);
+  assert.equal(final.status, 0, final.stdout + final.stderr);
+  assert.equal(fs.readFileSync(file, 'utf8'), before);
+  const ordered = [
+    '# Preserve this bootstrap import order for initialization.',
+    '# isort: off',
+    'import sys',
+    'import os',
+    '# isort: on',
+    '',
+    'version = sys.version',
+    'path = os.name',
+    '',
+  ].join('\n');
+  fs.writeFileSync(file, ordered);
+  const exception = run(ruff, [...args, '--fix', '--no-unsafe-fixes', '--', 'behavior.py'], directory);
+  assert.equal(exception.status, 0, exception.stdout + exception.stderr);
+  assert.equal(fs.readFileSync(file, 'utf8'), ordered);
 });
