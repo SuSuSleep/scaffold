@@ -21,6 +21,7 @@ The bundled workflow inventory is below. Projects may add, replace, or retire lo
 - [define-change](skills/define-change/SKILL.md)
 - [evolve-project-artifact](skills/evolve-project-artifact/SKILL.md)
 - [evolve-project-rules](skills/evolve-project-rules/SKILL.md)
+- [fetch-issues](skills/fetch-issues/SKILL.md)
 - [implement-change](skills/implement-change/SKILL.md)
 - [initialize-project](skills/initialize-project/SKILL.md)
 - [init-writing-agent](skills/init-writing-agent/SKILL.md)

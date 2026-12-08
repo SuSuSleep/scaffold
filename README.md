@@ -49,6 +49,10 @@ Use `migrate-references` for reference repair and document or object conflicts, 
 
 When a new Scaffold version cannot be adopted through ordinary replacement, use the `migrate-project` workflow Skill. Migration remains an explicit, project-owned activity; Scaffold does not perform automatic semantic migrations.
 
+## Issue retrieval
+
+Use `$fetch-issues` to list GitHub or GitLab issues by state and other requested filters, or read a specific issue. For example: “List closed bug issues,” “Find open issues assigned to me,” or “Read issue #42.” The Skill resolves the selected host/project, prefers available connected tools, and otherwise uses authenticated CLI/API reads. It keeps native open/closed state separate from evidenced project workflow statuses such as “In progress,” and reports pagination and access limits. It does not change issues or start implementation work. Platform-specific instructions live under `.scaffold/skills/fetch-issues/references/`, following the pipeline-guidance structure.
+
 ## Specialized Writing Agent
 
 Use `$init-writing-agent` to delegate writing to a separate `codex exec` process with its own local basic instructions. The entry Skill, owner-provided `SOUL.md`, launch script, and discovery metadata live in `.scaffold/skills/init-writing-agent/`. The main agent passes the task and context; the Writing Agent chooses its own methods. Optional internal `skills/` and `prompts/` can be added locally; the first version needs neither.

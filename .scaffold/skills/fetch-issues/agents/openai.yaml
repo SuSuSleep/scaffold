@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fetch Issues"
+  short_description: "Find GitHub and GitLab issues by requested state"
+  default_prompt: "Use $fetch-issues to retrieve issues from this repository with my requested state and filters."
