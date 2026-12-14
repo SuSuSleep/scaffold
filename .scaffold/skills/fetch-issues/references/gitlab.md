@@ -4,6 +4,12 @@ Read for a GitLab target, including Self-Managed hosts. Resolve the actual host,
 
 ## Lists and Filters
 
+| Lifecycle scope | Native state | `glab issue list` | REST `state` |
+| --- | --- | --- | --- |
+| Open | `opened` | Default; omit `--closed` and `--all` | `opened` |
+| Closed | `closed` | `--closed` | `closed` |
+| All lifecycle states | No lifecycle restriction | `--all` | `all` |
+
 ```bash
 glab issue list --repo "$gitlab_project_url" --closed \
   --output json --page 1 --per-page 30

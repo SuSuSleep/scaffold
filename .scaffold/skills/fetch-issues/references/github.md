@@ -4,6 +4,12 @@ Read for a GitHub target, including Enterprise hosts. Resolve the actual host an
 
 ## Lists and Filters
 
+| Lifecycle scope | `gh issue list --state` / REST `state` |
+| --- | --- |
+| Open | `open` |
+| Closed | `closed` |
+| All lifecycle states | `all` |
+
 ```bash
 gh issue list --repo "$github_repository" --state "$issue_state" --limit 30 \
   --json number,title,state,assignees,labels,updatedAt,url

@@ -19,9 +19,9 @@ Use the user's repository/project or issue URL, requested status, filters, and r
 
 The provider, actual host, full repository/project, list or detail request, and available read access are known.
 
-- Prefer the request's explicit URL or target. Otherwise inspect the selected remote and repository evidence; clarify material ambiguity instead of substituting the current repository. Retain custom hosts and GitLab subgroup paths. A bare issue number needs repository/project context.
+- Prefer the request's explicit URL or target. Otherwise inspect the selected remote and repository evidence; clarify material ambiguity instead of substituting the current repository. Retain custom hosts and full namespace paths. A bare issue number needs repository/project context.
 - Read only the relevant platform reference: [GitHub](references/github.md) or [GitLab](references/gitlab.md). Follow the same provider-reference pattern as `monitor-pipeline`; CI execution is outside this workflow.
-- Prefer sufficient connected tools, then available authenticated `gh`, `glab`, or API access for the selected host. Check the actual capabilities needed for list, detail, workflow status, and comments separately. Missing tools or permissions are access limits, not evidence of no issues. Use host-scoped authentication without printing or storing credentials.
+- Prefer sufficient connected tools, then available authenticated CLI or API access for the selected host. Check the actual capabilities needed for list, detail, workflow status, and comments separately. Missing tools or permissions are access limits, not evidence of no issues. Use host-scoped authentication without printing or storing credentials.
 
 ## Phase — Establish the Query
 
@@ -31,13 +31,13 @@ The requested state and combined filters have an explicit meaning before retriev
 
 | Request | Query meaning |
 | --- | --- |
-| Open / opened / 未關閉 | Native open lifecycle: GitHub `open`, GitLab `opened`. |
+| Open / opened / 未關閉 | Native open lifecycle. |
 | Closed / 已關閉 | Native closed lifecycle. |
 | All lifecycle states / 不限開關狀態 | No open/closed restriction; result count and pagination remain separate. |
-| In progress / Done / 待驗收 or another workflow status | Resolve the actual project field, Project item, work-item status, board, or scoped-label representation first. |
+| In progress / Done / 待驗收 or another workflow status | Resolve the selected project's actual workflow-status representation first. |
 | Exact issue URL or number | Read that issue and report its actual state; an implicit list default must not hide it. |
 
-- Apply an open default only to a list with neither an established lifecycle nor a workflow-status scope; disclose it. An explicit search qualifier counts as a supplied state. For custom-status queries, retain any explicit lifecycle condition but add none implicitly. `Done` does not universally mean `closed`, nor does `open` mean work in progress.
+- Use the selected platform reference for native state values, status representations, and query operations. Apply an open default only to a list with neither an established lifecycle nor a workflow-status scope; disclose it. An explicit search qualifier counts as a supplied state. For custom-status queries, retain any explicit lifecycle condition but add none implicitly. `Done` does not universally mean closed, nor does open mean work in progress.
 - Resolve custom status from project guidance, field definitions, board configuration, or observed issue/project metadata. Retain the source and native value. If its meaning or representation remains material and ambiguous, ask a targeted question while completing independent reads; do not invent a mapping or silently return every open issue.
 - Preserve labels, assignee/author, milestone, search terms, dates, ordering, and requested count where applicable. Keep the user's AND/OR meaning across provider differences. Resolve “my issues” from the requested relationship and the authenticated account rather than assuming authored and assigned are equivalent.
 - Distinguish every matching issue from all lifecycle states. Without a requested count, use a bounded page/result set and disclose the bound and ordering. An explicit request for every match requires pagination to exhaustion or an explicit incomplete result.
@@ -49,8 +49,8 @@ The requested state and combined filters have an explicit meaning before retriev
 Results retain target/type/status identity, required filters, and honest pagination coverage.
 
 - Use repository/project-scoped operations for repository/project requests. Prefer server-side filters. Verify returned native state and workflow-status evidence; when client-side filtering is necessary, apply it before truncation and inspect enough pages for the requested result or report the uncovered scope.
-- Retain the same filters across pages, follow next-page/cursor evidence, and deduplicate by host plus repository/project and native issue identity. A CLI's all-state switch does not establish exhausted pagination. Search caps, partial GraphQL responses, rate limits, missing fields, or failed pages remain explicit limits.
-- GitHub REST Issues lists can contain pull requests: exclude records with `pull_request`. Preserve GitLab project-local `iid` rather than substituting the global `id`. Do not accidentally narrow a project query to issues authored by the authenticated user.
+- Retain the same filters across pages, follow next-page/cursor evidence, and deduplicate by host plus repository/project and native issue identity. A CLI's all-state switch does not establish exhausted pagination. Search caps, partial API responses, rate limits, missing fields, or failed pages remain explicit limits.
+- Apply the selected platform's issue-type and identifier checks. Preserve native issue identity and do not accidentally narrow a project query to issues authored by the authenticated user.
 - Read a specific issue's description and requested comments/discussion as needed. Verify the returned target and actual state. If an explicit filter conflicts with that observed state, report the mismatch. Track comment pagination separately; a preview or first comment page is not the entire discussion.
 - A successful empty response establishes no matches only for its inspected, authorized scope. Authentication/permission failures, ambiguous not-found responses, network errors, or incomplete pages must not become a zero-result claim. Return useful completed reads as partial evidence and identify the remaining prerequisite. Honor rate-limit/retry guidance and avoid repeated unchanged failing requests.
 
