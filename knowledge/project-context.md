@@ -24,6 +24,12 @@ Enable maintainers and coding agents to use a visible, project-local Knowledge M
 
 Enable projects to define and verify intentional responsibility boundaries among existing general-purpose AI agent hosts, Skills, deterministic programs, and the integrations that connect them.
 
+<a id="prepare-reviewable-changes-from-explicitly-queued-issues"></a>
+
+### Prepare reviewable changes from explicitly queued issues
+
+Enable maintainers to delegate queued issue work through the project's existing change lifecycle and receive verified changes for human review, while retaining progress and control when work needs intervention.
+
 ## Domain Terms
 
 - **Harness**: Scaffold's complete active, project-local guidance collection: Knowledge Model, Knowledge Schema, Skills, Templates, Rules, and agent guide.
@@ -46,7 +52,10 @@ Enable projects to define and verify intentional responsibility boundaries among
 - The current product scope includes portable Harness initialization, project-local guidance resolution, deliberate update review, and precise knowledge-reference maintenance. The selected path-based reference design retires document-ID inspection; its realization and migration sequence are recorded in [Design, implementation, then representation migration](solution/knowledge-reference-lifecycle.md#design-implementation-then-representation-migration).
 - The default Harness supports vendor-neutral definition of non-AI and hybrid solutions that use existing general-purpose agent hosts. Scaffold's current host-integration scope includes Codex and Claude Code.
 - The first [specialized Writing Agent extension](solution/specialized-writing-agent.md) uses existing Codex execution with locally encapsulated writing instructions. Broader specialist-agent generation and additional domain agents remain outside this first extension.
+- [Skill-guided issue creation](solution/issue-creation.md) supports drafting defect reports and feature requests and filing them on GitHub or GitLab when explicitly requested.
+- The opt-in [Skill-guided issue orchestration](solution/issue-orchestration.md) guides an existing agent host, initially Codex, to coordinate queued GitHub and GitLab issues through isolated implementation, verification, review branches and PRs/MRs, and issue reporting. Existing host capabilities supply worker execution and any scheduled continuation. Scaffold supplies the Skill guidance; it adds no issue runner, scheduler, or AI runtime. Recovery requires explicit maintainer direction; automatic merge, issue closure, release, and deployment are excluded.
 - Scaffold does not implement an AI agent, model runtime, or inference system. Hybrid-architecture support does not by itself add another vendor adapter or require a machine-readable tool manifest.
+- [Task-specific change workflows](solution/task-specific-change-workflows.md) distinguish defect diagnosis and repair from new-feature behavior and integration analysis, while preserving shared acceptance and implementation support.
 - Scaffold does not replace Git, issue tracking, CI/CD, or project-management systems; it does not require Scrum, a knowledge graph, or a vector database. The starter Harness provides [TDD by default with local policy ownership](problem/change-lifecycle-and-reconciliation.md#tdd-by-default-with-local-policy-ownership).
 - The active local [coding Rules](../.scaffold/rules/coding/) provide the lint baseline for Scaffold development. No additional repository-specific formatter or code-style convention was identified from the available repository configuration and documentation; the Rules remain the authority for lint sources and procedures.
 - Scaffold's repository uses [tagged package release](problem/package-release.md) to publish verified npm and GitHub Release artifacts from committed matching versions. Repository-specific release procedures remain outside the distributed Harness. Pull-request and branching conventions remain unresolved beyond use of Git.

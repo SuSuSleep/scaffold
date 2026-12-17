@@ -18,16 +18,20 @@ Select the applicable workflow using the `description` in each workflow's `SKILL
 The bundled workflow inventory is below. Projects may add, replace, or retire local Skills; use the active project-local collection when selecting a workflow.
 
 - [adopt-harness-update](skills/adopt-harness-update/SKILL.md)
+- [create-issue](skills/create-issue/SKILL.md)
 - [define-change](skills/define-change/SKILL.md)
+- [develop-feature](skills/develop-feature/SKILL.md)
 - [evolve-project-artifact](skills/evolve-project-artifact/SKILL.md)
 - [evolve-project-rules](skills/evolve-project-rules/SKILL.md)
 - [fetch-issues](skills/fetch-issues/SKILL.md)
+- [fix-bug](skills/fix-bug/SKILL.md)
 - [implement-change](skills/implement-change/SKILL.md)
 - [initialize-project](skills/initialize-project/SKILL.md)
 - [init-writing-agent](skills/init-writing-agent/SKILL.md)
 - [learn-from-finding](skills/learn-from-finding/SKILL.md)
 - [migrate-project](skills/migrate-project/SKILL.md)
 - [migrate-references](skills/migrate-references/SKILL.md)
+- [orchestrate-issues](skills/orchestrate-issues/SKILL.md)
 - [publish-release](skills/publish-release/SKILL.md)
 - [reconcile-project-change](skills/reconcile-project-change/SKILL.md)
 - [reconstruct-project-knowledge](skills/reconstruct-project-knowledge/SKILL.md)
@@ -39,13 +43,17 @@ Workflow Skills are the high-level interface and own ordered Phases, required ou
 
 Skills without that interface are internal model-invoked components: tactical methods such as `collect-context`, and internal lifecycle steps such as `update-knowledge` and `review-change`. A workflow Skill may use model-invoked Skills, never another workflow Skill. A project may replace a Skill as a local artifact.
 
+Task-specific workflows may yield a handoff to the host and resume after a separate workflow task returns. Preserve the task brief, evidence, accepted source locators and Git baseline, selected scope, knowledge impact, pending questions, verification plan, and resume point. The host selects and reads the next workflow as a separate entry point; yielding/resuming does not make that workflow a nested supporting Skill. Resume at the earliest affected task phase when returned findings invalidate earlier decisions. Diagnosis or a proposal is not completion of the original repair or feature.
+
 The authority and applicability conventions in this guide apply to every Workflow and model-invoked Skill. Before knowledge work, resolve and read the applicable classification Rules; use their Markdown as operating policy. Skills declare task-specific outcomes, classification results, material relationships, and relevant guidance without restating Model/Schema authority or classification procedures. Generic Skills must not fix the default knowledge taxonomy or representation. Compatible Model, Schema, and Rule customization is resolved through the active authorities; reconcile a Skill only when its task-specific outcomes or methods also need to change.
 
 When a Phase names a Suggested Skill, read and apply its project-local instruction at `.scaffold/skills/<skill-name>/SKILL.md` before using it. Suggested Skills are internal methods; do not rely on native user-invoked skill discovery to load them. Their loading convention is defined here rather than repeated in each workflow.
 
 The caller defines `collect-context`'s search content. For a workflow Phase, derive the target and completion criteria from its Goal and Required Outcome, and the relevant knowledge categories and Project Rule identities or categories from its Relevant Knowledge and Relevant Rules where provided. Resolve these categories by active-Model meaning rather than hard-coded project knowledge paths. For work without a Phase, use the current request's decision or outcome. Supply the applicable authority and scope constraints from this guide and project guidance; the Skill owns the reusable search method, not these Scaffold policies or a fixed source inventory.
 
-Use `define-change` when the requested Project Knowledge semantics are not sufficiently defined. Its output is a sufficiently defined proposed Project Knowledge delta, not acceptance. Route it through `reconcile-project-change`: a fresh writer subagent runs `update-knowledge`, then a distinct fresh reviewer subagent runs read-only `review-change`. Use Git to identify the accepted baseline and the candidate Project-Knowledge diff. Collect findings that need user direction while completing independent analysis, candidate changes, and review within scope. When no independent work remains, present the currently answerable questions together with evidence, selectable alternatives and effects, affected knowledge, and blocked work. Unanswered prerequisites prohibit dependent assumptions, inferences, edits, and next-level questions; continue only independent work and wait for actual replies. Partial replies release only settled dependencies; silence or elapsed time is not an answer. Each answer refreshes context for a fresh writer/reviewer iteration; unresolved portions remain non-accepted. A clean independent review automatically accepts the candidate and shows the changed Project Knowledge. Only accepted Project Knowledge enters `implement-change` when implementation is needed.
+Use an applicable task-specific workflow for concrete preparation: `fix-bug` establishes defect evidence, causal diagnosis and repair scope; `develop-feature` establishes observable feature intent and existing-function collaboration/design. Use `define-change` when generic Project Knowledge definition is needed beyond the applicable task workflow. A sufficiently defined proposal can proceed directly to reconciliation without repeating definition. Work fully covered by unambiguous accepted behavior/design, including a specified feature or bounded restoration, can reuse that basis after checking its sources, applicability and scope; this does not accept new knowledge or require a nominal document. A goal or requirement alone does not settle a material new design.
+
+Route proposed Project Knowledge changes through `reconcile-project-change`: a fresh writer subagent runs `update-knowledge`, then a distinct fresh reviewer subagent runs read-only `review-change`. Use Git to identify the accepted baseline and the candidate Project-Knowledge diff. Collect findings that need user direction while completing independent analysis, candidate changes, and review within scope. When no independent work remains, present the currently answerable questions together with evidence, selectable alternatives and effects, affected knowledge, and blocked work. Unanswered prerequisites prohibit dependent assumptions, inferences, edits, and next-level questions; continue only independent work and wait for actual replies. Partial replies release only settled dependencies; silence or elapsed time is not an answer. Each answer refreshes context for a fresh writer/reviewer iteration; unresolved portions remain non-accepted. A clean independent review automatically accepts the candidate and shows the changed Project Knowledge. Only accepted Project Knowledge enters `implement-change` when implementation is needed; disputed intent or material durable changes cannot use restoration as a bypass.
 
 Use `update-knowledge` only as the writer step in `reconcile-project-change`; it produces candidate state and cannot accept it.
 

@@ -31,7 +31,7 @@ New projects receive [verification.tdd](.scaffold/rules/verification/tdd.md) as 
 
 Projects can deliberately revise or retire their local TDD Rule through `evolve-project-rules`; explicit user instructions take precedence. CLI initialization copies the Rule without installing or running test tools. Already initialized projects review this addition through `adopt-harness-update`; updating the installed package does not silently replace an active local policy.
 
-For a Project Knowledge change, use `define-change` followed by `reconcile-project-change`. Reconciliation records a Git baseline for accepted knowledge, then uses a fresh writer subagent to run `update-knowledge` and a distinct fresh reviewer subagent to run read-only `review-change` against the current candidate diff. Findings needing user direction are collected while independent analysis, candidate changes, and review continue within scope. Once no independent work remains, the agent presents currently answerable questions together with evidence, selectable alternatives and effects, affected knowledge, and blocked work. Unanswered prerequisites block dependent assumptions, inference, edits, and next-level questions; only actual replies release those dependencies. Partial replies release only settled portions, while silence or elapsed time supplies no answer. Replies refresh context for fresh writer/reviewer iterations; unresolved portions remain non-accepted. A clean independent review automatically accepts the candidate and shows the changed knowledge. Only accepted, implementation-affecting knowledge proceeds to `implement-change`. Reconstruction and finding-learning work feed this same reconciliation path when they change normal Project Knowledge.
+For a Project Knowledge change, establish a sufficiently defined proposal through the applicable task workflow or generic `define-change`, then use `reconcile-project-change`. Reconciliation records a Git baseline for accepted knowledge, then uses a fresh writer subagent to run `update-knowledge` and a distinct fresh reviewer subagent to run read-only `review-change` against the current candidate diff. Findings needing user direction are collected while independent analysis, candidate changes, and review continue within scope. Once no independent work remains, the agent presents currently answerable questions together with evidence, selectable alternatives and effects, affected knowledge, and blocked work. Unanswered prerequisites block dependent assumptions, inference, edits, and next-level questions; only actual replies release those dependencies. Partial replies release only settled portions, while silence or elapsed time supplies no answer. Replies refresh context for fresh writer/reviewer iterations; unresolved portions remain non-accepted. A clean independent review automatically accepts the candidate and shows the changed knowledge. Only accepted, implementation-affecting knowledge proceeds to `implement-change`. Reconstruction and finding-learning work feed this same reconciliation path when they change normal Project Knowledge.
 
 Use `reconstruct-project-knowledge` to recover documentation from repository evidence. It maps equivalent existing content to the active Schema and applicable Templates, distinguishes representation differences from genuine knowledge gaps, and searches for sufficient evidence within scope. It completes independently supportable reconstruction before consolidating questions; unanswered dependencies stay pending. Evidence-backed inference remains `Inferred`, unsupported content remains `Unknown`, and neither label permits guessing a pending owner decision. Its non-mutating proposed knowledge and question/dependency handoff go to reconciliation without repeating unanswered questions.
 
@@ -48,6 +48,39 @@ The default knowledge representation locates documents by descriptive relative f
 Use `migrate-references` for reference repair and document or object conflicts, including competing contents at one path, duplicate subjects, title or fragment collisions, and contradictory claims. Read-only subagents assess referring contexts with source-version or occurrence provenance and prepare proposals for independent knowledge reconciliation. Equivalent meanings may be consolidated with evidence; distinct meanings need descriptive disambiguation. Unsupported choices require owner direction rather than overwrites, name-only merges, or numeric suffixes. Recheck source and target edits, repair repository links, and remove obsolete files without old-anchor aliases or redirect stubs. External references and search limits must be reported.
 
 When a new Scaffold version cannot be adopted through ordinary replacement, use the `migrate-project` workflow Skill. Migration remains an explicit, project-owned activity; Scaffold does not perform automatic semantic migrations.
+
+## Defect and feature workflows
+
+Use [$fix-bug](.scaffold/skills/fix-bug/SKILL.md) for a reported deviation from intended behavior and [$develop-feature](.scaffold/skills/develop-feature/SKILL.md) for new or changed behavior. Each phase defines its inputs, concrete method, evidence output, and proceed/return condition. Select from the actual task rather than its issue label.
+
+| Workflow | Preparation | Task-specific completion |
+| --- | --- | --- |
+| `fix-bug` | Establish expected/observed behavior; reproduce or collect supported evidence; trace execution/data; test competing explanations; select a justified repair and regression scope. | Demonstrate correction of the original failure or supported causal condition, with relevant existing behavior and interaction checks retained. |
+| `develop-feature` | Define users/scenarios/non-goals; map existing collaboration; compare approaches and trace effects; settle acceptance, ownership, failure, compatibility and transition decisions as applicable. | Demonstrate new acceptance scenarios and preserved existing-feature interactions, including required failure and transition checks. |
+
+The host carries a task brief across separate definition, independent reconciliation, and implementation entry points, then resumes the task workflow to assess its specific outcome. A diagnosis or proposal does not complete the original task. Work fully covered by accepted behavior/design, including a sufficiently specified feature or bounded restoration, can reuse its recorded baseline after checking applicability and scope; it does not need a nominal new requirement, document, or reconciliation pass. A goal or requirement alone does not settle a material new design. New or conflicting intent, material design changes, and important new durable reasoning still require independent reconciliation before implementation.
+
+An unreproduced defect retains a bounded next investigation rather than a guessed cause. A feature with unsettled behavior or collaboration holds dependent implementation while independent analysis continues. Test-first, lint, and verification obligations remain governed by active project Rules. `learn-from-finding` remains a separate entry for justified reusable learning beyond a specific repair. Existing projects adopt these new local Skills through `adopt-harness-update`.
+
+## Issue creation
+
+Use [$create-issue](.scaffold/skills/create-issue/SKILL.md) to turn a conversation into a Bug or Feature report. It uses the shared assessment and templates below, asks about details that would change the report, and keeps unresolved questions visible.
+
+- “Draft a bug report from these checkout logs. I only saw the failure once.” The agent returns a title and Markdown body without writing to the tracker.
+- “Open a feature issue in this GitLab project so customers can cancel orders before dispatch. Leave refund eligibility open.” The agent checks the destination and prior reports, submits within the requested scope and verifies the result.
+
+Filing requires an explicit request. A draft needs no tracker access. If submission is uncertain, the agent looks for the original issue before any retry. Filing alone does not authorize queueing or implementation. See the [GitHub](.scaffold/skills/create-issue/references/github.md) and [GitLab](.scaffold/skills/create-issue/references/gitlab.md) references for platform details.
+
+### Issue templates
+
+Copy the raw Markdown from [Bug](.scaffold/templates/issue/bug.md) or [Feature](.scaffold/templates/issue/feature.md) into a GitHub or GitLab issue. The first comment includes a sample title. Replace the prompts and remove unused optional items.
+
+- **Bug** — Describe the observed deviation, its impact and how to confirm recovery. If it happens intermittently, share the last occurrence and available evidence.
+- **Feature** — Describe the user need, current limitation and desired outcome. Give a concrete acceptance example and flag existing behavior that must be preserved.
+
+These optional prompts help start an investigation. Unknowns can stay explicit. A report does not establish accepted project behavior or authorize execution. Scaffold distributes the Markdown under `.scaffold/templates/issue/` without configuring either tracker’s issue picker.
+
+Both workflows start with the internal [assess-issue](.scaffold/skills/assess-issue/SKILL.md) method. It also works with a direct request. The agent checks the report against project evidence and returns a reason and next action for each part. **Ready** starts task preparation. **Investigate** identifies a bounded check while dependent work waits. **Blocked** returns the missing prerequisite and where to resume. The host handles rerouting and any authorized tracker updates.
 
 ## Issue retrieval
 
@@ -116,6 +149,16 @@ SCAFFOLD_LINT_TEST_TOOLS=/path/to/tool-directory \
 SCAFFOLD_RUFF=/path/to/ruff \
 node --test test/lint-presets.test.js
 ```
+
+## Issue orchestration
+
+Use `$orchestrate-issues` to ask an existing coordinating agent to handle explicitly queued GitHub or GitLab issues. The [Skill](.scaffold/skills/orchestrate-issues/SKILL.md) guides the agent to assess eligibility and ownership, create an independent branch/worktree, and delegate each issue to a separate Codex worker. Each worker selects the applicable task workflow, using `fix-bug` or `develop-feature` for their distinct preparation and task-specific verification, with separate knowledge/implementation handoffs as needed.
+
+Supply the repository, queue label or actual project status, cadence/run limits, worker capacity, and delivery scope in the request or project guidance. The coordinating agent inspects the returned work, runs the required unit and integration checks, confirms the published revision, pushes the task branch, creates or identifies its PR/MR, and reports to the issue. GitHub and GitLab operations are described in separate platform references.
+
+The agent uses its host's actual delegation, waiting, scheduling, and tool capabilities. Recurring execution requires a supported active wait or verified scheduled continuation; installing the Skill does not start a background process. Unavailable capabilities and incomplete retrieval or verification remain explicit limits.
+
+Blocked or failed tasks retain their work and evidence for an explicit maintainer recovery request. Another poll or an ordinary issue comment does not restart them. Delivery is for human review; merge, closure, release, and deployment need their own authorization. Existing projects adopt the Skill through `adopt-harness-update`.
 
 ## Development
 

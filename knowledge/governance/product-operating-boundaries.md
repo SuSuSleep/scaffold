@@ -80,6 +80,8 @@ Constrains:
 - [Accepted-change lifecycle management](../solution/change-lifecycle-and-methods.md#accepted-change-lifecycle-management).
 - [Context and impact collection](../solution/change-lifecycle-and-methods.md#context-and-impact-collection).
 
+Restoring implementation conformance to already accepted behavior and design does not by itself create new Project Knowledge. The same holds when implementing a sufficiently specified previously accepted feature without introducing material new meaning. Check that the accepted behavior and design cover the selected scope; a goal or requirement alone does not settle material design choices. Assess whether the work introduces a new durable claim, changed meaning, or important design reasoning; reconcile that delta when present. Reusing an applicable accepted baseline does not authorize accepting disputed behavior or hiding a material design change as a mechanical correction.
+
 <a id="git-backed-candidate-state-boundary"></a>
 
 ### Git-backed candidate-state boundary

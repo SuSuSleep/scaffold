@@ -1,6 +1,6 @@
 ---
 name: implement-change
-description: Implement and verify a change whose Project Knowledge has been accepted through reconcile-project-change. Use to realize an accepted change and keep resulting durable knowledge current; unresolved intent or an unaccepted proposal needs definition or reconciliation first.
+description: Implement and verify work covered by newly or previously accepted Project Knowledge, including specified features and bounded restorations. Use after preparation establishes the accepted behavior/design basis and scope; new or conflicting intent and material knowledge changes need definition or reconciliation first.
 ---
 
 # Implement Change
@@ -11,7 +11,11 @@ Bring the implementation into compliance with an accepted change while preservin
 
 ## Entry Conditions
 
-- `reconcile-project-change` has produced `ACCEPTED` Project Knowledge for an implementation-affecting change.
+- An accepted behavior/design basis and justified implementation scope exist: either `reconcile-project-change` has accepted an implementation-affecting delta, or an applicability review establishes that existing accepted Project Knowledge unambiguously covers the intended work, including an already specified feature or bounded restoration of implementation conformance.
+- For existing-baseline work, retain the accepted source locators and Git baseline, task-specific evidence, selected scope, knowledge-impact disposition, and verification boundaries. A repair supplies diagnostic evidence; a specified feature supplies scenario, collaboration and design evidence. Reusing existing acceptance does not accept new intent; code, tests, issue labels, and confidence are not substitutes for accepted sources. A goal or requirement alone is insufficient when material design remains undecided. Do not manufacture a nominal knowledge delta to satisfy this entry condition.
+- New or disputed expectations, material design changes, and important new durable reasoning require independent reconciliation before dependent implementation. If the existing basis does not actually cover the scope, return that discrepancy to the host instead of assuming acceptance.
+
+When a task-specific workflow supplies the work, retain its brief and return actual changes, revision, checks, limits, and discoveries to that host task. The host selects this workflow as a separate entry point; it does not run as a nested supporting Skill.
 
 ## Phases
 

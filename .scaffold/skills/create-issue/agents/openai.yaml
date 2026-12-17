@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Issue"
+  short_description: "Draft and file GitHub or GitLab bug and feature issues"
+  default_prompt: "Use $create-issue to turn my report into a clear issue draft, clarify important gaps, and submit it only if I request filing."

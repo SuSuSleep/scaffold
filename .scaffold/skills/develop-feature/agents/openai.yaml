@@ -1,0 +1,4 @@
+interface:
+  display_name: "Develop Feature"
+  short_description: "Design new behavior with existing-feature collaboration"
+  default_prompt: "Use $develop-feature to clarify this feature, inspect existing behavior and collaboration, compare approaches, establish accepted changes, and follow through to implementation and acceptance verification."

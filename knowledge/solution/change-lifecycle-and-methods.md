@@ -186,6 +186,16 @@ For Project Knowledge, reconciliation records a Git baseline that represents the
 
 A substantially different work category receives an explicit additional workflow Skill rather than implicit inheritance or conditional complexity. An update-review Skill is an owner-facing adoption conversation: it analyzes what candidate artifacts add or change, what the project retains or loses by keeping local content, and whether each material difference serves the project's actual Harness needs. It asks the owner to choose `adopt`, `adapt`, `keep`, `retire`, or `defer`; it does not automatically merge. When an adopted Scaffold change requires durable semantic adaptation, migration is a deliberate project-owned workflow Skill rather than an automatic semantic rewrite.
 
+The [defect and feature task workflows](task-specific-change-workflows.md#task-specific-change-execution) specialize concrete preparation and task completion. `fix-bug` owns reproduction, causal diagnosis and repair decisions; `develop-feature` owns observable feature intent and existing-function interaction/design analysis. The executing host can yield to separate definition, reconciliation and implementation tasks and resume the specialized workflow with its brief and results. These host-level handoffs preserve the prohibition on nested workflow Skill calls and avoid copying lifecycle procedures into each task Skill.
+
+<a id="accepted-intent-can-support-bounded-restoration"></a>
+
+### Accepted intent can support bounded restoration
+
+`implement-change` may realize a newly accepted delta or implement work fully covered by an existing unambiguous accepted behavior/design baseline, including bounded restoration and a sufficiently specified previously accepted feature. Retain accepted source locators and Git baseline, task-specific evidence, applicability review, selected scope, and verification boundaries. The evidence is diagnostic for a repair and scenario/collaboration/design evidence for a feature. A goal or requirement alone is insufficient when material realization choices remain unsettled. This reuses existing acceptance; it grants no authority to redefine expected behavior from a bug label, current code, tests, or agent confidence. New or conflicting intent, a material design choice/change, or important new durable reasoning returns through independent reconciliation before dependent implementation. When the accepted basis fully covers the work and no material delta remains, do not create an empty or nominal knowledge document or reconciliation pass merely to satisfy an entry condition.
+
+The task-specific workflow resumes after implementation to check the original defect condition or feature acceptance and interactions, account for actual unit/integration and regression evidence, and return unresolved outcomes. A diagnosis or proposal is not completion. The [task handoff design](task-specific-change-workflows.md#accepted-baselines-and-new-knowledge-follow-distinct-paths) defines how the brief and pending dependencies survive these transitions.
+
 <a id="small-evidence-driven-skill-set"></a>
 
 ### Small, evidence-driven Skill set

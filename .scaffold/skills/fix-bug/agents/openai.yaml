@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fix Bug"
+  short_description: "Diagnose reported defects and verify justified repairs"
+  default_prompt: "Use $fix-bug to investigate this defect, test causal explanations, select a justified repair, and follow through to implementation and regression verification within the accepted project behavior."

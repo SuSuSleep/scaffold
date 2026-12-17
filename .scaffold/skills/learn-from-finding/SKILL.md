@@ -1,6 +1,6 @@
 ---
 name: learn-from-finding
-description: Analyze a defect, incident, security finding, or other observed problem to determine whether reusable Project Knowledge is justified. Use for root-cause and scope analysis before proposing durable reusable knowledge; proposed knowledge still requires reconciliation.
+description: Analyze an observed finding to determine whether reusable Project Knowledge beyond its specific resolution is justified. Use for evidence-backed learning and safe generalization; direct defect investigation and repair belong to fix-bug, and proposed knowledge still requires reconciliation.
 ---
 
 # Learn From Finding
@@ -12,6 +12,8 @@ Convert a discovered problem into durable reusable knowledge when appropriate.
 ## Entry Conditions
 
 - A relevant finding or observed problem exists.
+
+Reuse supported diagnosis and resolution evidence supplied by a repair task, checking its provenance, scope and uncertainty. This workflow assesses reusable learning; it is not a mandatory extra stage for every bug or a substitute for completing its repair.
 
 ## Phases
 

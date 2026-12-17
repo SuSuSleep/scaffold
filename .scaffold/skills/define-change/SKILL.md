@@ -1,6 +1,6 @@
 ---
 name: define-change
-description: Define an ambiguous request, problem, requirement, or discovered need when the intended Project Knowledge change is not yet sufficiently clear. Produces a proposed delta for reconciliation without editing Project Knowledge; a sufficiently defined proposal can proceed directly to reconcile-project-change.
+description: Define an ambiguous Project Knowledge change when no more specific task workflow owns its preparation, or handle a generic definition handoff. Produces a proposed delta without editing Project Knowledge; a sufficiently defined proposal proceeds directly to reconciliation.
 ---
 
 # Define Change
@@ -13,6 +13,8 @@ Turn an idea, request, problem, or discovered need into a sufficiently defined p
 
 - A meaningful change intent exists.
 - The intended project semantics are not yet sufficiently defined.
+
+Task-specific workflows such as `fix-bug` and `develop-feature` own their concrete investigation and preparation. The host selects this entry separately when generic definition is needed; preserve the caller's evidence, pending questions, and resume point rather than restarting its analysis. A sufficiently defined task proposal does not need another definition pass solely to follow a fixed sequence.
 
 ## Phases
 

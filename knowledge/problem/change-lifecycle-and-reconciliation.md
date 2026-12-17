@@ -23,6 +23,8 @@ Interaction context:
 
 The Harness must support a lifecycle in which a meaningful change is defined and reviewed for acceptance before downstream work, while allowing project-specific methods to satisfy the lifecycle outcomes.
 
+Already accepted behavior and design may supply the basis for implementation of a sufficiently specified feature or a bounded restoration of implementation conformance. Review must establish that this accepted baseline covers the selected behavior, design and scope and that no material new meaning is introduced; it must not infer new acceptance from code or tests. A goal or requirement alone is insufficient when material design decisions remain unsettled. A new requirement or knowledge document is not required solely to restate unchanged accepted intent. Any conflicting expectation or material durable change follows independent knowledge reconciliation before dependent implementation.
+
 Relationships:
 
 - Satisfied-by: [Accepted-change lifecycle management](../solution/change-lifecycle-and-methods.md#accepted-change-lifecycle-management).
@@ -75,7 +77,9 @@ When:
 
 Then:
 
-- review establishes acceptance before its selected downstream Workflow begins.
+- review establishes acceptance before its selected downstream Workflow begins;
+- when unambiguous accepted behavior and design already cover a specified feature implementation or restoration-only repair, its accepted sources and checked scope supply that basis without manufacturing a knowledge delta; and
+- a disputed expectation, unsettled material design choice or material knowledge change cannot use baseline reuse as a bypass for independent reconciliation.
 
 <a id="new-adoption-receives-the-tdd-baseline"></a>
 
