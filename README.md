@@ -49,6 +49,25 @@ Use `migrate-references` for reference repair and document or object conflicts, 
 
 When a new Scaffold version cannot be adopted through ordinary replacement, use the `migrate-project` workflow Skill. Migration remains an explicit, project-owned activity; Scaffold does not perform automatic semantic migrations.
 
+## Knowledge impact
+
+The internal [analyze-change-impact](.scaffold/skills/analyze-change-impact/SKILL.md) method traces the effects of a proposal. [analyze-knowledge-impact](.scaffold/skills/analyze-knowledge-impact/SKILL.md) compares those effects with accepted knowledge. For each affected claim or relationship the agent explains what to **Create**, **Update**, **Supersede** or **Reuse**, or why there is **No Impact** on durable knowledge. Insufficient evidence leaves a question open.
+
+`define-change` and `define-issue` carry this analysis in their working briefs. A new acceptance condition can belong in an existing document. A repair can reuse an existing obligation unchanged. The reconciliation writer rechecks the analysis against the Git baseline and current candidate before editing. The analysis itself changes no documents and requires no additional template fields.
+
+## Issue definition
+
+Use [$define-issue](.scaffold/skills/define-issue/SKILL.md) to investigate an idea or report before filing, or to fill gaps in an existing issue. The [Bug standard](.scaffold/skills/define-issue/references/bug.md) covers reproduction, competing causes and repair scope. The [Feature standard](.scaffold/skills/define-issue/references/feature.md) covers existing interactions, alternatives and compatibility. Use `define-change` for generic Project Knowledge proposals.
+
+| Definition level | Bug example | Feature example |
+| --- | --- | --- |
+| Ready for Reporting | Checkout recorded a negative charge for a negative quantity. The cause is unknown. | Customers need to cancel orders before dispatch. Paid-order eligibility is open. |
+| Ready for Implementation | Evidence isolates a validation gap. The proposed repair and recovery criteria cover charges and working inputs. | Eligibility, payment callbacks and existing clients are accounted for in the selected design and acceptance scenarios. |
+
+The internal [assess-issue](.scaffold/skills/assess-issue/SKILL.md) method uses those standards for each part. It separately identifies the next step. **Ready** allows normal preparation, **Investigate** names a bounded independent check and **Blocked** identifies a prerequisite. A report can be ready to file while investigation is blocked.
+
+For example, “Use `$define-issue` to analyze this cancellation request, then draft an issue.” The host passes the brief to `create-issue` as a separate task. Definition alone never submits, queues or implements an issue. Later work rechecks sources and the current revision before reusing the analysis.
+
 ## Defect and feature workflows
 
 Use [$fix-bug](.scaffold/skills/fix-bug/SKILL.md) for a reported deviation from intended behavior and [$develop-feature](.scaffold/skills/develop-feature/SKILL.md) for new or changed behavior. Each phase defines its inputs, concrete method, evidence output, and proceed/return condition. Select from the actual task rather than its issue label.
@@ -80,7 +99,7 @@ Copy the raw Markdown from [Bug](.scaffold/templates/issue/bug.md) or [Feature](
 
 These optional prompts help start an investigation. Unknowns can stay explicit. A report does not establish accepted project behavior or authorize execution. Scaffold distributes the Markdown under `.scaffold/templates/issue/` without configuring either tracker’s issue picker.
 
-Both workflows start with the internal [assess-issue](.scaffold/skills/assess-issue/SKILL.md) method. It also works with a direct request. The agent checks the report against project evidence and returns a reason and next action for each part. **Ready** starts task preparation. **Investigate** identifies a bounded check while dependent work waits. **Blocked** returns the missing prerequisite and where to resume. The host handles rerouting and any authorized tracker updates.
+Direct reports and development requests can skip a separate definition pass. The development workflows check the same standards, reuse current evidence and address only gaps. Definition identifies observable acceptance criteria. After acceptance, `implement-change` handles concrete test design and execution, using `implement-with-tdd` when required.
 
 ## Issue retrieval
 

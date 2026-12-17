@@ -41,7 +41,7 @@ Keep the task brief, evidence, decisions, accepted basis, pending questions, imp
 - **Existing agent host** owns all three responsibilities. It chooses experiments, interprets evidence, selects approaches, and decides whether a task may progress; a Skill is guidance rather than an executing runtime.
 - **Project-local `fix-bug` and `develop-feature` Skills** provide distinct end-to-end task entry points and concrete per-phase inputs, methods, outputs and proceed/return conditions. Their discovery metadata uses the existing workflow integration.
 - **Existing lifecycle workflows** retain their public entry points and acceptance responsibilities. The host selects them as separate top-level tasks when needed and resumes the task-specific workflow with their results; a workflow does not invoke another workflow as an internal method or duplicate its procedure.
-- **Existing model-invoked methods**, including context collection, change-impact analysis, TDD, lint and verification, support applicable phases. Diagnosis and feature design remain owned by their task workflows; impact tracing does not silently acquire root-cause or option-selection responsibility.
+- **Existing model-invoked methods**, including context collection, change-impact analysis, TDD, lint and verification, support applicable phases. The agent uses diagnostic evidence to establish causes and traces the effects of proposed solutions separately.
 - **Git, test tools and other available exact tools** perform operations and expose evidence. Their successful execution does not by itself prove causal diagnosis, semantic acceptance, sufficient coverage, or authorized publication.
 
 ## Satisfies
@@ -63,7 +63,7 @@ The workflows own full task follow-through. A diagnosis brief or feature proposa
 
 ### Shared assessment at task entry
 
-The first phases of `fix-bug` and `develop-feature` share the internal, read-only `assess-issue` Skill. The agent uses the [Bug](../../.scaffold/templates/issue/bug.md) and [Feature](../../.scaffold/templates/issue/feature.md) templates as optional prompts. It compares reported symptoms or desired outcomes with project evidence, keeping reporter claims, accepted intent, observations and access limits distinct.
+The first phases of `fix-bug` and `develop-feature` share the internal, read-only `assess-issue` Skill and the [shared issue definition standards](issue-creation.md#shared-issue-definition-standards). The agent compares reported symptoms or desired outcomes with project evidence, keeping reporter claims, accepted intent, observations and access limits distinct. It checks prior findings against the current revision and scope, then addresses only gaps or invalidated conclusions.
 
 For each distinct part of a request the agent records the sources, classification and rationale in the task brief. It identifies the next preparation step (Ready), a bounded investigation with dependent work held (Investigate), or the prerequisite blocking progress (Blocked). It preserves unresolved questions and returns mixed, unclear or mismatched work to the host with the same evidence. The host owns workflow selection. For orchestrated tasks the coordinator retains responsibility for authorized issue reports and [explicit recovery](../problem/issue-orchestration.md#preserve-blocked-work-for-explicit-recovery).
 

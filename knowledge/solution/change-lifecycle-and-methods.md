@@ -121,7 +121,7 @@ Relationships:
 #### Components and Boundaries
 
 - **Project-local workflow Skills in `.scaffold/skills/`** are assigned-to [Workflow lifecycle definition](#workflow-lifecycle-definition), [Acceptance-gate enforcement](#acceptance-gate-enforcement), and [Candidate-state boundary](#candidate-state-boundary). Their user interfaces define the normal Project Knowledge path: define, reconcile candidate knowledge, complete independent work and consolidate unresolved decisions for the user without assuming answers, automatically accept a clean candidate, and implement when needed, as well as specialized work categories. The update-review workflow examines the two-way package candidate diff, explains additions and behavioral changes, and discusses material adoption choices with the project owner.
-- **`.scaffold/skills/collect-context/`**, **`.scaffold/skills/analyze-change-impact/`**, **`.scaffold/skills/analyze-rule-conflicts/`**, **`.scaffold/skills/implement-with-tdd/`**, and **`.scaffold/skills/verify-change/`** are project-local model-invoked Skills assigned-to [Reusable method guidance](#reusable-method-guidance). The installed package supplies corresponding candidate Skills only for initialization and update review.
+- **`.scaffold/skills/collect-context/`**, **`.scaffold/skills/analyze-change-impact/`**, **`.scaffold/skills/analyze-knowledge-impact/`**, **`.scaffold/skills/analyze-rule-conflicts/`**, **`.scaffold/skills/implement-with-tdd/`**, and **`.scaffold/skills/verify-change/`** are project-local model-invoked Skills assigned-to [Reusable method guidance](#reusable-method-guidance). The installed package supplies corresponding candidate Skills only for initialization and update review.
 - **The project-local agent guide** owns the shared convention for selecting workflows from their descriptions, loading full Skill instructions before use, loading named internal Skills, and supplying Scaffold policy to their callers. It retains a linked workflow-name inventory for discovery. Workflow and tactical Skills depend on that convention rather than maintaining separate copies.
 - A workflow Skill may use a model-invoked Skill, but a phase is complete when its required outcome is achieved. Project Rules may require a method, such as TDD, without changing the workflow Skill.
 
@@ -186,7 +186,7 @@ For Project Knowledge, reconciliation records a Git baseline that represents the
 
 A substantially different work category receives an explicit additional workflow Skill rather than implicit inheritance or conditional complexity. An update-review Skill is an owner-facing adoption conversation: it analyzes what candidate artifacts add or change, what the project retains or loses by keeping local content, and whether each material difference serves the project's actual Harness needs. It asks the owner to choose `adopt`, `adapt`, `keep`, `retire`, or `defer`; it does not automatically merge. When an adopted Scaffold change requires durable semantic adaptation, migration is a deliberate project-owned workflow Skill rather than an automatic semantic rewrite.
 
-The [defect and feature task workflows](task-specific-change-workflows.md#task-specific-change-execution) specialize concrete preparation and task completion. `fix-bug` owns reproduction, causal diagnosis and repair decisions; `develop-feature` owns observable feature intent and existing-function interaction/design analysis. The executing host can yield to separate definition, reconciliation and implementation tasks and resume the specialized workflow with its brief and results. These host-level handoffs preserve the prohibition on nested workflow Skill calls and avoid copying lifecycle procedures into each task Skill.
+The [defect and feature task workflows](task-specific-change-workflows.md#task-specific-change-execution) reuse current diagnosis or design evidence from [issue definition](issue-creation.md#shared-issue-definition-standards) when available. The host selects separate tasks for missing analysis, reconciliation and implementation as needed, then resumes the specialized workflow with the brief and results. Generic knowledge definition remains available through `define-change`. Definition establishes observable acceptance conditions. Once the implementation basis is accepted, `implement-change` handles concrete test design and execution under the applicable policy, including `implement-with-tdd` when required.
 
 <a id="accepted-intent-can-support-bounded-restoration"></a>
 
@@ -205,6 +205,16 @@ Model-invoked Skills remain concise, tactical, and reusable across workflow Skil
 `analyze-change-impact` traces the direct and consequential effects of a specified proposed change and identifies necessary implementation, verification, or knowledge follow-up. Its caller supplies the change, scope, impact question, and applicable evidence constraints. This boundary keeps dependency tracing distinct from methods for root-cause analysis, safe generalization, performance measurement, option or adoption evaluation, and conflict analysis. Those activities use their own applicable methods; different subjects or qualitative versus quantitative results do not by themselves require separate Skills.
 
 Change definition, candidate knowledge writing, implementation, artifact evolution, and migration use this method to identify affected elements and consistency work. Update adoption separates candidate-change effects from project-specific trade-offs and owner decisions; `analyze-rule-conflicts` retains Rule conflict analysis. Finding learning retains root-cause and generalization outcomes without assigning them to change impact analysis. Independent review may use change impact tracing to inspect dependent knowledge, while semantic and representation review remain the reviewer's responsibility.
+
+<a id="knowledge-impact-before-candidate-edits"></a>
+
+### Knowledge impact before candidate edits
+
+The agent uses the read-only `analyze-knowledge-impact` method to translate proposed changes and relevant findings from `analyze-change-impact` into a knowledge proposal. It applies [operational knowledge-space partitioning](../problem/knowledge-authority-and-customization.md#operational-knowledge-space-partitioning) under the active Model and Rules. It searches the accepted baseline by meaning, checks representation against the active Schema and applicable Templates, and traces dependent records and relationships that could become stale.
+
+For each affected claim or relationship, the handoff identifies the source and locator where available, current and proposed meaning, evidence and rationale. Create can add an object within an existing subject. Update revises an existing object. Supersede identifies the replacement and dependent references. Reuse cites applicable accepted knowledge that remains valid. No Impact explains why the work has no durable consequence. These are recommendations in a working brief. Insufficient evidence leaves the affected decision open with its prerequisite and dependent work identified.
+
+`define-change` and `define-issue` share this analysis. The reconciliation writer rechecks the proposal against the accepted Git baseline and current candidate before editing with `update-knowledge`. The analysis itself neither writes nor accepts knowledge. Under the default Model, the handoff preserves the primary Requirement for each Acceptance Criterion and the target, scope and expected evidence of each Verification Item. Concrete tests belong to implementation.
 
 ## Verification Items
 
@@ -321,6 +331,8 @@ Scope:
 Expected evidence:
 
 - `define-change` gathers a sufficiently detailed shared picture and supplies a proposed delta without editing Project Knowledge; only a fresh `update-knowledge` writer within `reconcile-project-change` mutates the candidate before independent review.
+- Given a changed obligation, the agent identifies a new criterion in the existing subject, its owner and affected verification expectations. The writer detects any intervening changes to those records before applying the proposal.
+- Given a restoration covered by accepted intent, the agent cites reusable sources without proposing redundant edits. It distinguishes a mechanical change with no durable effect from a missing baseline that prevents a supported conclusion.
 
 <a id="review-conflict-decision-routing"></a>
 

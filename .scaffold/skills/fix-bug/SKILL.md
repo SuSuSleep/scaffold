@@ -17,109 +17,44 @@ Retain a lightweight task brief throughout the work. Diagnostic history belongs 
 
 This workflow owns the defect-specific preparation and final assessment. Knowledge reconciliation and generic implementation are separate host-selected tasks at the stated handoff points. Preserve the brief and resume this workflow after their results; do not invoke another workflow as an internal supporting Skill.
 
-## Phase — Establish the Defect Boundary
+## Phase — Assess the Defect Definition
 
 ### Inputs
 
-The report, relevant discussion and attachments, prior assessment if any, project knowledge/contracts, and current execution context.
+The issue or direct report, prior diagnosis and discussion, current revision, reported conditions and applicable contracts.
 
 ### Method
 
-- Apply `assess-issue` first. Carry its outcome and evidence into the defect brief. Return routing conflicts to the host. For a suspected defect, establish the trigger, expected and actual observations, affected actor and consequence separately from any proposed cause or fix.
-- Locate the source of the expectation and its accepted baseline. Compare requirements, contracts, documented decisions, tests, and implementation; investigate disagreement rather than picking whichever source is easiest to change.
-- Establish the affected revision, environment, data shape, frequency, and known working cases or versions. Distinguish urgency and a temporary containment need from permanent repair scope.
-- If the requested result changes intended behavior, return a feature/change-definition handoff to the host. Complete independent evidence gathering while consolidating material questions.
+- Apply `assess-issue` first. Return mixed work or a request for changed behavior to the host with evidence. Compare the current scope and revision with the original incident, accepted expectation and any earlier diagnostics.
+- Use the [Bug standard](../define-issue/references/bug.md) to check the reproduction or alternative evidence, controls, competing causal explanations, affected paths, repair rationale and recovery criteria. A changed validation path can invalidate the diagnosis even if the symptom still matches.
+- Reuse supported findings. For gaps, use `collect-context` and the standard's diagnostic method within the authorized environment. Use `analyze-change-impact` only after identifying a repair proposal. For substantial definition work, yield the gaps to the host for a separate `define-issue` task and resume with its findings. No remote issue is required.
+- Reuse current knowledge impact findings. For a supported repair with missing or stale findings, apply `analyze-knowledge-impact` to distinguish restoration from changed intent or verification expectations.
+- Pursue independent observations while holding disputed repair choices. If evidence cannot distinguish material causes, return a bounded next check or missing prerequisite and resume point. Reassess affected parts as evidence changes.
 
 ### Output
 
-A bounded defect statement with expected-behavior provenance, observed deviation, affected conditions, knowns/unknowns, and investigation scope.
+A defect brief with observed deviation, expectation and provenance, diagnostic evidence and limits, supported mechanism, proposed repair, affected interactions, regression observations, knowledge impact and remaining questions.
 
 ### Gate
 
-When ready, proceed to reproduction or diagnostics. For an investigation gap, pursue only the independent checks identified in the brief and reassess. If blocked, return the missing prerequisite and resume point to the caller. Do not select a corrective behavior while its expectation remains materially disputed or missing.
+Proceed to establish the accepted basis for parts meeting **Ready for Implementation**. A reportable symptom alone cannot justify a repair. Diagnostic checks do not waive applicable test-first requirements.
 
-### Suggested Skill
+### Suggested Skills
 
 - assess-issue
 - collect-context
-
-## Phase — Reproduce or Establish Diagnostic Evidence
-
-### Inputs
-
-The defect statement, reported conditions, available access, and baseline revision.
-
-### Method
-
-- Attempt the smallest faithful reproduction in an appropriate isolated environment. Record commands or steps, inputs, dependency/configuration versions, timing, state, and the observed failure signal.
-- Compare with a working control: another input, revision, environment, ordering, or state. Preserve important boundary conditions while simplifying the reproducer.
-- For intermittent behavior, collect repeated observations, traces, request/event identities, and ordering evidence. State which conditions correlate with failure and which remain untested.
-- If local reproduction is unavailable, inspect existing diagnostics and identify specific missing observations, access, or experiments. Bound the next investigation step; do not change production behavior merely to see whether a guess helps.
-
-### Output
-
-A reproducible failure or a clearly scoped evidence packet, working controls, reproduction limits, and an actionable next observation where needed.
-
-### Gate
-
-Proceed to causal analysis when the evidence can distinguish explanations. If it cannot, report an investigation blocker and the missing evidence. An unreproduced report is neither disproved nor fixed. Diagnostic evidence does not waive an applicable test-first implementation prerequisite.
-
-## Phase — Localize and Test Causal Explanations
-
-### Inputs
-
-Failure observations, controls, execution/data paths, and the expected contract.
-
-### Method
-
-- Trace the relevant request, event, state transition, or data transformation across its actual boundaries. Find where behavior first diverges from the expectation; the last stack frame or visible error need not be the cause.
-- Form explicit hypotheses. For each, state the mechanism, predicted observation, a discriminating check, supporting/contradicting evidence, and current confidence. Prioritize checks by relevance and cost rather than selecting the first plausible explanation.
-- Use focused tests, instrumentation, controlled input/configuration changes, revision comparisons, or timing experiments as appropriate. Change one relevant condition at a time when possible and compare results with the control.
-- Test practical alternatives and counterexamples. Distinguish the causal defect, trigger, contributing conditions, and downstream symptoms. Trace which other paths share the mechanism and where the conclusion does not apply.
-
-### Output
-
-An evidence-supported causal explanation, affected scope, tested alternatives, remaining hypotheses, and limits on the conclusion.
-
-### Gate
-
-The evidence must support choosing a repair at a specific boundary and explain the important observations. A suspicious line or correlation is insufficient. If alternatives remain material, return to evidence collection or report the unresolved investigation; do not claim certainty or require proof about every imaginable cause.
-
-## Phase — Select the Repair and Its Verification Scope
-
-### Inputs
-
-The supported mechanism, affected conditions, accepted expectation, and viable repair approaches.
-
-### Method
-
-- Compare meaningful alternatives at the responsible boundary. Explain how each would correct the mechanism, what behavior it preserves or changes, and its risks. Separate a workaround or containment from a complete repair.
-- Trace the chosen proposed change with `analyze-change-impact`: callers, downstream operations, shared state, failure propagation, compatibility, and relevant concurrent/retry behavior. Use impact tracing after a repair proposal exists; it does not establish the cause.
-- Select the smallest justified scope, measured by correctness and affected responsibility rather than line count. Keep unrelated refactoring or independently discovered defects separate.
-- Define regression evidence for the reported failure and representative working/adjacent cases, including unit and affected interaction boundaries. Identify real dependencies that the targeted integration check must retain and missing test prerequisites.
-- Classify knowledge impact. Identify any changed requirement, contract, design, important decision, or reusable finding; do not invent a new requirement or document solely to record that code violated existing intent.
-
-### Output
-
-A selected repair with rationale/trade-offs, affected success/failure paths, regression and integration plan, and a supported knowledge-impact disposition.
-
-### Gate
-
-The repair follows from the diagnosis, preserves intended behavior, and has observable acceptance evidence. Unresolved semantic choices or material handling decisions block dependent implementation.
-
-### Suggested Skill
-
 - analyze-change-impact
+- analyze-knowledge-impact
 
 ## Phase — Establish the Implementation Basis
 
 ### Inputs
 
-The defect brief, selected repair, accepted-behavior provenance, knowledge-impact disposition, and verification plan.
+The defect brief, selected repair, accepted-behavior provenance, knowledge-impact disposition and recovery criteria.
 
 ### Method
 
-- Prepare a handoff containing the original failure, reproduction/evidence, causal reasoning, scope, alternatives, required behavior, affected boundaries, tests/prerequisites, proposed knowledge delta if any, and pending questions.
+- Prepare a handoff containing the original failure, reproduction/evidence, causal reasoning, scope, alternatives, required behavior, affected boundaries, acceptance criteria, proposed knowledge delta if any, and pending questions.
 - When restoring unambiguous accepted behavior/design without changing durable meaning, identify that accepted baseline and show why the repair stays within it. An applicability check of accepted knowledge does not accept new knowledge. Keep ordinary diagnostic history temporary.
 - When intent is disputed, insufficiently defined, or materially changed, yield the corresponding proposal/questions to the host. The host selects definition or independent reconciliation as a separate task and returns its outcome. Do not write or accept candidate knowledge within this workflow.
 - Preserve settled evidence while waiting. A returned answer or knowledge outcome may invalidate the expected behavior, diagnosis, repair, or test plan; revisit the earliest affected phase before proceeding.
@@ -140,7 +75,7 @@ The implementation-ready brief and accepted basis, followed by the implementatio
 
 ### Method
 
-- Hand the accepted scope to the host for a separate `implement-change` task. Carry the diagnosis and concrete test boundaries into that task; preserve its TDD, lint, impact, and knowledge-consistency requirements rather than copying or weakening them here.
+- Hand the accepted scope to the host for a separate `implement-change` task. Carry the diagnosis, recovery observations and affected boundaries into that task. It designs and runs the tests, applies `implement-with-tdd` when required and owns lint, impact and knowledge consistency.
 - On return, inspect the actual changes and revision. Check that the repair addresses the supported mechanism instead of hiding an error or changing the expectation merely to pass a test.
 - Verify the original trigger and the selected controls/adjacent cases. Inspect actual unit and integration results, failing-before/passing-after evidence where required, and the affected error/retry/state outcomes. Test names or a worker's success claim are not evidence of the observed defect's correction.
 - If the original failure persists or new evidence contradicts the diagnosis, return to the affected investigation/decision phase with the new observations. Bound correction attempts. Route discoveries changing durable meaning through the host's reconciliation task before dependent work.

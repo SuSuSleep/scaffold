@@ -6,6 +6,14 @@ Help a reporter turn a symptom or a desired outcome into a useful issue without 
 
 ## Requirements
 
+<a id="distinguish-reportable-issues-from-defined-changes"></a>
+
+### Distinguish reportable issues from defined changes
+
+Explain what the evidence supports for each distinct part of an issue. A clear defect report can precede diagnosis and a clear feature request can precede design. Identify missing facts or decisions and what depends on them. Reuse applicable analysis across definition, drafting and later work, revisiting conclusions affected by new evidence.
+
+An implementation handoff additionally requires a supported [defect diagnosis](task-specific-change-workflows.md#establish-evidence-for-defect-repair) or [feature interaction analysis](task-specific-change-workflows.md#establish-feature-behavior-and-existing-function-interactions), a justified approach, material effects, observable acceptance conditions and identified knowledge impact. Definition alone grants no authority to file, queue or implement work.
+
 <a id="prepare-a-faithful-issue-draft"></a>
 
 ### Prepare a faithful issue draft
@@ -27,6 +35,27 @@ Related-to: [Preserve read-only issue retrieval](issue-retrieval.md#preserve-rea
 Avoid unintended duplicates. Distinguish an existing match, a verified new issue, a failed attempt and an uncertain or partial result. Give the reporter available issue links and explain unresolved effects before any further attempt.
 
 ## Acceptance Criteria
+
+<a id="the-handoff-reflects-the-evidence-for-each-part"></a>
+
+### The handoff reflects the evidence for each part
+
+For:
+
+- [Distinguish reportable issues from defined changes](#distinguish-reportable-issues-from-defined-changes)
+
+Given:
+
+- a reported deviation with an untested cause and a feature request with unresolved effects on existing users.
+
+When:
+
+- the agent evaluates the parts and later receives evidence settling one of them.
+
+Then:
+
+- Both can be reported with their uncertainties visible. Only the part meeting the stronger definition standard can proceed to assessment of its implementation basis.
+- The handoff preserves supported decisions and explains the remaining gap and next action for the other part.
 
 <a id="the-report-preserves-evidence-and-open-questions"></a>
 

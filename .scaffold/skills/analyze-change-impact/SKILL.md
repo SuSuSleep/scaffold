@@ -11,6 +11,8 @@ Answer which elements a proposed change affects and what follow-up is needed. Th
 
 Root-cause analysis, performance measurement, option or adoption evaluation, and rule-conflict analysis require their own methods. This Skill can trace the effects of a change considered in those activities; it does not establish their conclusions.
 
+Return affected knowledge and evidence to the caller. When a record-level proposal is needed, the caller can use [analyze-knowledge-impact](../analyze-knowledge-impact/SKILL.md) to compare these effects with accepted sources, classify the changes and identify dependent records.
+
 ## Method
 
 1. Establish the proposed change and the current behavior or knowledge it would alter from the supplied scope, constraints, and evidence.

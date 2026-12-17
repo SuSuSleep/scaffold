@@ -1,0 +1,4 @@
+interface:
+  display_name: "Define Issue"
+  short_description: "Analyze bugs and features before filing or implementation"
+  default_prompt: "Use $define-issue to clarify this report, investigate the relevant behavior, and tell me what is ready for reporting or implementation and what remains open."

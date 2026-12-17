@@ -45,6 +45,8 @@ Enable maintainers to delegate queued issue work through the project's existing 
 - **Workflow Skill**: a user-invoked Skill that owns ordered phases, goals, and required outcomes.
 - **Model-invoked Skill**: a lower-level reusable method used by a Workflow Skill; it is not itself the high-level user interface.
 - **Candidate bundle**: the installed Scaffold package used to initialize or compare against a Harness; it is not an implicit runtime authority or merge source.
+- **Ready for Reporting** means a coherent issue can describe the observed problem or desired outcome accurately, including remaining unknowns.
+- **Ready for Implementation** means the issue definition also supports a justified approach and observable acceptance conditions for the intended scope. This describes the analysis available for handoff. Knowledge acceptance and authorization remain separate.
 
 ## Scope, Exclusions, and Unknowns
 
@@ -52,7 +54,7 @@ Enable maintainers to delegate queued issue work through the project's existing 
 - The current product scope includes portable Harness initialization, project-local guidance resolution, deliberate update review, and precise knowledge-reference maintenance. The selected path-based reference design retires document-ID inspection; its realization and migration sequence are recorded in [Design, implementation, then representation migration](solution/knowledge-reference-lifecycle.md#design-implementation-then-representation-migration).
 - The default Harness supports vendor-neutral definition of non-AI and hybrid solutions that use existing general-purpose agent hosts. Scaffold's current host-integration scope includes Codex and Claude Code.
 - The first [specialized Writing Agent extension](solution/specialized-writing-agent.md) uses existing Codex execution with locally encapsulated writing instructions. Broader specialist-agent generation and additional domain agents remain outside this first extension.
-- [Skill-guided issue creation](solution/issue-creation.md) supports drafting defect reports and feature requests and filing them on GitHub or GitLab when explicitly requested.
+- [Skill-guided issue creation](solution/issue-creation.md) supports defining, assessing and drafting defect reports and feature requests, with GitHub or GitLab filing when explicitly requested.
 - The opt-in [Skill-guided issue orchestration](solution/issue-orchestration.md) guides an existing agent host, initially Codex, to coordinate queued GitHub and GitLab issues through isolated implementation, verification, review branches and PRs/MRs, and issue reporting. Existing host capabilities supply worker execution and any scheduled continuation. Scaffold supplies the Skill guidance; it adds no issue runner, scheduler, or AI runtime. Recovery requires explicit maintainer direction; automatic merge, issue closure, release, and deployment are excluded.
 - Scaffold does not implement an AI agent, model runtime, or inference system. Hybrid-architecture support does not by itself add another vendor adapter or require a machine-readable tool manifest.
 - [Task-specific change workflows](solution/task-specific-change-workflows.md) distinguish defect diagnosis and repair from new-feature behavior and integration analysis, while preserving shared acceptance and implementation support.

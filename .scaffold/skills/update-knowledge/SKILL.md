@@ -46,7 +46,7 @@ Identify knowledge that depends on or is contradicted by the intended change.
 
 #### Required Outcome
 
-Dependent knowledge, material relationship effects, and required consistency updates are identified.
+Check the proposed effects with `analyze-change-impact`. Apply `analyze-knowledge-impact` to recheck the caller's findings against the accepted baseline and current candidate. Identify missing or stale coverage, material relationship effects and remaining consistency updates. Preserve valid candidate changes, avoid duplicate objects and report conflicts with their evidence. Complete this analysis before editing.
 
 #### Relevant Knowledge
 
@@ -55,6 +55,7 @@ Dependent knowledge, material relationship effects, and required consistency upd
 #### Suggested Skills
 
 - analyze-change-impact
+- analyze-knowledge-impact
 
 ### Phase — Reconcile Knowledge
 

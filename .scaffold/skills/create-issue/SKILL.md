@@ -13,7 +13,7 @@ Help the reporter describe one coherent problem or desired outcome in terms anot
 
 ### Inputs
 
-The caller's request, source material, prior answers, project context and any target, audience, metadata or review instructions.
+The caller's request, any definition from `define-issue`, source material, prior answers, project context and any target, audience, metadata or review instructions. A direct report needs no prior workflow run.
 
 ### Method
 
@@ -33,7 +33,7 @@ The source material, scope, applicable project evidence and prior assessment, if
 
 ### Method
 
-- Apply `assess-issue` to the request as written. Reuse the supported facts, source limits and questions. Resolve factual gaps with focused reads before asking the reporter. Keep observations, accepted behavior, proposed outcomes and suggestions distinct.
+- Apply `assess-issue` to the request and available definition. Preserve supported findings and prior decisions. Recheck only changed or uncertain claims. Resolve factual gaps with focused reads before asking the reporter. Keep observations, accepted behavior, proposed outcomes and suggestions distinct.
 - For a suspected bug, identify the action and actual result first. If these are unclear, ask what the person did and saw, or request one redacted example. If the expectation is disputed, ask what should have happened and why. An intermittent report can use the last occurrence instead of a reliable reproduction.
 - For a feature, identify who needs what outcome and the current limitation. If the request only names a mechanism, ask for a representative use and observable success. Ask about a boundary such as permissions only when it affects the described scope. Leave technical design and impact analysis to later work.
 - Group currently answerable questions and explain what each answer changes. Update only affected parts after replies. Skip optional details that would not change the report. Do not require a diagnosis, a design or a completed test plan.
@@ -41,7 +41,7 @@ The source material, scope, applicable project evidence and prior assessment, if
 
 ### Output and gate
 
-Carry forward the supported intent, evidence, unresolved points and next preparation step for each part. If even the subject or observable problem is unclear, return the useful partial draft and the smallest question needed to identify it. Do not force a Bug or Feature classification.
+Aim for **Ready for Reporting** under the shared type standard. Keep a partial draft and ask for the missing information if this level is unsupported. Do not force a classification. If the caller requests deeper analysis, return the brief to the host for a separate `define-issue` task. Filing a clear report never requires **Ready for Implementation**.
 
 ### Suggested Skill
 
@@ -59,7 +59,8 @@ The assessment, reporter's language and examples, project writing conventions an
 - Read the applicable local [Bug](../../templates/issue/bug.md) or [Feature](../../templates/issue/feature.md) template. Use it as a writing aid. Preserve equivalent information in a requested or project-required format. If a template is unavailable, use the prompts below.
 - **Bug** — Title the observable failure and trigger. Describe impact, starting conditions, steps or last occurrence, actual and expected results, and useful diagnostics. Give an observable check for recovery and a working control when supported. Attribute unconfirmed explanations to their source.
 - **Feature** — Title the user outcome. Describe the need, current limitation, desired scenario, known interactions, preserved behavior and scope exclusions. Turn supported examples into unchecked acceptance criteria with a starting condition, action and observable outcome. Keep undecided cases in open questions.
-- Use the caller's language unless the destination requires another. Remove template instructions, placeholders, examples and empty sections. Redact credentials, personal information, private paths and inaccessible internal material. Preserve relevant evidence using shareable links or concise sanitized excerpts. Avoid unintended mentions, automation commands and other tracker actions.
+- When a definition exists, preserve shareable diagnosis or collaboration findings, the proposed approach and rationale, affected behavior, acceptance criteria and unresolved decisions. Summarize material changes to existing obligations or design, with safe source links or a revision where useful. Keep the detailed knowledge analysis in the handoff. Keep hypotheses and unaccepted proposals clearly qualified.
+- Use the caller's language unless the destination requires another. Remove template instructions, placeholders, sample text and empty sections. Redact credentials, personal information, private paths and inaccessible internal material. Preserve relevant evidence using shareable links or concise sanitized excerpts. Avoid unintended mentions, automation commands and other tracker actions.
 - Compare the draft with the original request and answers. Check that no requirement was lost, no suggestion became a decision, and no unperformed verification appears complete. Apply the assessment to changed meaning only. Keep the internal task brief separate from the public body.
 
 ### Output and gate

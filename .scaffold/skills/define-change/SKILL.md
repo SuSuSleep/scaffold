@@ -14,7 +14,7 @@ Turn an idea, request, problem, or discovered need into a sufficiently defined p
 - A meaningful change intent exists.
 - The intended project semantics are not yet sufficiently defined.
 
-Task-specific workflows such as `fix-bug` and `develop-feature` own their concrete investigation and preparation. The host selects this entry separately when generic definition is needed; preserve the caller's evidence, pending questions, and resume point rather than restarting its analysis. A sufficiently defined task proposal does not need another definition pass solely to follow a fixed sequence.
+Use `define-issue` for issue-specific preparation and this workflow for generic Project Knowledge proposals, including work without an issue. The host selects this entry separately when generic definition is needed. Preserve the caller's evidence, pending questions and resume point. A sufficiently defined task proposal does not need another definition pass solely to follow a fixed sequence.
 
 ## Phases
 
@@ -64,21 +64,22 @@ Determine the semantic impact and the knowledge relationships affected by the sh
 
 #### Required Outcome
 
-Affected durable knowledge, material relationships, and potentially stale records are identified. Existing authoritative records are considered before creating duplicates.
+Trace the proposed effects with `analyze-change-impact`. Use `analyze-knowledge-impact` to compare them with accepted sources and identify the affected knowledge, classification decisions, changes in meaning, relationships, verification expectations and potentially stale records. Carry unresolved dependencies forward. Where existing knowledge already covers the change, retain the evidence and avoid a nominal proposal.
 
 #### Suggested Skills
 
 - analyze-change-impact
+- analyze-knowledge-impact
 
 ### Phase — Prepare Reconciliation Handoff
 
 #### Goal
 
-Provide `reconcile-project-change` with a sufficiently defined, non-mutating proposal.
+Provide `reconcile-project-change` with a sufficiently defined, non-mutating proposal when durable changes remain. Otherwise return the checked coverage or limits to the caller.
 
 #### Required Outcome
 
-The handoff states the change intent and rationale; settled decisions, scenarios, and acceptance conditions; classification decisions and resulting relationships; scope and non-goals; evidence and assumptions; unresolved material questions or conflicts; affected knowledge and relationships; potentially stale records; and the proposed semantic delta. It is sufficiently defined for `reconcile-project-change` and is not accepted Project Knowledge.
+For a proposed delta, carry the knowledge impact findings into the handoff alongside the intent, scope, non-goals, decisions, rationale, acceptance scenarios, assumptions and remaining questions. Distinguish a sufficiently defined proposal for `reconcile-project-change` from any parts still awaiting evidence or a decision. A proposal has no acceptance authority.
 
 Do not create, edit, or draft Project Knowledge documents in this Workflow. `reconcile-project-change` owns candidate-document editing through its fresh `update-knowledge` writer, followed by independent review and any required owner decision.
 
@@ -90,7 +91,7 @@ Do not create, edit, or draft Project Knowledge documents in this Workflow. `rec
 - Material ambiguities are resolved or explicitly recorded.
 - Conflicts with existing project knowledge are addressed.
 - The intended knowledge delta is established without assuming knowledge is append-only.
-- The proposed Project Knowledge delta is sufficiently defined for `reconcile-project-change`.
+- A proposed Project Knowledge delta is sufficiently defined for `reconcile-project-change`, or the caller receives the evidence for unchanged coverage or the outstanding prerequisite.
 
 ## Conditional Outcomes
 
