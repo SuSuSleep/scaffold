@@ -48,7 +48,7 @@ bash .scaffold/skills/write-interview-answer/scripts/invoke.sh <<'CONTEXT'
 CONTEXT
 ```
 
-The runner supplies the [drafting Skill](skills/draft-interview-answer/SKILL.md) and [direct-writing Prompt](prompts/direct-writing.md) to the writer. A fresh reviewer receives the original writing request, unchanged context, and exact first draft along with the [revision Skill](skills/revise-interview-answer/SKILL.md) and [revision Prompt](prompts/revision.md). Both stages reuse the existing Writing Agent launch script directly; this workflow does not invoke another workflow Skill.
+The runner supplies both required stages with local instructions. The writer must apply [draft-interview-answer](skills/draft-interview-answer/SKILL.md) with the [direct-writing Prompt](prompts/direct-writing.md). A fresh reviewer must apply [revise-interview-answer](skills/revise-interview-answer/SKILL.md) with the [revision Prompt](prompts/revision.md) to the original writing request, unchanged context and exact first draft. Both stages use the Writing Agent launch script directly without invoking the `init-writing-agent` Workflow.
 
 Each stage uses the configured model in a new ephemeral, read-only Codex process. The runner owns temporary final-message files outside the project and cleans them up. It returns only the successful reviewer's final response on stdout; stage diagnostics use stderr. It does not modify the Soul or persistent host configuration.
 

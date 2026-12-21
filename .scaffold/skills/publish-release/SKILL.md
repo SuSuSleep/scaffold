@@ -23,7 +23,7 @@ Take the maintainer's exact tag through Git tagging, push, pipeline observation,
 The selected source, tag, remote, CI provider/host, required results and available authority are known before push.
 
 1. Inspect local changes, branch/commit, remotes and remote refs. Resolve the release commit from the request or established release branch. Preserve concurrent remote changes; a source-branch push must be in scope.
-2. Read and apply the planning portions of `monitor-pipeline`: establish completion conditions, platform and access. The source repository and CI provider can differ. Use only the selected platform reference, and keep actual tool/authentication availability explicit.
+2. Read the full local `monitor-pipeline` Skill and apply it across the release. Establish completion conditions, platform and access before push. Keep execution and destination checks pending until evidence is available. The source repository and CI provider can differ. Use only the selected platform reference, and keep actual tool/authentication availability explicit.
 3. Validate the tag against committed versions under repository policy. Stop on mismatch rather than rewriting versions. Inspect local/remote tag identity, existing execution and the configured destinations; compare peeled commit IDs for annotated tags. Lookup errors do not establish absence. Reuse matching state without overwriting conflicts.
 4. Run repository-required preflight checks in clean source. The caller's completion conditions accompany the tag and source through all subsequent phases.
 
@@ -44,7 +44,7 @@ The remote tag identifies the intended committed source without changing unrelat
 
 The matching pipeline and all required follow-up outcomes are verified, or their exact incomplete state is reported.
 
-Read and apply `.scaffold/skills/monitor-pipeline/SKILL.md` for execution binding, bounded observation, manual continuations, failure diagnosis, destination checks and reporting. Pass the resolved tag/source, selected provider/host, known execution, completion conditions and existing authorization. This is an internal method, not a nested workflow.
+Continue `monitor-pipeline` for execution binding, bounded observation, manual continuations, failure diagnosis, destination checks and reporting. Pass the resolved tag/source, selected provider/host, known execution, completion conditions and existing authorization. This is an internal method, not a nested workflow.
 
 For CI-only completion, stop after the required successful checks. For a required manual deployment, continue only within authorization and preserve human approval gates. For package/release/cloud outcomes, perform the specified destination verification. A green pipeline does not waive those additional conditions.
 
