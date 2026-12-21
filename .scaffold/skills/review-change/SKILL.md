@@ -12,6 +12,7 @@ Independently and read-only determine whether candidate Project Knowledge is sem
 ## Entry Conditions
 
 - A proposed Project Knowledge delta and candidate state exist within `reconcile-project-change`.
+- A fresh read-only reviewer subagent distinct from the writer is assigned for this iteration.
 
 ## Phases
 
@@ -84,4 +85,4 @@ Continue all independently assessable checks within scope and return the availab
 - Important relationships are consistent.
 - Applicable Project Rules are satisfied.
 - The reviewer reports `ACCEPTABLE` or `NOT ACCEPTABLE` with concrete findings.
-- Reviewed Project Knowledge remains unmodified by this Workflow.
+- The reviewer leaves Project Knowledge unmodified.

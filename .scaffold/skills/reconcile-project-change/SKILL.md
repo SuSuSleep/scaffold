@@ -74,7 +74,7 @@ Route accepted Project Knowledge to executable implementation only when needed.
 
 #### Required Outcome
 
-`implement-change` begins only when the Project Knowledge is `ACCEPTED` and implementation impact exists. A no-impact accepted knowledge change completes here. A discovery during implementation that materially changes Project Knowledge semantics returns to this Workflow; mechanical synchronization may remain in implementation.
+Return the `ACCEPTED` basis and implementation impact to the caller. A no-impact accepted knowledge change completes here. When implementation is needed, the host or a caller that declares `implement-change` can start it only for authorized work covered by that basis. Material discoveries during implementation return for independent reconciliation. Mechanical synchronization may remain in implementation.
 
 ## Required Outcomes
 

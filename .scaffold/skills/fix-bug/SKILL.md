@@ -15,7 +15,7 @@ Start with an issue or direct report and the authorized investigation/change sco
 
 Retain a lightweight task brief throughout the work. Diagnostic history belongs in task evidence unless it meets the active knowledge-update threshold. Investigation does not authorize production experiments, destructive data changes, unrelated cleanup, publication, or tracker writes beyond the caller's scope.
 
-This workflow owns the defect-specific preparation and final assessment. Knowledge reconciliation and generic implementation are separate host-selected tasks at the stated handoff points. Preserve the brief and resume this workflow after their results; do not invoke another workflow as an internal supporting Skill.
+This workflow owns the defect-specific preparation and final assessment. Knowledge reconciliation and generic implementation are separate host-selected tasks at the stated handoff points. Carry the brief through each handoff and resume this workflow with the returned evidence to assess the original defect.
 
 ## Phase — Assess the Defect Definition
 
@@ -39,12 +39,12 @@ A defect brief with observed deviation, expectation and provenance, diagnostic e
 
 Proceed to establish the accepted basis for parts meeting **Ready for Implementation**. A reportable symptom alone cannot justify a repair. Diagnostic checks do not waive applicable test-first requirements.
 
-### Suggested Skills
+### Required Skills
 
-- assess-issue
-- collect-context
-- analyze-change-impact
-- analyze-knowledge-impact
+- `assess-issue` first for every report.
+- `collect-context` for gaps in the diagnostic evidence.
+- `analyze-change-impact` once a repair proposal exists, to trace its effects.
+- `analyze-knowledge-impact` when a supported repair lacks current knowledge impact findings.
 
 ## Phase — Establish the Implementation Basis
 

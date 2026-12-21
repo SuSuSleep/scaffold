@@ -11,11 +11,12 @@ Bring the implementation into compliance with an accepted change while preservin
 
 ## Entry Conditions
 
+- Implementation is authorized for the requested scope. Check that the accepted sources are available and applicable in the working revision.
 - An accepted behavior/design basis and justified implementation scope exist: either `reconcile-project-change` has accepted an implementation-affecting delta, or an applicability review establishes that existing accepted Project Knowledge unambiguously covers the intended work, including an already specified feature or bounded restoration of implementation conformance.
 - For existing-baseline work, retain the accepted source locators and Git baseline, task-specific evidence, selected scope, knowledge-impact disposition, and verification boundaries. A repair supplies diagnostic evidence; a specified feature supplies scenario, collaboration and design evidence. Reusing existing acceptance does not accept new intent; code, tests, issue labels, and confidence are not substitutes for accepted sources. A goal or requirement alone is insufficient when material design remains undecided. Do not manufacture a nominal knowledge delta to satisfy this entry condition.
 - New or disputed expectations, material design changes, and important new durable reasoning require independent reconciliation before dependent implementation. If the existing basis does not actually cover the scope, return that discrepancy to the host instead of assuming acceptance.
 
-When a task-specific workflow supplies the work, retain its brief and return actual changes, revision, checks, limits, and discoveries to that host task. The host selects this workflow as a separate entry point; it does not run as a nested supporting Skill.
+These conditions apply to standalone entry, declared reuse and separate host handoffs. Preserve the task brief and return actual changes, revision, checks, limits and discoveries to the caller for assessment against the original task.
 
 ## Phases
 
@@ -45,10 +46,13 @@ Identify the languages and package boundaries of affected code and resolve appli
 - architecture.*
 - verification.*
 
+#### Required Skills
+
+- `lint-code` to plan checks for affected code.
+
 #### Suggested Skills
 
 - collect-context
-- lint-code
 
 ### Phase — Determine Impact
 
@@ -103,10 +107,10 @@ Use `lint-code` in its repair stage for affected code with resolved selections. 
 - architecture.*
 - verification.*
 
-#### Suggested Skills
+#### Required Skills
 
-- implement-with-tdd
-- lint-code
+- `implement-with-tdd` when TDD applies under the resolved policy or user direction.
+- `lint-code` for repair of affected code with resolved selections.
 
 ### Phase — Verify Result
 
@@ -132,10 +136,13 @@ Use `lint-code` in its verify stage for final non-mutating checks of all affecte
 - security.*
 - coding.*
 
+#### Required Skills
+
+- `lint-code` for non-mutating verification of affected code.
+
 #### Suggested Skills
 
 - verify-change
-- lint-code
 
 ### Phase — Reconcile Knowledge
 

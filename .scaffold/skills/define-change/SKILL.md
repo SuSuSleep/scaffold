@@ -14,7 +14,7 @@ Turn an idea, request, problem, or discovered need into a sufficiently defined p
 - A meaningful change intent exists.
 - The intended project semantics are not yet sufficiently defined.
 
-Use `define-issue` for issue-specific preparation and this workflow for generic Project Knowledge proposals, including work without an issue. The host selects this entry separately when generic definition is needed. Preserve the caller's evidence, pending questions and resume point. A sufficiently defined task proposal does not need another definition pass solely to follow a fixed sequence.
+Issue-specific preparation belongs to `define-issue`. This workflow handles generic Project Knowledge proposals, including work without an issue, through standalone entry, declared reuse or host handoff. Preserve the caller's evidence, pending questions and resume point. A sufficiently defined task proposal does not need another definition pass solely to follow a fixed sequence.
 
 ## Phases
 
@@ -66,7 +66,7 @@ Determine the semantic impact and the knowledge relationships affected by the sh
 
 Trace the proposed effects with `analyze-change-impact`. Use `analyze-knowledge-impact` to compare them with accepted sources and identify the affected knowledge, classification decisions, changes in meaning, relationships, verification expectations and potentially stale records. Carry unresolved dependencies forward. Where existing knowledge already covers the change, retain the evidence and avoid a nominal proposal.
 
-#### Suggested Skills
+#### Required Skills
 
 - analyze-change-impact
 - analyze-knowledge-impact
