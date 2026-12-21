@@ -25,7 +25,7 @@ Prepare an isolated working root containing only the authorized snapshot and nee
 For a compatible local CLI, set `snapshot` to the isolated repository path, `model` to the selected seat model and `assignment` to that seat's private input file. Pass the task as data on stdin. Use the selected effort if the user has authorized a replacement.
 
 ```sh
-codex -a never exec --ephemeral --sandbox read-only --cd "$snapshot" \
+codex exec -c 'approval_policy="never"' --ephemeral --sandbox read-only --cd "$snapshot" \
   --ignore-user-config --disable apps --disable plugins --disable memories \
   --disable multi_agent --disable multi_agent_v2 \
   --model "$model" -c 'model_reasoning_effort="high"' - < "$assignment"
