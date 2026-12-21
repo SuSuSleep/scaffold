@@ -13,59 +13,23 @@ Turn a desired capability into a justified, accepted change that works with exis
 
 Start with an issue or direct request, repository context, available project knowledge, and authorized change scope. Resolve missing details from evidence before asking for decisions.
 
-Keep a lightweight feature brief with decisions, evidence, dependencies, questions, and verification expectations. The brief is working context, not accepted Project Knowledge. This workflow owns feature-specific preparation and final assessment; the host selects independent knowledge reconciliation and generic implementation as separate tasks at the stated handoff points.
+Retain the original task, authority, scope, revision, evidence and return point across direct reuse or separate host handoffs. If a local project uses an earlier handoff, keep it where it still satisfies the local instructions. Report missing prerequisites rather than bypassing them.
 
-## Phase — Assess the Feature Definition
+## Phase — Prepare the feature
 
-### Inputs
+### Required Skills
 
-The issue or direct request, prior definition and discussion, current revision, applicable project knowledge and contracts.
+- `prepare-feature-development` for the applicable standalone, parent or child scope. Return the request, earlier findings, decisions, current baseline, knowledge impact and verification boundaries for assessment. Use existing evidence where valid.
 
-### Method
+### Required Outcome
 
-- Apply `assess-issue` first. Return mismatched or mixed work to the host with the supporting evidence. Check the sources of earlier decisions against the current request and revision. Preserve valid analysis even when it came from a direct request.
-- Use the [Feature standard](../define-issue/references/feature.md) to check the desired scenario, current collaboration, selected approach, trade-offs, effects and acceptance criteria. For example, a changed state contract can invalidate compatibility conclusions while leaving the user goal intact.
-- Revisit only missing or stale analysis. Use `collect-context` to check specific relationships and `analyze-change-impact` for affected proposals. For substantial definition work, yield the gaps to the host for a separate `define-issue` task and resume with its findings. Do not require a new issue or repeat settled questions.
-- Reuse current knowledge impact findings. For a supported approach with missing or stale findings, apply `analyze-knowledge-impact` to trace changed obligations, design and verification expectations.
-- Continue bounded independent investigation while holding dependent design. If blocked, return the prerequisite and resume point. Reassess the affected parts after new evidence or answers.
-
-### Output
-
-A feature brief with evidence, scope, non-goals, decisions, acceptance observations, preserved behavior, interaction boundaries, dependencies, knowledge impact and unresolved choices.
-
-### Gate
-
-Proceed to establish the accepted basis for parts meeting **Ready for Implementation**. A reportable request alone can still lack a material collaboration or design decision.
-
-### Suggested Skills
-
-- assess-issue
-- collect-context
-- analyze-change-impact
-- analyze-knowledge-impact
-
-## Phase — Establish the Accepted Change
-
-### Inputs
-
-The feature brief, current accepted baseline, selected approach, evidence, and proposed knowledge impact.
-
-### Method
-
-- Prepare the task handoff: desired behavior/non-goals, acceptance scenarios, affected existing obligations, design rationale/relationships, test boundaries, compatibility/transition decisions, evidence, pending questions, and any proposed semantic delta.
-- First check whether existing accepted behavior and design already cover the intended implementation scope. Retain those accepted sources and their applicability evidence when sufficiently detailed; a goal or requirement alone does not settle a material new design. Reuse suitable knowledge subjects rather than manufacturing one document per feature or a nominal delta for already accepted work.
-- When a proposed durable change remains, yield the handoff to the host for independent `reconcile-project-change` as a separate task. If intent is unsettled, the host selects definition first. Otherwise, return the checked existing basis for implementation without a redundant reconciliation task. Do not embed those workflows, edit candidate knowledge, or accept new knowledge within this workflow.
-- Preserve task context across the handoff. On returned findings, answers, or accepted knowledge, revisit affected scenarios, collaboration analysis, design, and checks. A changed requirement can invalidate an earlier technical choice.
-
-### Output
-
-An accepted behavioral/design basis and implementation-ready brief, or a pending handoff with explicit blocked dependencies.
-
-### Gate
-
-Any proposed durable change is independently accepted before dependent implementation. A sufficiently detailed brief or owner preference alone is not knowledge acceptance. Previously accepted knowledge can be reused only when it actually covers the intended scope.
+Identify accepted behavior and design, the obtainable revision, prerequisites, permission and checks for each slice. Hold work that lacks a decision, independent acceptance, accessible source or implementation authority. Keep independent work moving. Return shared conflicts to the parent. Preparation alone, including preparation of a tracking Issue, ends at handoff.
 
 ## Phase — Realize the Feature
+
+### Required Skills
+
+- `implement-change` for each eligible implementation scope.
 
 ### Inputs
 
@@ -73,7 +37,7 @@ The accepted basis, bounded implementation slices, current collaboration decisio
 
 ### Method
 
-- Hand the accepted work to the host for a separate `implement-change` task, including concrete behavior, interfaces/owners, dependency order, observable criteria, preserved invariants, and unresolved excluded work. That task designs and runs the tests, applies `implement-with-tdd` when required and owns lint and knowledge consistency.
+- Apply the required `implement-change` Workflow to authorized, accepted and available slices, including concrete behavior, interfaces/owners, dependency order, observable criteria, preserved invariants, and unresolved excluded work. That task designs and runs the tests, applies `implement-with-tdd` when required and owns lint and knowledge consistency.
 - Require each slice to preserve its prerequisite contracts and return actual change/revision, unit/integration, and failure-path evidence. Do not use partial slice success to claim feature completion.
 - If implementation reveals a different contract, owner, failure outcome, migration need, or materially changed design, return to the earliest affected analysis phase and independent reconciliation before dependent realization. Do not silently implement a new expectation discovered while coding.
 
@@ -105,6 +69,6 @@ The actual changed contents/revision, accepted scenarios, implementation evidenc
 
 Map the accepted scenarios and preserved interactions to results for the delivered revision. Declare the feature verified only when required behavior, collaboration and applicable transition checks are demonstrated. Otherwise return the incomplete evidence and next step. Implementation, publication and live rollout remain separately observed outcomes.
 
-### Suggested Skill
+### Required Skills
 
-- verify-change
+- `verify-change` against the delivered revision and affected interactions. Use the result to check the original feature criteria above.
