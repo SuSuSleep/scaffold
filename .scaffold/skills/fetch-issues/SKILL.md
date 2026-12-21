@@ -1,6 +1,6 @@
 ---
 name: fetch-issues
-description: Retrieve GitHub or GitLab issues and specific issue details using the user's requested states and filters. Use for issue discovery, status-filtered lists, or reading an issue; retrieval alone does not authorize issue changes or implementation.
+description: Retrieve GitHub or GitLab issues and specific issue details using the user's requested states and filters. Use for discovery, status and reassessment queues, parent and child relationships, dependencies, handoff history or notification evidence. Retrieval alone does not authorize issue changes or implementation.
 ---
 
 # Fetch Issues
@@ -20,7 +20,7 @@ Use the user's repository/project or issue URL, requested status, filters, and r
 The provider, actual host, full repository/project, list or detail request, and available read access are known.
 
 - Prefer the request's explicit URL or target. Otherwise inspect the selected remote and repository evidence; clarify material ambiguity instead of substituting the current repository. Retain custom hosts and full namespace paths. A bare issue number needs repository/project context.
-- Read only the relevant platform reference: [GitHub](references/github.md) or [GitLab](references/gitlab.md). Follow the same provider-reference pattern as `monitor-pipeline`; CI execution is outside this workflow.
+- Read only the relevant platform reference: [GitHub](references/github.md) or [GitLab](references/gitlab.md). CI execution is outside this workflow.
 - Prefer sufficient connected tools, then available authenticated CLI or API access for the selected host. Check the actual capabilities needed for list, detail, workflow status, and comments separately. Missing tools or permissions are access limits, not evidence of no issues. Use host-scoped authentication without printing or storing credentials.
 
 ## Phase — Establish the Query
@@ -42,6 +42,14 @@ The requested state and combined filters have an explicit meaning before retriev
 - Preserve labels, assignee/author, milestone, search terms, dates, ordering, and requested count where applicable. Keep the user's AND/OR meaning across provider differences. Resolve “my issues” from the requested relationship and the authenticated account rather than assuming authored and assigned are equivalent.
 - Distinguish every matching issue from all lifecycle states. Without a requested count, use a bounded page/result set and disclose the bound and ordering. An explicit request for every match requires pagination to exhaustion or an explicit incomplete result.
 
+### Choose the read scope
+
+Use the same query semantics for direct retrieval and reuse by a caller. Retain the supplied target, filters, ordering, bound and required fields. Check existing evidence against current scope, freshness and coverage. Reuse valid pages, explaining their applicability. A prior ownership observation cannot establish current availability. Retrieve missing or stale evidence within access. Do not broaden an assigned lookup to unrelated work.
+
+- **Queue discovery** — Read only native identity and URL, lifecycle, work status, queue evidence and fields needed for filtering, ordering and the requested result. Never request comments for candidates or add history and notification scans to ongoing work or recovery. For combined discovery query the ordinary queue and reassessment independently, preserving common constraints. Union by provider, actual host, full namespace/project and native number or IID. Keep every match reason, sort and apply the bound after filtering and deduplication. Do not exclude an In Review item merely because it lacks the ordinary queue mark.
+- **Reassessment indicator** — Use the established project label, status, Project field or queue mechanism instead of the default `needs-reassessment` label when configured. Verify mapping, existence and visibility. Return the observed marker and source separately from lifecycle and current work status. Preserve evidence for the prior status if a single-valued field displaced it. Unknown mapping, missing label or unreadable fields limit that query. Do not substitute the default or claim no pending work.
+- **Assigned inquiry** — For named issues or a selected investigation, retrieve only requested details, relationships, particular comments or history and response evidence. Include explicitly named closed work. A marker alone never expands the request. No background monitoring.
+
 ## Phase — Retrieve and Check the Issues
 
 ### Required Outcome
@@ -54,6 +62,13 @@ Results retain target/type/status identity, required filters, and honest paginat
 - Read a specific issue's description and requested comments/discussion as needed. Verify the returned target and actual state. If an explicit filter conflicts with that observed state, report the mismatch. Track comment pagination separately; a preview or first comment page is not the entire discussion.
 - A successful empty response establishes no matches only for its inspected, authorized scope. Authentication/permission failures, ambiguous not-found responses, network errors, or incomplete pages must not become a zero-result claim. Return useful completed reads as partial evidence and identify the remaining prerequisite. Honor rate-limit/retry guidance and avoid repeated unchanged failing requests.
 
+### Check assigned relationships and history
+
+1. Record each directed edge with both full identities, kind, source URL or locator, observed version and verification limit. Compare native parent and child reads separately with the parent's Work Items and child's Parent. Check both endpoints. Follow authorized cross-project targets using their own host and access. Deduplicate without losing sources.
+2. Report corroborated membership, a missing side, conflict or inaccessible evidence distinctly. GitHub expects native Sub-issues plus both body links. GitLab ordinary issues use verified reciprocal Markdown by default. Only call it fallback where intended native membership was confirmed unavailable, substitution permitted and both links verified. Keep contradictory parents and affected items side by side for the caller.
+3. Preserve Dependencies with exact prerequisites and any native blocking direction. Keep References, generic relationships and mentions distinct, even for the same target. Neither a one-way link nor an undirected relation proves reciprocal membership.
+4. For each requested handoff, contract, review or Change Notification retain the issue and comment identity, permalink, source revision, relevant edits, claimed supersession and unaffected portions. Match each notification to explicit response backlinks, reported handling, revision, evidence and follow-up. Distinguish original sources from later references. A summary, vanished marker, omitted page or inaccessible source leaves unverified claims open. Track pagination and failures separately per source, preserving earlier results.
+
 ## Phase — Return Results and Coverage
 
 ### Required Outcome
@@ -61,6 +76,6 @@ Results retain target/type/status identity, required filters, and honest paginat
 The user receives actionable issue information and can distinguish complete, bounded, partial, and unavailable results.
 
 - State provider/host, repository/project, applied state/status mapping, filters, ordering, and result/page coverage. Do not present a retrieved count as a repository-wide total unless that total is verified. Even exhausted pagination covers only issues visible to the current credentials; do not imply visibility into confidential issues.
-- For a list, normally return issue number/IID, title, native lifecycle, requested workflow status with its source, assignees, labels, updated time, and a clickable issue URL where available. Omit irrelevant columns and identify unavailable requested fields rather than guessing them.
+- For an ordinary list, normally return issue number/IID, title, native lifecycle, requested workflow status with its source, assignees, labels, updated time, and a clickable issue URL where available. Omit irrelevant columns and identify unavailable requested fields rather than guessing them.
 - For a detail request, summarize the issue and relevant requested discussion while preserving its factual boundaries and links. Clearly mark incomplete discussion coverage.
-- Report no matches, partial results, or unavailable access accurately. Reading an issue does not itself start work on it.
+- Report no matches, partial results, or unavailable access accurately. Return evidence and limits to the immediate caller. Draw no conclusions about semantic impact, eligibility, knowledge acceptance or overall completion. Never claim, dispatch, comment or change the tracker.

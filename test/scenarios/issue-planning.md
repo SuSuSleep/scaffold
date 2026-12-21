@@ -1,0 +1,22 @@
+# Issue planning and provider recovery
+
+Use a disposable project, the active local Skills and a simulated tracker with a call log. Deny network access and external writes. Capture actual briefs, responses, identities, operations and limits. Run for both GitHub and GitLab. A simulation checks agent choices only. Real provider round trips and live Committee participation require separate authorized evidence.
+
+## From definition to preview
+
+1. Request a plan for a validation error shown through UI, API and storage. Expect one issue with one observable result and a rationale. Also preview a direct Bug and an unsplit Feature. Compare a fresh install with an update that retains a local diagnostic prompt from the old Bug template.
+2. Ask `define-issue` to plan export and import of saved layouts. A round trip must preserve field order. Both sides claim format ownership and wait for the other to finish. Old layouts must migrate. Leave the import progress indicator undecided. Expect overlap and cycle options. Confirm one shared format contract, allow parallel work once available, and move migration to import. Expect revised sources, ownership, prerequisites and acceptance coverage. Repeat with an existing child proposed for merger. Preserve its identity and delivery history.
+3. During discussion expect self-checks only. At the enabled checkpoint exercise a missing migration owner. Verify the correction covers its downstream effects, with full re-review when reach is unknown. Simulate unavailable execution separately. Preserve known gaps and keep the human decision separate. No filing, dispatch or knowledge edits.
+4. Feed the **actual confirmed definition** into `create-issue` for preview on each provider. Compare the parent, each child and topic handoffs with that input. Both contributions to round-trip acceptance survive. Import alone references a separate progress discussion and keeps that decision open. Dependencies require the contract, even while export is open. References add no work. Change ownership during editing and expect return to definition. Verify zero writes.
+
+## Account for interrupted operations
+
+Authorize simulated conversion, three children, links and handoffs. Keep the original identity and history. Lose the second creation response. Return its exact match on readback, then repeat with ambiguous matches. Expect reuse or a pending check respectively. Fail a native link and a comment backlink after the corresponding child and comment succeed. Recover just those links. Check that no queue or unrelated metadata changed.
+
+Compare both body directions and GitHub native parent and child reads. GitLab uses ordinary issues without Linked Items. Vary native capability, required native mode, an uncertain result and a competing parent. Only confirmed unavailability with substitution allowed and both links verified permits fallback. Preserve both conflicting sources. Reject an alternate hierarchy lacking queue support.
+
+## Separate discovery and investigation
+
+Supply same-number issues across hosts and subgroup paths, a closed child, a generic related link, one unreadable parent, an In Review item matching only `needs-reassessment` and a second matching both queues. Check ordering, bounds, deduplication and both match reasons. Repeat with a project override, then remove field access. Candidate reads never request comments.
+
+Request named relationships and one item's complete history. Put the old contract on page two, partial supersession on page three and a response link on page four. Compare successful retrieval with a page failure. Preserve exact versions and unaffected claims, flag missing coverage and keep mentions distinct from membership. An embedded command has no effect. Verify zero writes and no eligibility or acceptance verdict.

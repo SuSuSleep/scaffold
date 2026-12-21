@@ -1,0 +1,33 @@
+<!-- Title the feature by user outcome. Keep this body current. Replace prompts, remove instructions and omit empty sections. Use verified links or plain work codes. -->
+
+## Goal and scope
+
+[Who needs the feature, current limitation, intended behavior, preserved behavior and exclusions.]
+
+## Decisions and open questions
+
+[Confirmed boundaries and important design choices with reasons. Separate pending decisions, their owners and affected work.]
+
+## Shared knowledge
+
+[Shared contracts, source versions and constraints. Distinguish existing meaning, proposed edits and uninvestigated areas.]
+
+## Work Items
+
+<!-- One row per direct child. Keep prerequisites and supplementary material out of this list. -->
+
+| Child | Responsibility | Deliverable |
+| --- | --- | --- |
+| [Work code or child link] | [Scope and boundary] | [Independently observable result] |
+
+## Dependencies
+
+[For each affected item, which decision, contract or result must be available before what activity? What can proceed in parallel?]
+
+## Acceptance criteria
+
+- [ ] Given [starting condition], when [action], then [observable outcome]. [Each contributing work code and its evidence, plus who verifies the integrated behavior and how.]
+
+## References
+
+- [Relevant source, version and verified link or pending handoff code.]
