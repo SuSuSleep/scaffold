@@ -55,7 +55,7 @@ Start with a public Workflow by name or intent. A Supporting Skill is internal e
 
 Both kinds can reuse either kind. Declare only the immediate method, its purpose and any condition in the calling phase. For example, `orchestrate-issues` requires `fetch-issues` to establish candidate coverage. A caller can suggest `collect-context` for missing local evidence. Required methods apply when their conditions hold. Suggestions are optional. An example or a reference link grants no invocation rights. The agent loads the selected local instruction on demand and never discovers undeclared substitutes. A Project Rule can explicitly assign a method to a particular role.
 
-Each Skill checks its own outcomes and reuses evidence when it still applies. An agent can pass a conversation, issue or previous result without a fixed input form. The caller checks the returned scope, versions, effects and limits against its own goal. Reuse preserves authority, independent roles, active call paths and human decisions. For details see [the guide](.scaffold/agent-guide.md#workflow-and-supporting-skill-conventions) and the [isolated example](test/scenarios/composition.md).
+Each Skill checks its own outcomes and reuses evidence when it still applies. An agent can pass a conversation, issue or previous result without a fixed input form. The caller checks the returned scope, versions, effects and limits against its own goal. Reuse preserves authority, independent roles, active call paths and human decisions. For details see [the guide](.scaffold/agent-guide.md#workflow-and-supporting-skill-conventions). The source repository includes an isolated exercise in `test/scenarios/composition.md`.
 
 ## Knowledge impact
 
@@ -202,7 +202,7 @@ Any participant who identifies a possible cross-issue impact reports it immediat
 
 Finish the current worker before assigning reassessment to a fresh agent. A later notification can return a delivered item through the label or an authorized explicit request. Queue polling, failures and recovery do not trigger extra receiver comment scans.
 
-Only the Coordinator maintains its temporary local recovery log. Keep it out of source control and retain context identifiers only as needed. On startup continue authorized work unless new instructions change it. Reconcile prior effects before retrying. Explicit pauses, missing authority, unresolved decisions or repeated failures without progress still hold affected work. Recurring execution needs an available host wait or schedule. Installing a Skill starts no service.
+Only the Coordinator maintains the temporary `.scaffold-runtime/coordinator.log` in the main workspace or its project-defined equivalent. Add `/.scaffold-runtime/coordinator.log` to the project’s ignore file on adoption when using this path. Keep it out of source control and retain context identifiers only as needed. On startup continue authorized work unless new instructions change it. Reconcile prior effects before retrying. Explicit pauses, missing authority, unresolved decisions or repeated failures without progress still hold affected work. Recurring execution needs an available host wait or schedule. Installing a Skill starts no service.
 
 ## Development
 
