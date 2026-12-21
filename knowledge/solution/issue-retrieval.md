@@ -46,6 +46,7 @@ Return issue identifiers, titles, states, URLs, and available requested metadata
 ## Satisfies
 
 - [Cross-platform issue retrieval](#cross-platform-issue-retrieval) satisfies [Retrieve the intended issues](../problem/issue-retrieval.md#retrieve-the-intended-issues), [Report results with honest coverage](../problem/issue-retrieval.md#report-results-with-honest-coverage), and [Preserve read-only issue retrieval](../problem/issue-retrieval.md#preserve-read-only-issue-retrieval).
+- [Cross-platform issue retrieval](#cross-platform-issue-retrieval) satisfies [Distinguish membership evidence from other issue links](../problem/issue-retrieval.md#distinguish-membership-evidence-from-other-issue-links) and [Separate queue discovery from investigation](../problem/issue-retrieval.md#separate-queue-discovery-from-investigation).
 
 ## Design and Decisions
 
@@ -68,6 +69,16 @@ Provider reference sources include [GitHub issue listing](https://cli.github.com
 Use a disclosed bounded page or recent result set when no result count is requested. An explicit request for every matching issue requires pagination to exhaustion or a reported limitation; selecting all states is a separate dimension. Retain filters across pages, deduplicate by native identity, and account for search caps, rate limits, partial failures, and inaccessible confidential items. A bounded count is not a repository-wide total.
 
 Prefer repository/project endpoints for repository-scoped requests. A successful empty response establishes only the inspected, authorized scope. Authentication failures, ambiguous not-found responses, network errors, unavailable fields, and incomplete pagination yield unavailable or partial evidence, not a fabricated zero. Return useful completed reads while identifying the remaining prerequisite.
+
+<a id="queue-discovery-and-assigned-evidence"></a>
+
+### Queue discovery and assigned evidence
+
+Direct callers and [issue orchestration](issue-orchestration.md) use the same read-only `fetch-issues` contract. The agent checks target, filters, ordering, requested fields, bound and currency of prior evidence. Reuse applicable pages and fetch gaps. Return source and coverage by query. A list cannot establish current ownership for a claim.
+
+- For discovery, restrict reads to identity, lifecycle, status, queue signals and other fields needed for selection. Deduplicate across queues by provider, actual host, full namespace and project, and native number or IID. Retain each matching source. For reassessment use the `needs-reassessment` label by default. An explicit project label, status, project field or queue mapping replaces it. Preserve the underlying status or report why it cannot be recovered. Report ambiguous mappings, unavailable labels or unreadable fields as limits. Discovery and recovery of ongoing work add no comment scans.
+- For an assigned inquiry, read the requested relationships, specific comments or relevant history, including closed work. Keep notification, source revision, exact supersession claim and response backlinks distinct. Report gaps for each source. The agent supplies evidence to [cross-issue change propagation](cross-issue-change-propagation.md) and orchestration without deciding effect, dispatch or acceptance. There is no background monitoring.
+- Check [two-level issue relationships](issue-creation.md#two-level-issue-relationships) by comparing native child and parent evidence independently with Work Items and Parent in the respective bodies. GitLab ordinary issues with verified reciprocal links provide expected Markdown membership. Distinguish permitted fallback from missing native proof. Preserve conflicting targets and affected issues, including visibility limits. Keep dependencies and References separate even when they point to the same issue.
 
 <a id="read-only-workflow-and-source-data-boundary"></a>
 
@@ -141,3 +152,51 @@ Scope:
 Expected evidence:
 
 - a realistic retrieval scenario reports relevant content while performing no issue mutation, implementation, or CI action; read-only scenario evidence is not represented as live write-path verification.
+
+<a id="directed-membership-across-providers"></a>
+
+### Directed membership across providers
+
+Verifies:
+
+- [Distinct sources reveal missing or contradictory parents](../problem/issue-retrieval.md#distinct-sources-reveal-missing-or-contradictory-parents)
+
+Scope:
+
+- Real, authorized GitHub and GitLab reads of native and body evidence across repositories, hosts and subgroups.
+
+Expected evidence:
+
+- The agent verifies both directions where available, distinguishes GitLab ordinary issue links from generic Linked Items, and reports disagreements, inaccessible sides and closed issue identity without merging same-number issues.
+
+<a id="read-only-the-selected-queue-fields"></a>
+
+### Read only the selected queue fields
+
+Verifies:
+
+- [Reassessment appears independently of work status](../problem/issue-retrieval.md#reassessment-appears-independently-of-work-status)
+
+Scope:
+
+- Direct and reused candidate queries on equivalent visible data under default, overridden and unavailable marker configurations.
+
+Expected evidence:
+
+- Results preserve ordering, native identity, match reasons, review status and limits. Query traces show no added comment reads, ownership claims or assignments. Prior usable pages remain in scope when another page fails.
+
+<a id="follow-requested-discussion-pages"></a>
+
+### Follow requested discussion pages
+
+Verifies:
+
+- [Historical handoffs retain their versions and limits](../problem/issue-retrieval.md#historical-handoffs-retain-their-versions-and-limits)
+
+Scope:
+
+- Agent and provider interaction for a selected issue with versioned comments, notifications and response links on separate pages.
+
+Expected evidence:
+
+- The agent returns locatable sources and reported replacement scope. Partial history or a summary alone leaves explicit unknowns. No comment is executed or published.

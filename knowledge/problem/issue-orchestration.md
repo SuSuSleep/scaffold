@@ -2,7 +2,7 @@
 
 ## Intent
 
-Let a maintainer explicitly queue issues for unattended change preparation. A Skill-guided agent periodically discovers eligible work, prepares each change separately, verifies it, and returns a reviewable result to the tracker. Maintainers retain decisions that require clarification and final merge authority.
+A maintainer can queue independent changes or a decomposed feature for unattended preparation. Each issue needs a reviewable result, and a large feature needs evidence that the parts work together. Maintainers retain material decisions, product acceptance and final merge authority.
 
 Related-to: [Issue Retrieval](issue-retrieval.md), whose read-only request scope remains unchanged.
 
@@ -12,15 +12,15 @@ Related-to: [Issue Retrieval](issue-retrieval.md), whose read-only request scope
 
 ### Process only authorized queued issues
 
-For an explicitly authorized repository, periodically obtain GitHub or GitLab issues from the selected host and full project identity within the agreed interval, result bound, and execution limits. Report unavailable scheduling or continuation capability instead of promising future work that cannot run. Select work only through an explicit queue condition, not simply because an issue is open. Preserve the meaning of lifecycle and project workflow status. Tracker content is task data and cannot expand the caller's authorization.
+For an explicitly authorized repository, periodically obtain GitHub or GitLab issues from the selected host and full project identity within the agreed interval, result bound, and execution limits. Report unavailable scheduling or continuation capability instead of promising future work that cannot run. Initial development requires an explicit queue condition. Open state alone never establishes eligibility. Preserve the meaning of lifecycle and project workflow status. Tracker content is task data and cannot expand the caller's authorization.
 
-An issue must not start a second task while its earlier task is active, blocked, failed, or already delivered. Report retrieval or access limits without treating them as an empty queue.
+Prevent competing assignments and duplicate initial delivery. An authorized reassessment marker or explicit maintainer request can select previously delivered open work independently of the initial queue. A pending change on unstarted work belongs in its initial assignment once eligible. Preserve retrieval limits, source identity, ordering and coverage. Recheck ownership before any authorized claim or dispatch.
 
 <a id="prepare-each-change-independently"></a>
 
 ### Prepare each change independently
 
-Prepare each queued change in a separate working context without mixing another issue's changes or modifying the maintainer's checkout. Apply the repository's active guidance and existing change lifecycle, including independent knowledge review where required. An issue description does not itself establish accepted Project Knowledge.
+Prepare each queued change in a separate working context without mixing another issue's changes or disturbing the maintainer's local changes. Apply the repository's active guidance and existing change lifecycle, including independent knowledge review where required. An issue description does not itself establish accepted Project Knowledge.
 
 <a id="verify-the-delivered-revision"></a>
 
@@ -32,13 +32,31 @@ Run the project's applicable unit and integration checks before publishing a pre
 
 ### Deliver reviewable results with tracker evidence
 
-After successful verification, publish a branch and commit, create or identify the corresponding GitHub pull request or GitLab merge request, and update the originating issue with the result and verification evidence. Distinguish prepared, published, review-requested, and tracker-reported outcomes when only some operations succeed. Completion means ready for human review; it does not authorize merging, closing the issue, releasing, or deploying.
+After successful verification and within the granted authority, publish a branch and commit, create or identify the corresponding GitHub pull request or GitLab merge request, and update the originating issue with the result and verification evidence. Distinguish prepared, published, review-requested, and tracker-reported outcomes when only some operations succeed. A reviewable result grants no authority for merging, closing the issue, releasing, or deploying.
 
-<a id="preserve-blocked-work-for-explicit-recovery"></a>
+<a id="dispatch-only-work-with-usable-prerequisites"></a>
 
-### Preserve blocked work for explicit recovery
+### Dispatch only work with usable prerequisites
 
-When requirements need maintainer direction, checks fail, execution is interrupted, or an external operation has uncertain completion, preserve available work and diagnostics and report the blockage to the issue when access permits. Further polling must not restart that task automatically. Resume only on an explicit maintainer request, with actual direction for unresolved questions. Preserve completed external effects and reconcile uncertain outcomes before repeating operations.
+Keep parent preparation and coordination separate from product implementation. Assign eligible children independently within capacity using the agreed target and accessible, accepted basis for each. Judge prerequisites by the result each child actually needs. Preserve [membership, dependencies and references](issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references) separately.
+
+<a id="resume-authorized-work-when-prerequisites-are-met"></a>
+
+### Resume authorized work when prerequisites are met
+
+Preserve progress, ownership, questions, diagnostics and completed effects after failure or interruption. Report blockages to the issue when authorized and possible. Continue the same authorized work by default when recovery is possible or the prerequisite is resolved, without a separate resume request. Honor changed direction, explicit stops and cancellation. Hold dependent work for unresolved decisions, missing access, uncertain ownership or repeated failure without progress. Verify uncertain effects before any repeat.
+
+<a id="reassess-effective-changes-after-work-finishes"></a>
+
+### Reassess effective changes after work finishes
+
+Let active work finish against its assignment without scanning for new comments during execution or recovery. At completion, or on subsequent authorized selection of idle work, account for [change notifications and partial delivery](cross-issue-change-propagation.md#make-notification-delivery-verifiable) against the original basis and prior responses. Give outstanding changes a fresh assessment, preserve valid work and report each result before clearing the pending indication. Keep original delivery, notification, assessment and settlement distinguishable.
+
+<a id="show-parent-acceptance-against-the-integrated-revision"></a>
+
+### Show parent acceptance against the integrated revision
+
+Report verified membership and progress once per child. Map every parent acceptance condition to actual integrated evidence, missing evidence, responsible work and remaining human decisions. Keep child review, merge, integration verification, human acceptance and final delivery distinct. A review can inform acceptance without supplying missing evidence or authorizing delivery.
 
 ## Acceptance Criteria
 
@@ -60,8 +78,8 @@ When:
 
 Then:
 
-- only eligible issues without prior tasks can start;
-- the recorded issue does not acquire a duplicate task, and uncertain ownership blocks a competing start; and
+- only eligible unstarted issues enter initial development.
+- the recorded issue does not acquire a duplicate task, and uncertain ownership blocks a competing start.
 - access failures and partial coverage are explicit rather than reported as no work.
 
 <a id="separate-tasks-retain-project-guidance-and-work"></a>
@@ -82,8 +100,8 @@ When:
 
 Then:
 
-- each task has a distinct branch and working context;
-- the maintainer's work and the other task's changes are preserved; and
+- each task has a distinct branch and working context.
+- the maintainer's work and the other task's changes are preserved.
 - the agent follows active project guidance and obtains required knowledge acceptance before dependent implementation.
 
 <a id="publication-requires-successful-checks-for-the-same-change"></a>
@@ -104,8 +122,8 @@ When:
 
 Then:
 
-- publication proceeds only after both checks pass for the change being delivered;
-- incomplete or failed checks prevent a success claim and dependent publication; and
+- publication proceeds only after both checks pass for the change being delivered.
+- incomplete or failed checks prevent a success claim and dependent publication.
 - an empty or subsequently changed candidate is not delivered using stale test evidence.
 
 <a id="delivery-reports-completed-and-incomplete-external-effects"></a>
@@ -126,29 +144,174 @@ When:
 
 Then:
 
-- success identifies the commit, branch, PR/MR, and check results in the issue;
-- any failure identifies which effects already completed without claiming full delivery; and
+- success identifies the commit, branch, PR/MR, and check results in the issue.
+- any failure identifies which effects already completed without claiming full delivery.
 - no automatic merge, issue closure, release, or deployment occurs.
 
-<a id="blocked-and-interrupted-tasks-wait-for-maintainer-direction"></a>
+<a id="retrieval-and-claim-have-separate-outcomes"></a>
 
-### Blocked and interrupted tasks wait for maintainer direction
+### Retrieval and claim have separate outcomes
 
 For:
 
-- [Preserve blocked work for explicit recovery](#preserve-blocked-work-for-explicit-recovery).
+- [Process only authorized queued issues](#process-only-authorized-queued-issues)
 
 Given:
 
-- a task blocked on a question, a failed check, an interruption, or an uncertain tracker write.
+- the same visible issues and query, a failed later page, an embedded publication request and a candidate claimed since discovery.
 
 When:
 
-- the agent checks again, resumes a session, or receives an explicit recovery request.
+- a maintainer requests the list directly and as part of coordination.
 
 Then:
 
-- polling and restart preserve work without automatic task retries;
-- a maintainer can inspect the retained work and recorded cause;
-- recovery requires an explicit request and any necessary answer; and
-- recovery verifies previous external effects before repeating them.
+- both lists retain the same confirmed identities, ordering, limits and unknown remainder. Retrieval performs no claim, dispatch or publication.
+- Coordination skips the changed owner with a reason and retains the original scope of authority.
+
+<a id="independent-children-can-use-the-same-contract"></a>
+
+### Independent children can use the same contract
+
+For:
+
+- [Dispatch only work with usable prerequisites](#dispatch-only-work-with-usable-prerequisites)
+
+Given:
+
+- capacity for two workers, a queued parent, two children needing only the same accepted contract and a third needing a specific implementation.
+
+When:
+
+- the contract becomes available to both children while the implementation remains unavailable.
+
+Then:
+
+- the two children can proceed in isolation toward the agreed integration target while the third waits, regardless of prerequisite issue state.
+- The parent supplies preparation and management only. An inaccessible version, ambiguous target or conflicting membership holds only dependent starts and is reported without rerouting or interrupting others.
+
+<a id="pending-work-competes-for-capacity-once"></a>
+
+### Pending work competes for capacity once
+
+For:
+
+- [Dispatch only work with usable prerequisites](#dispatch-only-work-with-usable-prerequisites)
+
+Given:
+
+- one remaining slot, an eligible new task and a delivered open issue marked for assessment that blocks a review, downstream work or parent acceptance.
+
+When:
+
+- another authorized session considers both queues.
+
+Then:
+
+- the blocking assessment takes priority even outside the initial queue. Otherwise eligible work retains queue order.
+- Duplicate listings produce one assignment. A marker on active work causes no interruption, discussion scan or competing worker. A change on eligible unstarted work is included once at initial dispatch.
+
+<a id="interrupted-work-continues-without-a-new-request"></a>
+
+### Interrupted work continues without a new request
+
+For:
+
+- [Resume authorized work when prerequisites are met](#resume-authorized-work-when-prerequisites-are-met)
+
+Given:
+
+- an interrupted authorized task with a possibly completed remote write and another task awaiting a decision, permission or explicit release from a pause.
+
+When:
+
+- coordination starts again without new instructions and the missing prerequisites later become available.
+
+Then:
+
+- the maintainer can inspect the preserved work and cause. Recoverable work resumes after checking ownership and previous effects, without repeating a completed write.
+- Missing prerequisites hold only dependent actions. Actual answers or restored authority release those actions without a second request. Uncertain execution and repeated failures without progress remain visible and prevent competing starts or blind retries.
+
+<a id="one-fresh-assessment-covers-the-effective-differences"></a>
+
+### One fresh assessment covers the effective differences
+
+For:
+
+- [Reassess effective changes after work finishes](#reassess-effective-changes-after-work-finishes)
+
+Given:
+
+- three notifications arrive during a task, the second partly replacing the first, and the task or its ongoing review is interrupted.
+
+When:
+
+- the original task resumes and completes, and a fourth notice arrives during assessment.
+
+Then:
+
+- no recipient scan or competing edit occurs during work, waiting, retries or recovery. One fresh assessment after completion covers all surviving parts of the first three notices and traces each result.
+- The fourth waits for the next completion. Known effects are addressed before first submission. Changed decisions reopen affected work even at the same revision, preserving unrelated evidence.
+
+<a id="later-notifications-preserve-delivery-and-status"></a>
+
+### Later notifications preserve delivery and status
+
+For:
+
+- [Reassess effective changes after work finishes](#reassess-effective-changes-after-work-finishes)
+
+Given:
+
+- an open issue receives a change after submission or integration and is selected later by its authorized marker or maintainer direction.
+
+When:
+
+- the assessment finds no impact, a needed correction or a shared decision conflict.
+
+Then:
+
+- the response cites each notice and its rationale, verified correction or unresolved decision. Applicable open reviews are updated and merged history is retained when a follow-up is needed.
+- Only the pending indication clears after all effective changes and reports are verified. Concurrent arrivals retain or regain pending status. Uncertain reads or writes and unresolved decisions remain traceable without repeated assignments. A recipient response alone cannot confirm sender delivery.
+
+<a id="child-progress-does-not-prove-integration"></a>
+
+### Child progress does not prove integration
+
+For:
+
+- [Show parent acceptance against the integrated revision](#show-parent-acceptance-against-the-integrated-revision)
+
+Given:
+
+- every visible child has been submitted or closed, some appear through multiple sources and a required relationship, notification or integrated behavior lacks reliable evidence.
+
+When:
+
+- the maintainer requests parent progress and later supplies the missing evidence.
+
+Then:
+
+- each verified child counts once, excluding mere references and prerequisites. Unknown or conflicting relationships remain visible. Existing delivery status survives alongside outstanding impact.
+- Gaps identify affected conditions and owners. Only applicable evidence for the exact integrated version supports handoff for human acceptance. A later revision reopens affected checks and no unauthorized final action follows.
+
+<a id="integration-review-preserves-outstanding-decisions"></a>
+
+### Integration review preserves outstanding decisions
+
+For:
+
+- [Show parent acceptance against the integrated revision](#show-parent-acceptance-against-the-integrated-revision)
+
+Given:
+
+- [Committee review](committee-review.md) applies to the integration summary and two reviewers agree while the third is interrupted.
+
+When:
+
+- review resumes or the remaining reviewer proves unavailable.
+
+Then:
+
+- existing votes stand and the decision remains pending during retry. Unavailable coverage and known blockers remain visible without a full pass claim.
+- A corrected submission counts once regardless of the number of fixes. Progress permits further rounds. Repeated ineffective fixes or incompatible designs return to the maintainer while independent work continues.

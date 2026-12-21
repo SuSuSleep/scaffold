@@ -50,6 +50,16 @@ Preserve the task's evidence, decisions, accepted basis, scope, pending question
 
 Repair completion must demonstrate the original failure or supported causal condition is addressed and relevant existing behavior remains valid. Feature completion must demonstrate the new acceptance scenarios and affected existing-function interactions. Follow applicable testing and lint policy, retain actual unit/integration evidence and revision identity, and report unavailable coverage or unresolved outcomes. A discovery invalidating the diagnosis, acceptance, or design returns work to the affected decision stage. Publication or tracker changes remain limited to the caller's actual authorization.
 
+<a id="provide-a-reusable-feature-preparation-result"></a>
+
+### Provide a reusable feature preparation result
+
+Support standalone preparation and reuse the same completion standard during development. Identify the decisions confirmed by people, applicable accepted sources, accessible revision, prerequisites, acceptance observations and outstanding blockers for each scope. Keep implementation authority separate. Preparing a feature alone does not authorize product implementation, dispatch, branch creation or publication.
+
+For a divided feature, prepare shared contracts, compatibility, migration and joint acceptance once. Identify each child's usable portion and remaining dependencies. Local preparation checks that basis and covers the child's own design and verification. Return conflicting shared choices to the maintainer. Hold only affected work while preserving current evidence for the rest.
+
+Related-to: [Give maintainers control over feature decomposition](issue-creation.md#give-maintainers-control-over-feature-decomposition) and [Independently reconciled Project Knowledge](change-lifecycle-and-reconciliation.md#independently-reconciled-project-knowledge).
+
 ## Acceptance Criteria
 
 <a id="the-next-step-follows-from-available-evidence"></a>
@@ -183,3 +193,83 @@ Then:
 - actual checks demonstrate the specific repair or feature and relevant regressions for the delivered revision;
 - a new contradiction returns to the affected analysis or acceptance stage; and
 - preparation, skipped verification, or unauthorized publication is not presented as completed delivery.
+
+<a id="preparation-stops-at-the-requested-boundary"></a>
+
+### Preparation stops at the requested boundary
+
+For:
+
+- [Provide a reusable feature preparation result](#provide-a-reusable-feature-preparation-result)
+
+Given:
+
+- the same single feature described directly, in an issue or through earlier preparation, with an applicable accepted design.
+
+When:
+
+- the developer requests preparation alone or starts full development.
+
+Then:
+
+- Both routes identify equivalent scope, applicable sources and revision, interactions, acceptance and gaps. Valid decisions survive reuse. Preparation alone returns the result without implementation, scheduling, branch creation, push or publication.
+
+<a id="each-child-can-identify-its-usable-starting-point"></a>
+
+### Each child can identify its usable starting point
+
+For:
+
+- [Provide a reusable feature preparation result](#provide-a-reusable-feature-preparation-result)
+
+Given:
+
+- an accepted shared contract is initially available only to its author and one of two children also needs a migration decision.
+
+When:
+
+- the parent is prepared and the contract subsequently becomes available at the agreed integration revision.
+
+Then:
+
+- The first handoff identifies both availability gaps. Another workspace can then obtain the same contract. The independent child can prepare its local work while the other retains the migration blocker. A later shared change reopens only affected conclusions, with disputed choices returned to the maintainer.
+
+<a id="changed-meaning-must-pass-independent-acceptance"></a>
+
+### Changed meaning must pass independent acceptance
+
+For:
+
+- [Base change decisions on supported accepted intent](#base-change-decisions-on-supported-accepted-intent)
+
+Given:
+
+- a newly confirmed design with a favorable proposal review but no accepted change to Project Knowledge.
+
+When:
+
+- the developer requests preparation for implementation.
+
+Then:
+
+- The design remains pending for dependent work until authorized independent reconciliation accepts it. Unrelated accepted scope remains reusable. Acceptance alone grants no implementation authority.
+
+<a id="feature-delivery-requires-evidence-beyond-preparation"></a>
+
+### Feature delivery requires evidence beyond preparation
+
+For:
+
+- [Complete and verify the specific task](#complete-and-verify-the-specific-task)
+
+Given:
+
+- a prepared feature with implementation authority, an available accepted basis and a change affecting an existing interaction.
+
+When:
+
+- implementation and verification results return to the original task.
+
+Then:
+
+- Each required behavior and affected interaction is checked against the delivered revision. A missing interaction check remains outstanding even when implementation succeeded. An invalidated decision reopens the affected work.

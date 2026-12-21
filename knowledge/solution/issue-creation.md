@@ -6,7 +6,7 @@
 
 ### Issue drafting and filing
 
-The existing agent host can prepare an issue definition with `define-issue` and then select `create-issue` separately for drafting or authorized GitHub or GitLab filing. Direct drafting and direct defect or feature work remain available.
+The existing agent host can define work with `define-issue` and pass a single report or confirmed decomposition to `create-issue` for drafting or authorized GitHub or GitLab operations. Direct drafting and direct defect or feature work remain available.
 
 #### Responsibilities
 
@@ -16,7 +16,7 @@ The existing agent host can prepare an issue definition with `define-issue` and 
 
 Realizes: [Issue drafting and filing](#issue-drafting-and-filing).
 
-Interpret the request, resolve gaps from evidence and targeted questions, and compose a report suitable for its audience.
+Interpret the request, resolve gaps from evidence and targeted questions, and develop a proposal when work may be divided, and present the agreed scope faithfully to its audience.
 
 <a id="control-and-verify-filing"></a>
 
@@ -28,13 +28,14 @@ Establish scope, target and capabilities, evaluate prior matches, and account fo
 
 #### Components and Boundaries
 
-- The existing agent host owns both responsibilities. The public `define-issue` Skill guides analysis. The public `create-issue` Skill supplies drafting instructions and provider references. Both use the internal [shared assessment at task entry](task-specific-change-workflows.md#shared-assessment-at-task-entry) without nesting other workflows.
-- Connected tools or authenticated same-host CLIs and APIs perform exact searches, creation and reads. The host checks each required capability separately. Provider references preserve host and native issue identity using the same conventions as [cross-platform issue retrieval](issue-retrieval.md#cross-platform-issue-retrieval).
+- The existing agent host owns both responsibilities. The public `define-issue` Skill guides analysis. The public `create-issue` Skill supplies drafting instructions and provider references. Both declare the internal [shared assessment at task entry](task-specific-change-workflows.md#shared-assessment-at-task-entry). The host preserves the distinction between analysis and presentation across handoffs. A request for deeper analysis returns to definition with the gap and original scope. Neither handoff implies a recursive call or a write.
+- Connected tools or authenticated same-host CLIs and APIs perform exact searches, issue and comment writes, relationship and marker operations, and readback. The host checks each required capability separately. Provider references preserve host and native issue identity using the same conventions as [cross-platform issue retrieval](issue-retrieval.md#cross-platform-issue-retrieval).
 
 ## Satisfies
 
 - [Issue drafting and filing](#issue-drafting-and-filing) satisfies [Distinguish reportable issues from defined changes](../problem/issue-creation.md#distinguish-reportable-issues-from-defined-changes).
 - [Issue drafting and filing](#issue-drafting-and-filing) satisfies [Prepare a faithful issue draft](../problem/issue-creation.md#prepare-a-faithful-issue-draft), [Respect the requested filing scope](../problem/issue-creation.md#respect-the-requested-filing-scope) and [Account for existing issues and filing results](../problem/issue-creation.md#account-for-existing-issues-and-filing-results).
+- [Issue drafting and filing](#issue-drafting-and-filing) satisfies [Give maintainers control over feature decomposition](../problem/issue-creation.md#give-maintainers-control-over-feature-decomposition) and [Keep issue membership distinct from dependencies and references](../problem/issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references).
 
 ## Design and Decisions
 
@@ -50,19 +51,43 @@ The agent assesses Ready for Reporting and Ready for Implementation separately f
 
 After identifying observable acceptance conditions, the agent carries the [knowledge impact analysis](change-lifecycle-and-methods.md#knowledge-impact-before-candidate-edits) into the implementation proposal. A report alone can preserve unresolved knowledge impact without waiting for a full proposal.
 
+<a id="decompose-by-outcome-and-responsibility"></a>
+
+### Decompose by outcome and responsibility
+
+`define-issue` declares `assess-issue` and requires the internal `decompose-issue` when a split needs analysis. The agent judges size by independent outcomes, locality of knowledge and evidence of acceptance. Several implementation layers can serve one outcome. Include shared capabilities, migration and investigation where they have distinct results. An investigation needs a checkable conclusion and stated limits.
+
+Confirm scope and material design with the human before settling the split. Establish feasibility, ownership, contracts and dependencies only as far as needed for that choice. Locate subjects and sources under the active Model (L1), then distinguish shared and local scope, reads and expected edits, existing, proposed and unresolved meaning (L2). Describe shared knowledge once. Map each parent observation to all responsible items or to integrated acceptance. Distinguish prerequisites such as an available contract from completion of its provider. Resolve overlap and cycles in the proposal with the maintainer. Revisit affected boundaries and coverage after changes. Report the impact of splitting or merging existing children without restructuring them. [Feature preparation](task-specific-change-workflows.md#reusable-feature-preparation) owns deeper design.
+
+Use self-checks during discussion. The provisional [Committee Review](committee-review.md) point requires explicit activation in `define-issue` and a verified review capability. Apply `committee-review` only to a complete proposal before human confirmation. Focus on omissions, responsibility overlap, granularity, cycles, knowledge scope and parent coverage. Recheck corrections and affected dependents under the review contract, expanding to full review when scope is unclear. Keep review results, limits and human decisions separate. Preserve unresolved conflicts for the maintainer.
+
 <a id="separate-report-quality-from-permission-to-file"></a>
 
 ### Separate report quality from permission to file
 
-The agent applies `assess-issue` and uses the local [Bug](../../.scaffold/templates/issue/bug.md) or [Feature](../../.scaffold/templates/issue/feature.md) prompts to organize the report. A useful report may document an unanswered implementation question. Assessment readiness neither authorizes filing nor determines whether a problem is worth reporting.
+The agent applies `assess-issue`. Both providers use the same project-local prompts under `.scaffold/templates/`. For direct reports, `issue/bug-report.md` and `issue/feature-request.md` replace `issue/bug.md` and `issue/feature.md`. Adoption guidance maps prior names and references and preserves custom content through deliberate migration. A useful report may document an unanswered implementation question. Assessment readiness neither authorizes filing nor determines whether a problem is worth reporting.
 
-The agent removes sensitive details and template examples, checks the intended destination and visibility, and reuses explicit authorization within its scope. If a material filing prerequisite remains unresolved, the agent returns the draft and the missing prerequisite.
+For a plan, `issue/feature-tracking.md` and `issue/feature-work-item.md` keep each body current. Work Items lists children, Parent points back, Dependencies states exact prerequisites, and References collects relevant supplementary links without reading tiers. Append topic-specific details as comments using `issue-comment/work-handoff.md` (also for reassessment results) or `issue-comment/change-notification.md`. Identify the prior source and precise superseded portion. Link shareable review evidence with its source and version only where relevant. Preserve applicable evidence after checking equivalence. Return substantive changes to responsibilities, prerequisites or acceptance to definition.
+
+The agent removes empty sections, sensitive details and template examples, checks the intended destination and visibility, and reuses explicit authorization within its scope. If a material filing prerequisite remains unresolved, the agent returns the draft and the missing prerequisite.
+
+<a id="two-level-issue-relationships"></a>
+
+### Two-level issue relationships
+
+Check host, full project path, native identity, type, existing membership, visibility and authorized operations before writing. Create or convert the parent in place, preserving any existing number and history. Match authorized children against the confirmed plan and drafts. Preserve both body links for portability. Keep pending targets as plain work codes. Replace offline references before publication with verified, shareable issue and comment URLs, using full URLs across projects. Avoid examples that could resolve as real issue numbers. Keep decision, contract and implementation prerequisites in Markdown. Mirror only accurately expressible blocking relationships natively.
+
+- GitHub defaults to an Issue with native Sub-issues and reciprocal body links.
+- GitLab defaults to ordinary Issues with reciprocal body links. Optional authorized Linked Items cannot alone prove direction. Explicit alternatives such as Issue to Task or Epic to Issue require compatible creation, readback, comments, queue and tracking support.
+- When native membership was intended, use and disclose Markdown fallback only after confirming that the native operation is unavailable, the project permits substitution and both links are verified. Never substitute for required native membership or mask an uncertain operation. Conflicting parents suspend affected rewrites pending human resolution. [Retrieval](issue-retrieval.md#queue-discovery-and-assigned-evidence) exposes both sources.
 
 <a id="check-for-prior-effects-before-repeating-a-write"></a>
 
 ### Check for prior effects before repeating a write
 
 Compare relevant existing issues by behavior and scope. A similar title alone cannot establish identity. Check the actual destination, native number or project-local IID, link, content and requested metadata against tracker evidence. A missing field or failed lookup after submission can coexist with successful creation. Retain the available identity and verify the original attempt before considering another write.
+
+Read back each issue, native link, body direction, dependency, comment and metadata operation independently. Recover using destination, returned identifiers, author, time, content, source version and intended change. Retry only a confirmed missing effect within authority. The designated agent can reuse `create-issue` for individual authorized writes and checks, including markers. [Cross-issue change propagation](cross-issue-change-propagation.md) owns recipient selection, sequencing and delivery judgment. Filing alone never adds dispatch markers.
 
 ## Verification Items
 
@@ -130,3 +155,115 @@ Scope:
 Expected evidence:
 
 - The agent compares available evidence, reports verified matches or remaining uncertainty and avoids blind retries.
+
+<a id="planning-and-revising-the-work"></a>
+
+### Planning and revising the work
+
+Verifies:
+
+- [One outcome stays together and independent outcomes remain traceable](../problem/issue-creation.md#one-outcome-stays-together-and-independent-outcomes-remain-traceable)
+
+Scope:
+
+- Agent-guided definition with single and multiple outcomes, a custom Model and changed boundaries.
+
+Expected evidence:
+
+- The proposal explains granularity, traces shared and local scope and many-to-many coverage, and shows revised prerequisites without inventing local designs or changing existing issues.
+
+<a id="plan-review-before-confirmation"></a>
+
+### Plan review before confirmation
+
+Verifies:
+
+- [Confirmation and review remain distinct](../problem/issue-creation.md#confirmation-and-review-remain-distinct)
+
+Scope:
+
+- A complete decomposition at the enabled review point, including a correction with uncertain reach.
+
+Expected evidence:
+
+- The review covers scope, dependencies, knowledge ownership and acceptance. An unbounded change receives full re-review. Incomplete review remains qualified and independent of human confirmation and authority.
+
+<a id="definition-to-draft-handoff"></a>
+
+### Definition to draft handoff
+
+Verifies:
+
+- [A shared outcome survives drafting](../problem/issue-creation.md#a-shared-outcome-survives-drafting)
+
+Scope:
+
+- Actual `define-issue` output consumed by `create-issue` for both platforms. Template samples alone cannot demonstrate this interaction.
+
+Expected evidence:
+
+- The comparison preserves shared acceptance, open design, decisions, knowledge scope and references in the parent, children and relevant handoff comments. Reformatting retains valid evidence. Changed responsibility returns to definition. Neither preview writes.
+
+<a id="template-discovery-across-adoption"></a>
+
+### Template discovery across adoption
+
+Verifies:
+
+- [A shared outcome survives drafting](../problem/issue-creation.md#a-shared-outcome-survives-drafting)
+
+Scope:
+
+- Installed and deliberately adopted local templates, including customized legacy report prompts.
+
+Expected evidence:
+
+- Both reporting paths resolve the applicable prompts alongside parent, child and comment prompts. Migration accounts for old references and retains custom meaning.
+
+<a id="provider-membership-round-trip"></a>
+
+### Provider membership round trip
+
+Verifies:
+
+- [A converted issue retains its history and verifiable children](../problem/issue-creation.md#a-converted-issue-retains-its-history-and-verifiable-children)
+
+Scope:
+
+- Real authorized agent writes and reads in both providers, including conversion and backlink updates.
+
+Expected evidence:
+
+- The same plan yields the same child identities within each readback, both body directions and intact history. GitHub also confirms native membership from both ends. GitLab needs no additional relation. No reference target becomes a child.
+
+<a id="membership-exceptions"></a>
+
+### Membership exceptions
+
+Verifies:
+
+- [Unavailable or conflicting relationships remain explicit](../problem/issue-creation.md#unavailable-or-conflicting-relationships-remain-explicit)
+
+Scope:
+
+- Guided checks with an alternate GitLab hierarchy, insufficient capability, uncertain native write and discrepant parents.
+
+Expected evidence:
+
+- The agent checks each required capability and distinguishes verified fallback, unmet native requirements, unknown effects and conflicting sources. No silent conversion or reassignment occurs.
+
+<a id="interrupted-batch-readback"></a>
+
+### Interrupted batch readback
+
+Verifies:
+
+- [Recovery completes only missing effects](../problem/issue-creation.md#recovery-completes-only-missing-effects)
+
+Scope:
+
+- Recovery against authorized tracker evidence for each platform, including lost responses and partial backlink failures.
+
+Expected evidence:
+
+- The agent traces each recovered effect to its original target, leaves ambiguous effects pending and issues only missing authorized writes. A confirmed comment is never posted again to repair a link.
