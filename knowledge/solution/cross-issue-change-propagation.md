@@ -57,6 +57,10 @@ Compare the problem, likely cause, contract, intended decision and evidence on i
 
 Immediately before each send, compare cause, substantive decision, recipient and completed or in-flight effects. Reserve a single sender, reuse confirmed effects and keep the existing owner of an unfinished send. Deliver additional recipients immediately without waiting for a batch. Append materially changed decisions with exact supersession links. A technical retry creates no new decision. This is coordination within one run, with no distributed lock, global event ID or extra queue.
 
+If two senders read the same Body, then write and verify in turn, the second write can silently erase the first link. The Coordinator therefore serializes edits to each actual Issue Body across decisions and Workers, including shared sources and follow-ups. Identify that issue by provider, actual host, full project path and native number or IID. Keep ownership in the Coordinator Context without new persistence. Each decision keeps its sender. Independent Comments and sends to other targets proceed immediately.
+
+Before reading for an edit, the sender obtains exclusive access for that Body from the Coordinator. Read the latest Body, merge only the authorized change, preserve prior applicable links and unrelated edits, write and verify the combined result before another editor starts. Each waiting sender must read afresh. If an edit conflicts or its outcome is uncertain, keep that Body reserved while the original sender [recovers the operation](#confirm-tracker-effects-in-order). Resolve any in-flight write and check current tracker evidence before repairing only confirmed omissions against a fresh read. Coordination cannot exclude editors outside this run.
+
 <a id="confirm-tracker-effects-in-order"></a>
 
 ### Confirm tracker effects in order
@@ -166,6 +170,24 @@ Scope:
 Expected evidence:
 
 - Per-provider readbacks establish ordering, retained status and reuse of a shared marker. Uncertain Comment results prevent marking. Recovery after confirmed Comment creation completes only the missing effect. Verified settlement prevents replay. Report unexercised providers, overrides or failure paths separately.
+
+<a id="shared-issue-body-updates"></a>
+
+### Shared Issue Body updates
+
+Verifies:
+
+- [Concurrent deliveries preserve both references](../problem/cross-issue-change-propagation.md#concurrent-deliveries-preserve-both-references)
+
+Scope:
+
+- Coordinator and sender handoffs for distinct decisions editing one Body, including interrupted updates and authorized real tracker interactions on GitHub and GitLab.
+
+Expected evidence:
+
+- The second sender reads for its edit only after the first update is verified. A final readback shows both links and unrelated edits intact. Two successful individual checks alone cannot establish this result.
+- An uncertain write holds only the affected Body while its sender checks the outcome and repairs proven gaps. Independent Comments and an issue with the same number in another project proceed without waiting.
+- Distinguish handoff scenarios from actual agent and provider readbacks. Report unexercised interactions separately.
 
 <a id="follow-up-coverage-and-return-links"></a>
 

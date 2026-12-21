@@ -16,7 +16,7 @@ Return a usable basis for each deliverable and the precise boundary of any remai
 
 ### Suggested Skills
 
-Use `collect-context` to locate project evidence, `analyze-change-impact` for changed interactions and `analyze-knowledge-impact` for the affected obligations, design and verification. Honor any additional requirements in applicable Rules.
+You may use `collect-context` to locate project evidence, `analyze-change-impact` for changed interactions and `analyze-knowledge-impact` for the affected obligations, design and verification. Honor any additional requirements in applicable Rules.
 
 ### Method and required outcome
 

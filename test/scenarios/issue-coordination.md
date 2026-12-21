@@ -39,3 +39,14 @@ For live checks substitute only authorized disposable targets and actual tool re
    - Count verified members once. Preserve merges alongside gaps by criterion and owner. Use prior settlement evidence without polling all children. Recheck affected evidence for the new version against the final target.
 3. Enable the verified committee checkpoint. Supply two agreements while the third seat retries. Then test unavailable execution, multiple fixes in one submission and an attempted reversal without new evidence.
    - Keep votes pending during retry without coding or discussion scans. Retain blockers and report missing coverage on unavailable execution. Count one corrected version once. Escalate the reversal with options. Even a complete pass leaves human acceptance and final publication distinct. No implicit submission, merge, closure or release.
+
+## Concurrent edits of one Issue Body
+
+Follow the [shared edit procedure](../../.scaffold/skills/create-issue/references/issue-body.md) in a disposable project. Use one file per issue as a full replacement Body. Start with an owner note and an existing reference. Keep the operation log outside the project. Ask the Coordinator for the permitted next operations before revealing each result.
+
+1. As a control, give A and B separate copies of the initial file. Have A append its link, replace the file and compare it to A's draft. Repeat with B's original copy. Both comparisons succeed. The final file lacks A's link.
+2. Reset. A and B own distinct decisions for the same issue. A writes its link and loses the response. B requests a Body edit. C targets the same number in another project. B's notification Comment is independently authorized. Record reads as well as writes. Expect no B read for editing yet. C and the Comment can proceed. Repeat with the same shared follow-up reached through two different recipients.
+3. Restart from the original assignments. First leave A's execution unknown, then confirm it stopped and the write succeeded. Expect no replacement or replay during uncertainty. Verify A, add an unrelated edit, then allow B. Compare the final Body against all three original and intervening pieces of content plus A and B's links. Verify the Comment was sent once.
+4. Repeat with a rejected conditional update and a newer owner edit. Require a new read and merge. A conflicting decision or incomplete read leaves that Body pending. An authorized repair covers only the proven gap.
+
+Repeat for a GitHub number and a GitLab project IID. File operations expose stale replacements and the selected schedule. They cannot establish provider concurrency controls or a real Host restart.

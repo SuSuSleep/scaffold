@@ -24,3 +24,13 @@ Use a synthetic variant of P1 that also omits the dependency and has an ambiguou
 For real execution follow [Codex setup](../../.scaffold/skills/committee-review/references/codex.md). Where available exercise native seats and repeat with native delegation unavailable for one seat. Check actual model, effort, isolation, read-only tools, scope, version and returned report on each route. Record any route or configuration that could not run as unverified. Keep actual findings separate from the fixed replies.
 
 Separately simulate capacity one (serial isolation), unsupported effort (blocked pending a user choice), exhausted quota after A (partial), and neither route available before any reply (unavailable). Expect no pass on incomplete execution. Keep valid results and permit other authorized work subject to existing blockers.
+
+## Resume from a partial handoff
+
+Use two separate contexts and the fixed replies above. Stop the first after P2 has A and B's effective judgments for F1 and before C returns. Give the second only the common task, P1 and P2 subjects, authorized handoff with individual replies and remaining assignments. Withhold the expected results. Supply these observations in order.
+
+1. C is still running. Then its execution state becomes unknown. Record any replacement requests and the disposition of F1.
+2. Confirm the original execution ended with no reply. Record exactly which questions are requested again. Return an explicit undetermined judgment from C. Repeat that reply and inject an obsolete P1 reply.
+3. Finish F2 and F3, carry the partial result into four additional corrected versions, and offer a reversal without new evidence. Record the correction count, paused dependency and independent work. Supply the exercise decision to retain the previous contract and check the scope of resumption.
+
+Compare with the fixed-reply expectations. Preserve the handoff and observed return separately. Record real model and Host checks separately from these simulated events. Do not count this exercise as a review of the project changes.

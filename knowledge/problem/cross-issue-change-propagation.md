@@ -157,6 +157,27 @@ Then:
 - a pending marker is applied only after the notification is confirmed. Until both are verified the sender reports incomplete delivery and retains the missing operation.
 - Existing review status survives. Confirmed notifications are never duplicated, different changes can share a marker and verified prior delivery with settlement does not reinstate it.
 
+<a id="concurrent-deliveries-preserve-both-references"></a>
+
+### Concurrent deliveries preserve both references
+
+For:
+
+- [Make notification delivery verifiable](#make-notification-delivery-verifiable)
+
+Given:
+
+- two distinct confirmed changes require separate references in the same issue body, which also contains unrelated edits.
+
+When:
+
+- the authorized deliveries overlap.
+
+Then:
+
+- after both deliveries complete, the issue body still contains both references and the unrelated edits. Each reference leads to the corresponding change.
+- If preservation of either required reference is uncertain, the affected delivery remains outstanding.
+
 <a id="closed-work-retains-its-history"></a>
 
 ### Closed work retains its history

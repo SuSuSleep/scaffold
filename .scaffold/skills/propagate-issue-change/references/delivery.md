@@ -10,7 +10,7 @@ Check provider, actual host, full project, native issue number or IID, lifecycle
 
 1. Where the source decision changes, append the authorized [Work Handoff](../../../templates/issue-comment/work-handoff.md) with its predecessor and exact replacement scope. Retain history. Verify its URL before citing it.
 2. Append a Change Notification Comment to the recipient. Include source links, old and new meaning, precise supersession, applicability, version limits and requested assessment. Keep distinct changes individually traceable. Check author, destination, native comment identity, content and source version by readback.
-3. Maintain current Body summaries and References using verified shareable links. Check for concurrent edits, preserve unrelated content and verify the resulting references. Track this outcome separately.
+3. Maintain current Body summaries and References using verified shareable links. Follow the [shared Issue Body procedure](../../create-issue/references/issue-body.md) for each edit, including sources and follow-ups. Obtain the Coordinator’s reservation before reading for the edit. Track verification separately from Comment and marker delivery.
 
 ## Resolve the recipient's lifecycle
 

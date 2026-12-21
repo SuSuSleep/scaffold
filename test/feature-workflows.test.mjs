@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath, URL } from 'node:url';
-import { initProject } from '../src/project.js';
+import { diffProject, initProject, inspectProject } from '../src/project.js';
 
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
 const { version } = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
@@ -106,4 +106,92 @@ test('a local pilot can compose internal methods with public retrieval without e
     assert.equal(read(directory, file), 'Project-owned ' + file);
   }
   assert.ok(read(directory, 'templates/issue/feature-request.md'));
+});
+
+function checkPreparation(root) {
+  const preparation = read(root, 'skills/prepare-feature-development/SKILL.md');
+  const required = preparation.split('### Required Skills')[1].split('### Suggested Skills')[0];
+  const suggested = preparation.split('### Suggested Skills')[1].split('\n### ')[0];
+  assert.match(required, /`assess-issue` first/);
+  assert.match(suggested, /\bmay use `collect-context`/i);
+  for (const method of ['analyze-change-impact', 'analyze-knowledge-impact']) {
+    assert.ok(suggested.includes('`' + method + '`'));
+  }
+}
+
+function checkBodyEdits(root) {
+  const procedure = 'skills/create-issue/references/issue-body.md';
+  for (const caller of [
+    'create-issue/SKILL.md',
+    'orchestrate-issues/references/propagation.md',
+    'propagate-issue-change/references/delivery.md',
+  ]) {
+    const file = 'skills/' + caller;
+    const link = read(root, file).match(/\]\(([^)]+issue-body\.md)\)/);
+    assert.ok(link, caller + ' must refer to the shared edit procedure');
+    assert.equal(path.posix.join(path.posix.dirname(file), link[1]), procedure);
+  }
+  const body = read(root, procedure);
+  assert.match(body, /before reading/i);
+  assert.match(body, /read afresh/i);
+  assert.match(body, /verify/i);
+  assert.match(body, /uncertain/i);
+}
+
+for (const [scope, check] of [
+  ['shared issue body edits', checkBodyEdits],
+  ['optional preparation methods', checkPreparation],
+]) {
+  test('source guidance for ' + scope, () => check(packageRoot));
+  test('init delivers guidance for ' + scope, async (t) => {
+    const directory = project(t);
+    assert.ok((await initProject({ directory, packageRoot, version })).ok);
+    check(directory);
+  });
+}
+
+test('partial adoption preserves an initialized project’s local handoff, discovery and review state', async (t) => {
+  // Construct the older surface without requiring Git history or a network install.
+  const previous = project(t);
+  const directory = project(t);
+  const older = path.join(previous, '.scaffold');
+  fs.cpSync(path.join(packageRoot, '.scaffold'), older, { recursive: true });
+  const preparation = 'skills/prepare-feature-development';
+  fs.rmSync(path.join(older, preparation), { recursive: true });
+  fs.writeFileSync(path.join(older, 'agent-guide.md'), '# Local guide\nUse separate Host handoffs.\n');
+  const local = path.join(directory, '.scaffold');
+  fs.cpSync(pilot, path.join(local, 'skills'), { recursive: true });
+  assert.ok((await initProject({ directory, packageRoot: previous, version: '0.4.1' })).ok);
+  const custom = 'skills/develop-feature/SKILL.md';
+  const handoff = 'Return through the original Host for acceptance.\n';
+  fs.writeFileSync(path.join(local, custom), handoff);
+  const guide = read(directory, 'agent-guide.md');
+  const entries = ['develop-feature', 'summarize-related-issues'];
+  const candidate = { directory, packageRoot, version };
+  const before = diffProject(directory, packageRoot);
+  assert.ok(before.lines.includes('added: ' + preparation + '/SKILL.md'));
+  assert.ok(inspectProject(candidate).lines.includes('Update Review Status: required'));
+  discovery(directory, entries, ['prepare-feature-development', 'inspect-related-issues']);
+
+  // The owner selects one workflow, leaving the old guide and developer intact.
+  fs.cpSync(path.join(packageRoot, '.scaffold', preparation), path.join(local, preparation), { recursive: true });
+  const pending = diffProject(directory, packageRoot);
+  for (const host of hosts) {
+    const link = path.join(host, preparation);
+    assert.ok(pending.lines.includes('  missing: ' + link));
+    fs.symlinkSync(path.relative(path.dirname(link), path.join('.scaffold', preparation)), path.join(directory, link), 'dir');
+  }
+  const after = diffProject(directory, packageRoot);
+  assert.ok(after.lines.includes('changed: ' + custom));
+  assert.ok(after.lines.includes('Agent Skill Links: complete'));
+  assert.ok(!after.lines.some((line) => line.includes(preparation)));
+  discovery(directory, [...entries, 'prepare-feature-development'], ['inspect-related-issues']);
+  const status = inspectProject(candidate);
+  assert.ok(status.lines.includes('Workflow Skill: prepare-feature-development'));
+  assert.ok(status.lines.includes('Update Review Status: required'));
+  assert.ok(status.lines.includes('Project Harness Version: 0.4.1'));
+  assert.equal(read(directory, custom), handoff);
+  assert.equal(read(directory, 'agent-guide.md'), guide);
+  assert.equal(read(directory, 'skills/summarize-related-issues/SKILL.md'),
+    fs.readFileSync(path.join(pilot, 'summarize-related-issues/SKILL.md'), 'utf8'));
 });
