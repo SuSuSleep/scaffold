@@ -1,0 +1,4 @@
+interface:
+  display_name: "Propagate Issue Change"
+  short_description: "Trace issue impact and deliver authorized change notices"
+  default_prompt: "Use $propagate-issue-change to trace the affected issues and missing work, prepare notices and verify delivery where authorized."

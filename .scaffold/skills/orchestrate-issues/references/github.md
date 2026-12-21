@@ -1,6 +1,8 @@
 # GitHub Coordination
 
-Use the selected GitHub host and full `owner/repository`, including Enterprise hosts. The [GitHub retrieval reference](../../fetch-issues/references/github.md) supplies issue reads, pagination, issue/PR type checks, and lifecycle versus Project-status distinctions. Retrieval remains read-only; the orchestration task supplies authority for scoped writes.
+Use the selected GitHub host and full `owner/repository`, including Enterprise hosts. Use the declared read-only `fetch-issues` path for issue queries. Check returned type, native identity, filters and pagination before selection. Verify claim and write authority separately.
+
+Reconcile native Sub-issues with Work Items and Parent links. Verify both Body directions and any permitted fallback before counting membership. Use a native blocker only for an equivalent prerequisite.
 
 ## Queue and Ownership
 
