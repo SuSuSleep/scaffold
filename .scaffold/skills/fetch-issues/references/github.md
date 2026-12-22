@@ -15,7 +15,7 @@ gh issue list --repo "$github_repository" --state "$issue_state" --limit 30 \
   --json number,title,state,assignees,labels,updatedAt,url
 ```
 
-This is a bounded list example, not an exhaustive query. Supply the user's supported `--label`, `--assignee`, `--author`, `--milestone`, or `--search` conditions. Check installed help and tool schemas for available filters/fields. Preserve Boolean meaning; for example, repeated label filters and search expressions can have different conjunction semantics. Do not manufacture unsupported flags to express a custom status or ordering.
+This example covers a bounded general list. For queue discovery use the narrower field set below. Supply the user's supported `--label`, `--assignee`, `--author`, `--milestone`, or `--search` conditions. Use installed help or tool schemas to check uncertain syntax and supported fields. Derive selection criteria from the request and project mapping. Preserve Boolean meaning; for example, repeated label filters and search expressions can have different conjunction semantics. Do not manufacture unsupported flags to express a custom status or ordering.
 
 The REST repository route is `GET /repos/{owner}/{repo}/issues`, with `state=open|closed|all`, pagination, labels and other documented query parameters. Its results may include pull requests; exclude objects with a `pull_request` field before counting or limiting issues. Search operations must target issues and the intended repository explicitly. Bind API access to the selected host; Enterprise installations need their own API base rather than an assumed `api.github.com` URL.
 
@@ -38,7 +38,27 @@ Sources: [issue list CLI](https://cli.github.com/manual/gh_issue_list), [issue v
 
 ## Queue and assigned evidence
 
-- For discovery use only required list fields. Check the configured queue representation and the existence and visibility of any applicable label. Query the ordinary and reassessment conditions separately when either qualifies. Inspect relevant Project fields only when needed. Do not request comments for candidates.
+Use only the requested queues and the fields needed for discovery. For a single queue, do not issue an additional lookup for another queue. A general list or detail example does not determine the fields for discovery. Do not request candidate comments.
+
+### Label-based queue lookup
+
+For a request matching either queue, if the ordinary queue uses `ready` and reassessment uses `revisit`, an issue labeled `In Review` and `revisit` qualifies through `revisit`. `In Review` alone does not qualify under this mapping. An issue with both queue labels appears once with both reasons.
+
+For REST with `gh`, resolve the host and owner/repository separately. Check the repository label catalog. Run the second command once per requested, verified queue label. Set `queue_label` to that label. Adapt the lifecycle, common filters, sort and returned fields to the request. The example orders by most recently updated. Project only the fields needed, even if the API returns more. Leave out `body` and `assignees` unless needed for the task. A feature description alone does not require an extra `gh issue view` call.
+
+```bash
+gh api --hostname "$host" --paginate "repos/$owner_repo/labels?per_page=100" --jq '.[].name'
+gh api --hostname "$host" --method GET --paginate "repos/$owner_repo/issues" \
+  -f state="$issue_state" -f labels="$queue_label" -f sort=updated -f direction=desc -f per_page=100 \
+  --jq '.[] | select(has("pull_request") | not) | {number,title,html_url,state,updated_at,labels:[.labels[].name]}'
+```
+
+Keep the queue name, requested label, exit status and output together for each call. With parallel reads, return those fields together from each task. Check that each result carries its requested label before crediting the match. Investigate mismatches before reporting them. A missing configured label leaves that queue unverified even if filtering by it returns no rows. Do not fall back to a different label. For a status or Project field mapping, use the corresponding status or field evidence instead.
+
+### Assigned evidence
+
+When explicitly asked to check a candidate's description, limit that read to the selected issues and requested details. For example, after confirming membership, use `gh issue view "$issue_number" --repo "$github_repository" --json number,body` for a requested body check.
+
 - For assigned [Sub-issue reads](https://docs.github.com/en/rest/issues/sub-issues), append `/sub_issues` to the parent's issue route and paginate. Check `/parent` on each requested child. Resolve each returned repository and issue number independently. Compare both native observations with Work Items and Parent in the raw issue bodies. Preserve missing permissions or unsupported endpoints as limits.
 - Read [issue dependencies](https://docs.github.com/en/rest/issues/issue-dependencies) from `/dependencies/blocked_by` and `/dependencies/blocking` as requested. Preserve direction separately from body prerequisites and general references.
 - For [issue comments](https://docs.github.com/en/rest/issues/comments), paginate the selected issue's `/comments` or read `GET /repos/{owner}/{repo}/issues/comments/{comment_id}`. Confirm issue association. Retain comment ID, `html_url`, author, timestamps, source versions and exact response targets. An edit timestamp alone cannot reconstruct old text.
