@@ -23,6 +23,8 @@ Check provider, actual host, full project, native issue number or IID, lifecycle
 
 The original sender checks the intended destination, source, difference, version, author, returned IDs, timing and existing platform evidence. Use the same checks after timeout, interruption or lost acknowledgment. An incomplete lookup cannot establish absence.
 
+If the returned Comment ID reads back with a different author or conflicting content, keep the original write unresolved even if the full comment list shows the same mismatch. A mismatch alone establishes neither a missing notice nor a new decision. Retain the receipt and compare the original Comment with the submitted text and approved source. Report any persistent conflict to the owner. Once verified, reuse that Comment and complete only proven omissions.
+
 | Evidence | Next action |
 | --- | --- |
 | Comment uncertain | Resolve the original write. Neither resend nor mark while uncertain. |
