@@ -46,7 +46,7 @@ Each start has a qualifying queue source, verified ownership, capacity and a jus
 
 Each Worker has an isolated assignment with an accessible basis and explicit return point. Use the [workspace and prerequisite checks](references/dispatch.md) before launch.
 
-- Parents own preparation, management and overall acceptance only. For a decomposed feature follow the project strategy or use a verified Feature Integration Branch. Reuse valid preparation. If missing, obtain the Parent Worker's result first. Confirm the required contract or implementation independently for each child. Hold only dependent starts.
+- Parents own preparation, management and overall acceptance only. For a decomposed feature follow the project strategy or use a verified Feature Integration Branch. Reuse valid preparation. If missing, obtain the Parent Worker's result first. As Coordinator, run the [per-child checks](references/dispatch.md#verify-one-child-before-dispatch) **before dispatch**. In each worktree, verify the starting revision and read the required contract or implementation together with its applicable linked decisions. If you cannot verify it, hold that child and continue eligible work. Do not launch a Child Worker to check availability or wait for publication.
 - For each implementation use a separate Worker, branch and Git worktree. Delegate by actual intent under the declared entry above. Preserve the maintainer checkout. Missing isolation or required independent knowledge review blocks dependent work. Return unsupported tasks to the host with the brief intact.
 - Keep publication and tracker reporting with the Coordinator unless assigned to exactly one operator. No second publisher may take over unverified work.
 
