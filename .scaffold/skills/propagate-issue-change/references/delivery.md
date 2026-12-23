@@ -2,6 +2,8 @@
 
 ## Establish one sender
 
+Identify decisions by what changed. If one rule could be revised independently while another still applies, give each its own notice. Keep multiple consequences or reports of the same decision together. A shared handoff or pending marker can cover several decisions, but a single new notification cannot.
+
 Compare cause, contract, substantive decision, recipient and confirmed or in-flight effects immediately before each send. Preserve the current owner of an unfinished operation. Reuse verified delivery and add new recipients now. A material revision (for example, an optional field becoming mandatory) needs a linked new notice for each affected recipient. A technical retry adds no decision.
 
 Check provider, actual host, full project, native issue number or IID, lifecycle, permissions and visibility again. Keep each outcome and its identifiers in the responsible Context. Formal evidence belongs in authorized comments and links. No event registry or separate propagation report is needed.
@@ -9,7 +11,7 @@ Check provider, actual host, full project, native issue number or IID, lifecycle
 ## Append and read back
 
 1. Where the source decision changes, append the authorized [Work Handoff](../../../templates/issue-comment/work-handoff.md) with its predecessor and exact replacement scope. Retain history. Verify its URL before citing it.
-2. Append a Change Notification Comment to the recipient. Include source links, old and new meaning, precise supersession, applicability, version limits and requested assessment. Keep distinct changes individually traceable. Check author, destination, native comment identity, content and source version by readback.
+2. For each decision still requiring a new notice, append a separate Comment to the recipient. Include source links, old and new meaning, precise supersession, applicability, version limits and requested assessment. Read back each Comment and check its author, destination, native ID, content and source version against that decision. Separate sections or links in one Comment still have only one ID.
 3. Maintain current Body summaries and References using verified shareable links. Follow the [shared Issue Body procedure](../../create-issue/references/issue-body.md) for each edit, including sources and follow-ups. Obtain the Coordinator’s reservation before reading for the edit. Track verification separately from Comment and marker delivery.
 
 ## Resolve the recipient's lifecycle
