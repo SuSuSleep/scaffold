@@ -57,7 +57,7 @@ Each Worker has an isolated assignment with an accessible basis and explicit ret
 Account for the actual work, effective notifications and remaining gaps before delivery.
 
 - Inspect changes, accepted knowledge, review outcomes and verification against the assigned basis. An incomplete report, interrupted execution or required correction still belongs to the original task. Return bounded repairs to its owner. Do not poll new comments during active work, waiting, failure, technical retry or recovery.
-- Only after an issue Worker completes, or on authorized selection of idle work for reassessment, apply [recipient reassessment](references/reassessment.md). Compare relevant notices with the assignment and linked results. Give outstanding actionable differences together to one new Worker with a fresh Context. Verify reports and settlement separately. Resolve known impacts before first submission.
+- Only after an issue Worker completes, or on authorized selection of idle work for reassessment, apply [recipient reassessment](references/reassessment.md). Compare relevant notices with the assignment and linked results. Give outstanding actionable differences together to one new Worker with a fresh Context. As Coordinator, independently match every effective decision for this issue to its published disposition before clearing the pending marker. Apply the [settlement checks](references/reassessment.md#verify-settlement) even when a Worker reports success or an earlier session posted the report. Keep any gap pending with an owner. Resolve known impacts before first submission.
 
 ## Phase — Verify and publish
 
