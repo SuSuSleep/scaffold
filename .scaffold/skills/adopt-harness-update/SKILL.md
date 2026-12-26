@@ -44,7 +44,6 @@ For each material difference, explain what it adds, changes, or retires; its eff
 #### Suggested Skills
 
 - analyze-change-impact
-- analyze-rule-conflicts
 
 ### Phase — Evaluate Adoption Choices
 

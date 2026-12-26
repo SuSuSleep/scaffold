@@ -1,0 +1,6 @@
+{
+  "fields": [
+    { "name": "username", "type": "string" },
+    { "name": "age", "type": "integer" }
+  ]
+}

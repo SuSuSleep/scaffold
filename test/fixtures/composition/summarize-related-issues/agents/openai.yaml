@@ -1,0 +1,4 @@
+interface:
+  display_name: "Summarize Related Issues"
+  short_description: "Check which related work remains uncertain"
+  default_prompt: "Use $summarize-related-issues to report the status of the specified issues without changing anything."

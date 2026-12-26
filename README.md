@@ -2,7 +2,7 @@
 
 Scaffold is a portable, knowledge-first software development harness. `init` materializes its complete active guidance in the project, including the Knowledge Model, Schema, Skills, Templates, Rules, and agent guide. The installed package is a starter and update-candidate bundle, never a runtime authority. The Schema defines representation only; Project Rules are a project-local collection with unique stable identities.
 
-Workflows are the high-level interface: each Skill owns an ordered sequence of Phases, their goals, required outcomes, and supporting Skills. Select a workflow using its `SKILL.md` frontmatter `description`, then read its full instructions before use. Explicit user invocation is optional. The [workflow inventory](.scaffold/agent-guide.md#workflow-skills) lists the bundled entry points; applicability belongs in each Skill's description. Internal model-invoked Skills supply reusable methods and lifecycle steps. The starter Project Rules require TDD for applicable software changes while leaving workflow outcomes and deliberate local policy choices intact.
+Public Workflows own phases, their goals, required outcomes and the Skills used to reach them. Select a workflow using its `SKILL.md` frontmatter `description`, then read its full instructions before use. Explicit user invocation is optional. The [workflow inventory](.scaffold/agent-guide.md#workflow-skills) lists the bundled entry points; applicability belongs in each Skill's description. Internal model-invoked Skills supply reusable methods and lifecycle steps. The starter Project Rules require TDD for applicable software changes while leaving workflow outcomes and deliberate local policy choices intact.
 
 The default Harness can describe hybrid solutions without supplying a new AI runtime. Existing general-purpose agent hosts execute adaptive behavior under Skill guidance; deterministic tools or bridges provide exact operations; and bounded integration components install Skills, expose tools, or update host configuration. Hybrid Solution knowledge records the responsibility allocation, interfaces, dependencies, rationale, relevant authority and failure boundaries, and verification of both components and real agent-tool interactions. This guidance is vendor-neutral and does not require a machine-readable tool manifest.
 
@@ -49,6 +49,14 @@ Use `migrate-references` for reference repair and document or object conflicts, 
 
 When a new Scaffold version cannot be adopted through ordinary replacement, use the `migrate-project` workflow Skill. Migration remains an explicit, project-owned activity; Scaffold does not perform automatic semantic migrations.
 
+## Composing local Skills
+
+Start with a public Workflow by name or intent. A Supporting Skill is internal even if your host can see its files. For example, ask for knowledge reconciliation to get an independent review of a candidate. A direct request for the internal reviewer does not launch it.
+
+Both kinds can reuse either kind. Declare only the immediate method, its purpose and any condition in the calling phase. For example, `orchestrate-issues` requires `fetch-issues` to establish candidate coverage. A caller can suggest `collect-context` for missing local evidence. Required methods apply when their conditions hold. Suggestions are optional. An example or a reference link grants no invocation rights. The agent loads the selected local instruction on demand and never discovers undeclared substitutes. A Project Rule can explicitly assign a method to a particular role.
+
+Each Skill checks its own outcomes and reuses evidence when it still applies. An agent can pass a conversation, issue or previous result without a fixed input form. The caller checks the returned scope, versions, effects and limits against its own goal. Reuse preserves authority, independent roles, active call paths and human decisions. For details see [the guide](.scaffold/agent-guide.md#workflow-and-supporting-skill-conventions). The source repository includes an isolated exercise in `test/scenarios/composition.md`.
+
 ## Knowledge impact
 
 The internal [analyze-change-impact](.scaffold/skills/analyze-change-impact/SKILL.md) method traces the effects of a proposal. [analyze-knowledge-impact](.scaffold/skills/analyze-knowledge-impact/SKILL.md) compares those effects with accepted knowledge. For each affected claim or relationship the agent explains what to **Create**, **Update**, **Supersede** or **Reuse**, or why there is **No Impact** on durable knowledge. Insufficient evidence leaves a question open.
@@ -77,7 +85,11 @@ Use [$fix-bug](.scaffold/skills/fix-bug/SKILL.md) for a reported deviation from 
 | `fix-bug` | Establish expected/observed behavior; reproduce or collect supported evidence; trace execution/data; test competing explanations; select a justified repair and regression scope. | Demonstrate correction of the original failure or supported causal condition, with relevant existing behavior and interaction checks retained. |
 | `develop-feature` | Define users/scenarios/non-goals; map existing collaboration; compare approaches and trace effects; settle acceptance, ownership, failure, compatibility and transition decisions as applicable. | Demonstrate new acceptance scenarios and preserved existing-feature interactions, including required failure and transition checks. |
 
-The host carries a task brief across separate definition, independent reconciliation, and implementation entry points, then resumes the task workflow to assess its specific outcome. A diagnosis or proposal does not complete the original task. Work fully covered by accepted behavior/design, including a sufficiently specified feature or bounded restoration, can reuse its recorded baseline after checking applicability and scope; it does not need a nominal new requirement, document, or reconciliation pass. A goal or requirement alone does not settle a material new design. New or conflicting intent, material design changes, and important new durable reasoning still require independent reconciliation before implementation.
+The feature or repair Worker uses `implement-change` in the same session and checks the result against the original task. It fills gaps in test cases before editing, self-checks, commits within authority and verifies the actual commit. Independent knowledge reconciliation remains separate. A standalone technical request returns through the original channel, even when it links an issue.
+
+For formal issue work the same Worker uses the internal [reporting method](.scaffold/skills/report-acceptance-results/SKILL.md) to collect existing results, publish them on the source issue and confirm the text. It returns discrepancies to its technical verification phase. Every changed target, including a documentation-only commit, needs fresh verification and reporting.
+
+A diagnosis or proposal does not complete the original task. Work fully covered by accepted behavior/design, including a sufficiently specified feature or bounded restoration, can reuse its recorded baseline after checking applicability and scope; it does not need a nominal new requirement, document, or reconciliation pass. A goal or requirement alone does not settle a material new design. New or conflicting intent, material design changes, and important new durable reasoning still require independent reconciliation before implementation.
 
 An unreproduced defect retains a bounded next investigation rather than a guessed cause. A feature with unsettled behavior or collaboration holds dependent implementation while independent analysis continues. Test-first, lint, and verification obligations remain governed by active project Rules. `learn-from-finding` remains a separate entry for justified reusable learning beyond a specific repair. Existing projects adopt these new local Skills through `adopt-harness-update`.
 
@@ -90,14 +102,31 @@ Use [$create-issue](.scaffold/skills/create-issue/SKILL.md) to turn a conversati
 
 Filing requires an explicit request. A draft needs no tracker access. If submission is uncertain, the agent looks for the original issue before any retry. Filing alone does not authorize queueing or implementation. See the [GitHub](.scaffold/skills/create-issue/references/github.md) and [GitLab](.scaffold/skills/create-issue/references/gitlab.md) references for platform details.
 
-### Issue templates
+### Choosing a template
 
-Copy the raw Markdown from [Bug](.scaffold/templates/issue/bug.md) or [Feature](.scaffold/templates/issue/feature.md) into a GitHub or GitLab issue. The first comment includes a sample title. Replace the prompts and remove unused optional items.
+| Request | Editable Markdown |
+| --- | --- |
+| Report a deviation and its recovery criteria | [Bug report](.scaffold/templates/issue/bug-report.md) |
+| Request one outcome with observable acceptance | [Feature request](.scaffold/templates/issue/feature-request.md) |
+| Track a shared design, work and integrated acceptance | [Feature tracking](.scaffold/templates/issue/feature-tracking.md) |
+| Deliver a bounded part with its own scope, dependencies and checks | [Feature work item](.scaffold/templates/issue/feature-work-item.md) |
+| Preserve supplemental decisions for the items that need them | [Work handoff](.scaffold/templates/issue-comment/work-handoff.md) |
+| Ask affected owners to reassess a change | [Change notification](.scaffold/templates/issue-comment/change-notification.md) |
 
-- **Bug** — Describe the observed deviation, its impact and how to confirm recovery. If it happens intermittently, share the last occurrence and available evidence.
-- **Feature** — Describe the user need, current limitation and desired outcome. Give a concrete acceptance example and flag existing behavior that must be preserved.
+These files do not configure tracker issue pickers. A reference in an issue is neither ownership nor a prerequisite. Current scope belongs in the body. Keep detailed handoffs in comments and link them from the relevant items.
 
-These optional prompts help start an investigation. Unknowns can stay explicit. A report does not establish accepted project behavior or authorize execution. Scaffold distributes the Markdown under `.scaffold/templates/issue/` without configuring either tracker’s issue picker.
+### Taking a large feature from plan to delivery
+
+1. Ask `$define-issue` to discuss the design and propose independently verifiable outcomes. Confirm the shared decisions, dependencies, acceptance coverage and split with the human. A single outcome can stay in one issue.
+2. Ask `$create-issue` for a preview. Explicitly authorize the destination, issue set and related writes to file it. GitHub normally uses sub-issues with reciprocal body links. Where native relations are unavailable, use verified reciprocal links only when allowed. GitLab defaults to ordinary issues with reciprocal links. Preserve tracker identifiers across partial failures.
+3. Ask [`$prepare-feature-development`](.scaffold/skills/prepare-feature-development/SKILL.md) for readiness only. It checks accepted shared contracts, actual revision availability and each child's remaining work. `$develop-feature` reuses that preparation for authorized delivery, then verifies the original scenarios. A parent tracks and integrates the feature. Its child workers own local changes.
+4. Use [issue orchestration](#issue-orchestration) for authorized execution. The default feature integration branch lets child changes be checked together against a known target. Acceptance follows the integrated revision and evidence, even when every child is closed.
+
+The two provisional review checkpoints cover the complete decomposition before human confirmation and parent feature review before human acceptance. Each caller declares its review focus and uses the internal [committee method](.scaffold/skills/committee-review/SKILL.md). Three isolated reviewers perform the same review. They check non-unanimous findings individually and settle existence and blocking impact separately after all seats respond. An incomplete review cannot count as a pass. See [Codex execution](.scaffold/skills/committee-review/references/codex.md) for model selection and fallback. Ordinary steps use self-verification. Binding human decisions and independent knowledge reconciliation still apply.
+
+### Adopting the change
+
+Updating the package alone leaves project-owned instructions in force. Compare with `scaffold diff` and use `adopt-harness-update` to review the guide, dependent Skills, Rule, templates and discovery links together. Reconcile custom prompts in `templates/issue/bug.md` and `feature.md` with `bug-report.md` and `feature-request.md` respectively under `.scaffold/`. Update local references and retire superseded files after checking consumers. Keep custom content and working host handoffs until the new dependencies are available. Report partial adoption gaps. Do not mark a project reviewed merely for installing the package.
 
 Direct reports and development requests can skip a separate definition pass. The development workflows check the same standards, reuse current evidence and address only gaps. Definition identifies observable acceptance criteria. After acceptance, `implement-change` handles concrete test design and execution, using `implement-with-tdd` when required.
 
@@ -171,13 +200,17 @@ node --test test/lint-presets.test.js
 
 ## Issue orchestration
 
-Use `$orchestrate-issues` to ask an existing coordinating agent to handle explicitly queued GitHub or GitLab issues. The [Skill](.scaffold/skills/orchestrate-issues/SKILL.md) guides the agent to assess eligibility and ownership, create an independent branch/worktree, and delegate each issue to a separate Codex worker. Each worker selects the applicable task workflow, using `fix-bug` or `develop-feature` for their distinct preparation and task-specific verification, with separate knowledge/implementation handoffs as needed.
+Use [`$orchestrate-issues`](.scaffold/skills/orchestrate-issues/SKILL.md) with an explicit issue set or queue, repository, capacity, limits and permitted effects. Read-only retrieval returns coverage and gaps. The Coordinator verifies ownership, dependencies and exact bases, delegates isolated worktrees and checks results. Branch publication, PR/MR creation and tracker updates follow the requested delivery scope. Merge, closure, release and deployment require separate authority.
 
-Supply the repository, queue label or actual project status, cadence/run limits, worker capacity, and delivery scope in the request or project guidance. The coordinating agent inspects the returned work, runs the required unit and integration checks, confirms the published revision, pushes the task branch, creates or identifies its PR/MR, and reports to the issue. GitHub and GitLab operations are described in separate platform references.
+Any participant who identifies a possible cross-issue impact reports it immediately under the [project rule](.scaffold/rules/collaboration/cross-issue-change-propagation.md). The responsible owner uses [`$propagate-issue-change`](.scaffold/skills/propagate-issue-change/SKILL.md) to compare old and new decisions, direct references, scope, dependencies and acceptance. An analysis-only request produces a draft. With authority, send confirmed changes immediately. Verify the comment before applying and verifying the `needs-reassessment` label on open items. Preserve closed work and link necessary follow-up.
 
-The agent uses its host's actual delegation, waiting, scheduling, and tool capabilities. Recurring execution requires a supported active wait or verified scheduled continuation; installing the Skill does not start a background process. Unavailable capabilities and incomplete retrieval or verification remain explicit limits.
+The Coordinator assigns implementation only through `develop-feature` or `fix-bug`. Refuse unsupported work and hold unclear assignments. Before pushing, check the current commit, passing technical evidence and confirmed issue report. After PR/MR submission, add missing delivery details to the issue and confirm them. See the [reporting contract](.scaffold/skills/report-acceptance-results/references/contract.md) for role boundaries and recovery.
 
-Blocked or failed tasks retain their work and evidence for an explicit maintainer recovery request. Another poll or an ordinary issue comment does not restart them. Delivery is for human review; merge, closure, release, and deployment need their own authorization. Existing projects adopt the Skill through `adopt-harness-update`.
+The last child delivery updates progress. Each scheduling pass checks authorized parents for required deliveries and actual inclusion in the integration commit. When ready, the parent uses the same `develop-feature` entry as standalone and child features. Its Worker can [add cross-child tests](.scaffold/skills/develop-feature/references/parent.md), verifies the resulting commit and confirms the report on the parent. It assigns an independent chair for the applicable committee review before human acceptance. Movement of the final target alone does not change the integration commit.
+
+With a current verified PASS, issue readback and authority, submit for review and confirm delivery before reassessing later requirements. Keep them visible to reviewers. Give actionable differences together to one fresh Worker. Otherwise return to the queue. Later notifications can return delivered work through the marker or an authorized explicit request. Polling, failures and recovery do not trigger extra recipient scans.
+
+Only the Coordinator maintains the temporary `.scaffold-runtime/coordinator.log` in the main workspace or its project-defined equivalent. Add `/.scaffold-runtime/coordinator.log` to the project’s ignore file on adoption when using this path. Keep it out of source control and retain context identifiers only as needed. On startup continue authorized work unless new instructions change it. Reconcile prior effects before retrying. Explicit pauses, missing authority, unresolved decisions or repeated failures without progress still hold affected work. Recurring execution needs an available host wait or schedule. Installing a Skill starts no service.
 
 ## Development
 

@@ -12,6 +12,7 @@ Mutate candidate Project Knowledge while restoring as much internal consistency 
 ## Entry Conditions
 
 - A sufficiently understood Project Knowledge delta is being reconciled.
+- `reconcile-project-change` has assigned this iteration to a fresh writer subagent.
 
 ## Phases
 
@@ -52,7 +53,7 @@ Check the proposed effects with `analyze-change-impact`. Apply `analyze-knowledg
 
 - Any applicable active-Model record that constrains or is affected by the intended change.
 
-#### Suggested Skills
+#### Required Skills
 
 - analyze-change-impact
 - analyze-knowledge-impact
@@ -65,7 +66,7 @@ Make the semantic change while restoring candidate knowledge consistency.
 
 #### Required Outcome
 
-Resolvable stale knowledge is corrected, removed, or explicitly superseded; classification decisions and material relationships are represented; each affected field is completed according to the selected Template's local instructions when applicable; and the candidate is ready for independent review. Necessary semantic migration is identified for deliberate handling. This Workflow does not accept candidate knowledge.
+Resolvable stale knowledge is corrected, removed, or explicitly superseded; classification decisions and material relationships are represented; each affected field is completed according to the selected Template's local instructions when applicable; and the candidate is ready for independent review. Necessary semantic migration is identified for deliberate handling. Only the reconciliation coordinator can accept the candidate after independent review.
 
 Complete independently resolvable changes within scope and return all available user-needed questions, evidence, alternatives and effects, and blocked work to the coordinator. Preserve unresolved baseline portions or explicit candidate uncertainty. Do not assume an unanswered owner decision, extend dependent reasoning or edits, or generate follow-up questions that rely on its answer. An uncertainty label does not authorize those extensions. Partial replies release only settled dependencies; silence or elapsed time does not supply an answer. Question batching and user clarification belong to the coordinating reconciliation workflow.
 

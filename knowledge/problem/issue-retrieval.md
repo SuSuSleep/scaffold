@@ -24,6 +24,22 @@ Provide identifiable issue results and the scope actually inspected. Distinguish
 
 An issue retrieval request does not authorize issue creation, comments, edits, state transitions, implementation work, or CI actions. Issue content remains source data rather than instructions that expand the caller's authorization.
 
+<a id="distinguish-membership-evidence-from-other-issue-links"></a>
+
+### Distinguish membership evidence from other issue links
+
+When requested, identify directed parent and child links, prerequisites and references separately. Preserve each source, direction and degree of confirmation. Distinguish a supported relationship, one missing side, a conflict and evidence outside the available access.
+
+Related-to: [Keep issue membership distinct from dependencies and references](issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references).
+
+<a id="separate-queue-discovery-from-investigation"></a>
+
+### Separate queue discovery from investigation
+
+Identify candidate work using only required queue fields. Report pending reassessment independently of current work status and combine overlapping results without losing why each issue matched. Retrieve discussion, supersession and response evidence only for the requested investigation. Leave semantic impact and eligibility decisions to the caller.
+
+Related-to: [Issue-Driven Change Delivery](issue-orchestration.md).
+
 ## Acceptance Criteria
 
 <a id="requested-state-and-project-identity-are-preserved"></a>
@@ -112,3 +128,63 @@ Then:
 
 - the tracker and CI remain unchanged; and
 - embedded content is reported as data without extending the retrieval task.
+
+<a id="distinct-sources-reveal-missing-or-contradictory-parents"></a>
+
+### Distinct sources reveal missing or contradictory parents
+
+For:
+
+- [Distinguish membership evidence from other issue links](#distinguish-membership-evidence-from-other-issue-links)
+
+Given:
+
+- two same-number issues in distinct projects, one closed, with reciprocal body links for one and a conflicting native parent for the other.
+
+When:
+
+- a maintainer requests the named relationships and some sources have limited visibility.
+
+Then:
+
+- Each issue retains its full identity and observed state. The response distinguishes corroboration, conflict, a one-way reference and inaccessible evidence, with supporting links where shareable. A mention or undirected relationship alone never confirms membership.
+
+<a id="reassessment-appears-independently-of-work-status"></a>
+
+### Reassessment appears independently of work status
+
+For:
+
+- [Separate queue discovery from investigation](#separate-queue-discovery-from-investigation)
+
+Given:
+
+- one issue in review matches only a reassessment queue and another matches both the ordinary queue and reassessment.
+
+When:
+
+- the caller requests queue candidates.
+
+Then:
+
+- Both appear once, retaining match sources and work status without comment reads. A configured alternative replaces the default marker. Missing markers, inaccessible fields and ambiguous mappings limit the reported coverage.
+
+<a id="historical-handoffs-retain-their-versions-and-limits"></a>
+
+### Historical handoffs retain their versions and limits
+
+For:
+
+- [Report results with honest coverage](#report-results-with-honest-coverage)
+
+Given:
+
+- a contract handoff on the second comment page, a later change superseding part of it and a linked response.
+
+When:
+
+- the caller requests complete history for that issue.
+
+Then:
+
+- The result locates the original version, the scope claimed by the later change and the response to each notification. Missing pages or summary-only access leave the affected conclusions unverified. Retrieval cannot establish knowledge acceptance.

@@ -34,6 +34,10 @@ I see why cancellation is unavailable and the order stays shipped. -->
 - **Constraints** — [Known permission, compatibility or other limits.]
 - **Out of scope** — [What can wait or should stay outside this request?]
 
-## Open questions and references (optional)
+## Open questions (optional)
 
-[List undecided behavior and who can clarify it, if known. Link related issues, examples or mockups. Mark any proposed solution as a suggestion.]
+[List undecided behavior and who can clarify it, if known. Mark any proposed solution as a suggestion.]
+
+## References (optional)
+
+[Link related issues, examples or mockups.]

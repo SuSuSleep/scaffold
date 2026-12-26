@@ -94,7 +94,7 @@ See Shared Architecture for component assignments and interaction boundaries.
 
 Realizes: [Evidence-based knowledge reconstruction](#evidence-based-knowledge-reconstruction) and [Finding-to-knowledge learning](#finding-to-knowledge-learning)
 
-Provide user-invoked workflow Skills that define ordered phases and required outcomes for reconstruction and learning work.
+Provide public Workflow Skills that define ordered phases and required outcomes for reconstruction and learning work.
 
 <a id="reusable-activity-guidance"></a>
 
@@ -106,7 +106,7 @@ Provide concise methods for collecting context, tracing change effects, implemen
 
 #### Components and Boundaries
 
-- **User-invoked workflow Skills in `.scaffold/skills/`** are assigned-to [Workflow-Skill sequencing](#workflow-skill-sequencing). Their `SKILL.md` instructions define project-work lifecycle sequencing, including `reconstruct-project-knowledge` and `learn-from-finding`; frontmatter descriptions guide selection under [Description-led workflow selection](change-lifecycle-and-methods.md#description-led-workflow-selection). Their `agents/openai.yaml` files provide UI metadata and serve as Scaffold's existing workflow-classification convention. Native discovery is supplied by the target-local links described in [Workflow discovery against local Skills](cli-and-guidance.md#workflow-discovery-against-local-skills).
+- **Public Workflow Skills in `.scaffold/skills/`** are assigned-to [Workflow-Skill sequencing](#workflow-skill-sequencing). Their `SKILL.md` instructions define project-work lifecycle sequencing, including `reconstruct-project-knowledge` and `learn-from-finding`; frontmatter descriptions guide selection under [Description-led workflow selection](change-lifecycle-and-methods.md#description-led-workflow-selection). Their `agents/openai.yaml` files provide UI metadata and serve as Scaffold's existing workflow-classification convention. Native discovery is supplied by the target-local links described in [Workflow discovery against local Skills](cli-and-guidance.md#workflow-discovery-against-local-skills).
 - **Model-invoked Skills in `.scaffold/skills/`** are assigned-to [Reusable activity guidance](#reusable-activity-guidance). They omit an interface and supply reusable methods in the candidate bundle; initialization materializes them locally for active use.
 - The installed package distributes its bundled `.scaffold/` artifacts to other projects. Initialization copies them into the target project's own `.scaffold/` and, only after successful initialization and verification, records target-specific lifecycle state at the end of its guide. That target-local Harness remains the sole active authority; the installed bundle remains only an initialization and update-review candidate for that project.
 
@@ -142,7 +142,9 @@ Relationships:
 
 ### Workflow Skills sequence; model-invoked Skills advise
 
-Workflow Skills own ordered phases, phase intent, and required outcomes. Model-invoked Skills are reusable methods that a workflow Skill may use and Project Rules may require, but they do not replace workflow sequencing. This role distinction leaves normal automatic workflow selection and explicit user invocation available; it does not impose an invocation policy. [Description-led workflow selection](change-lifecycle-and-methods.md#description-led-workflow-selection) defines selection and the guide inventory without duplicating workflow applicability here.
+Workflow Skills own ordered phases, phase intent and required outcomes. Supporting Skills remain internal. Under [Skill composition](skill-composition.md) either can explicitly reuse either kind while preserving both sets of conditions. Project Rules can require named methods for particular roles. [Description-led workflow selection](change-lifecycle-and-methods.md#description-led-workflow-selection) defines selection and the guide inventory without duplicating workflow applicability here.
+
+Maintainers check the whole distribution for compatibility. Consuming projects choose when and what to adopt. Preserve justified host handoffs, independent roles, retry limits and authorization checks. Correct only conflicting instructions, obsolete restrictions and missing required declarations. For example, a mandatory initial issue assessment remains required when feature preparation moves to its own Workflow. Keep genuine suggestions optional. No mandatory Skill template or static dependency checker accompanies this change.
 
 <a id="superseded-pending-candidate-bundle-materialization"></a>
 
@@ -168,7 +170,7 @@ Realizes: [Workflow-Skill sequencing](#workflow-skill-sequencing).
 
 The reconstruction workflow applies the active `core.knowledge-space-partition` Rule to shared terminology and implementation evidence, using the classification design in [Policy-guided partitioning without a semantic CLI validator](knowledge-architecture.md#policy-guided-partitioning-without-a-semantic-cli-validator). Its evidence analysis must distinguish support for a stakeholder term, support for its domain meaning and intended behavior, and evidence of technical realization; these are not interchangeable. Established implementation-origin vocabulary can be retained without accepting the surrounding state machine as business intent. Unsupported meanings or obligations retain the existing Inferred or Unknown treatment and required owner review. The reconstruction Skill guides the executing host to inventory the active Schema and applicable Templates, map equivalent existing content regardless of its current heading or location, distinguish representation differences from genuine knowledge gaps, and search relevant repository and owner-provided evidence for those gaps. Search completion is bounded by the requested subjects and sufficient evidence, rather than requiring an exhaustive repository scan; optional or nonapplicable Template sections are not missing obligations. A required structural section can be empty when no applicable knowledge exists; Template headings alone do not establish missing semantics.
 
-The host completes independent reconstruction within the requested scope and collects questions with evidence, alternatives and effects, affected subjects, and blocked dependencies. It neither assumes unanswered decisions nor extends dependent reasoning, edits, or next-level questions; unresolved scope or authority that blocks all progress makes the current questions due immediately. Supported inference is evidence-linked and remains Inferred; unsupported content remains Unknown. Reconstruction supplies a non-mutating proposed normal-knowledge delta and question/dependency handoff. The caller routes it to reconciliation rather than nesting workflows or asking the same unanswered questions again; reconciliation preserves the pending questions and independent work. These decisions implement [Incremental brownfield reconstruction](../problem/knowledge-reconstruction-and-learning.md#incremental-brownfield-reconstruction) and align with [Git-backed candidate knowledge and independent reconciliation](change-lifecycle-and-methods.md#git-backed-candidate-knowledge-and-independent-reconciliation). The partition Rule and reconstruction Skill carry this guidance; their presence does not by itself demonstrate a successful agent-run reconstruction scenario.
+The host completes independent reconstruction within the requested scope and collects questions with evidence, alternatives and effects, affected subjects, and blocked dependencies. It neither assumes unanswered decisions nor extends dependent reasoning, edits, or next-level questions; unresolved scope or authority that blocks all progress makes the current questions due immediately. Supported inference is evidence-linked and remains Inferred; unsupported content remains Unknown. Reconstruction supplies a non-mutating proposed normal-knowledge delta and question/dependency handoff. The caller routes it to independent reconciliation without giving reconstruction authority to write or accept its proposal or restarting unanswered questions; reconciliation preserves the pending questions and independent work. These decisions implement [Incremental brownfield reconstruction](../problem/knowledge-reconstruction-and-learning.md#incremental-brownfield-reconstruction) and align with [Git-backed candidate knowledge and independent reconciliation](change-lifecycle-and-methods.md#git-backed-candidate-knowledge-and-independent-reconciliation). The partition Rule and reconstruction Skill carry this guidance; their presence does not by itself demonstrate a successful agent-run reconstruction scenario.
 
 Relationships:
 
@@ -236,7 +238,24 @@ Scope:
 
 Expected evidence:
 
-- The package exposes the candidate artifacts and Skills, including user-invoked workflow interfaces and model-invoked methods, for initialization and update comparison.
+- The package exposes the candidate artifacts and Skills, including public Workflow interfaces and model-invoked methods, for initialization and update comparison.
+
+<a id="composition-across-the-distribution"></a>
+
+### Composition across the distribution
+
+Verifies:
+
+- [Only applicable declarations enable reuse](../problem/skill-composition.md#only-applicable-declarations-enable-reuse)
+
+Scope:
+
+- Semantic inspection of the combined candidate after both composition scenarios, the [committee scenarios](committee-review.md#two-caller-scenarios) and the [integrated issue delivery](issue-orchestration.md) candidate are available.
+
+Expected evidence:
+
+- A versioned inventory covers all Workflow, Supporting and nested Skills, including additions, moves and later changes through the final revision. Each entry records why it stays, changes or remains unresolved, with affected callers, Guide, README and applicable Rule declarations checked together. Missing inputs or unchecked changes remain gaps.
+- Preparation, decomposition, impact analysis, propagation, committee review and orchestration preserve required methods and independence. Package and link checks alone cannot establish runtime behavior.
 
 <a id="brownfield-reconstruction-preserves-confidence"></a>
 

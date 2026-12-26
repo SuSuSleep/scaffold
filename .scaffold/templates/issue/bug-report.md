@@ -24,7 +24,7 @@ what happened just before it and any available evidence. -->
 
 ## Expected result
 
-[What should have happened instead? If known, link the documented behavior or identify a version where it worked.]
+[What should have happened instead? If known, identify the documented behavior or identify a version where it worked.]
 
 ## How to confirm the fix
 
@@ -40,3 +40,7 @@ I see a quantity error and the charge history stays empty. -->
 - **Frequency** — [How often does it happen? Which conditions make it more or less likely?]
 - **Evidence** — [Redacted logs, screenshot, minimal sample, timestamp with time zone or related issue.]
 - **Workaround** — [What helps, and what remains affected?]
+
+## References (optional)
+
+[Link the expected behavior, related issues or supporting evidence.]

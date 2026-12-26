@@ -1,6 +1,8 @@
 # GitLab Coordination
 
-Use the selected GitLab host and full project identity, retaining every subgroup segment. The [GitLab retrieval reference](../../fetch-issues/references/gitlab.md) supplies reads, pagination, project-local issue IIDs, and lifecycle versus configured workflow meaning. Retrieval remains read-only; the orchestration task supplies authority for scoped writes.
+Use the selected GitLab host and full project identity, retaining every subgroup segment. Use the declared read-only `fetch-issues` path for issue queries. Check returned type, native identity, filters and pagination before selection. Verify claim and write authority separately.
+
+Use reciprocal Work Items and Parent links on ordinary issues by default. Linked Items alone cannot establish direction. Verify any project-specific hierarchy on the actual deployment before using it.
 
 ## Queue and Ownership
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prepare Feature Development"
+  short_description: "Check feature scope, accepted design and available baseline"
+  default_prompt: "Use $prepare-feature-development to establish the accepted basis, dependencies and verification boundaries for this feature. Return readiness and blockers without starting implementation."
