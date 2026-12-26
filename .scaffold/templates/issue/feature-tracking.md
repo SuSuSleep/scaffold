@@ -1,4 +1,4 @@
-<!-- Title the feature by user outcome. Keep this body current. Replace prompts, remove instructions and omit empty sections. Use verified links or plain work codes. -->
+<!-- Title a new root by user outcome. When converting a child, retain its title and Parent section. Keep this body current. Replace prompts, remove instructions and omit empty sections. Use verified links or plain work codes. -->
 
 ## Goal and scope
 

@@ -48,6 +48,8 @@ Explain when one issue suffices and when independently acceptable outcomes warra
 
 Represent a confirmed plan as one parent and its direct children. Preserve the identity and history of an existing issue converted to a parent. Make membership traceable in both directions and distinguish it from prerequisites and supporting sources. Report which relationships were actually established. Preserve conflicting evidence for human resolution and protect existing assignments from implicit changes.
 
+Make ancestry visible in each new child title. Start with the issue numbers from the root through the direct parent joined by hyphens, a period and a stable sibling number, then a space and the descriptive title. Number siblings from one in confirmed order. Preserve existing titles and membership when a child becomes the parent of a separately confirmed plan.
+
 Related-to: [Issue Retrieval](issue-retrieval.md) and [Issue-Driven Change Delivery](issue-orchestration.md).
 
 ## Acceptance Criteria
@@ -216,6 +218,26 @@ When:
 Then:
 
 - The original number and history remain available. Both children lead back to the parent, which lists only those children. GitHub also shows native sub-issues. GitLab uses ordinary issues. A prerequisite for one child stays separate from membership and the comment. No work enters a queue.
+
+<a id="child-titles-show-ancestry-across-plans"></a>
+
+### Child titles show ancestry across plans
+
+For:
+
+- [Keep issue membership distinct from dependencies and references](#keep-issue-membership-distinct-from-dependencies-and-references)
+
+Given:
+
+- root issue 37 has two new children in confirmed order and the first receives issue number 38.
+
+When:
+
+- the maintainer closes the second child, adds another under 37 and authorizes a separate plan under 38.
+
+Then:
+
+- The original titles retain `37.1 ` and `37.2 `. The next sibling starts with `37.3 ` and the first child of 38 starts with `37-38.1 `. Each prefix precedes the descriptive title. Issue 38 still points to 37 and only 38 lists the new descendant as a direct child.
 
 <a id="unavailable-or-conflicting-relationships-remain-explicit"></a>
 

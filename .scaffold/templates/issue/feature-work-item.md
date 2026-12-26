@@ -1,4 +1,4 @@
-<!-- Title this issue by its own deliverable. Explain enough to begin without reading every other issue. Replace prompts, remove instructions and omit empty sections. -->
+<!-- For a new child, put the ancestry prefix and a space before its own deliverable, following create-issue. Explain enough to begin without reading every other issue. Replace prompts, remove instructions and omit empty sections. -->
 
 ## Parent
 

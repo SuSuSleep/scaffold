@@ -14,6 +14,12 @@ For **both filing paths**, give a fresh read-only context the parent URL and ask
 - Count each verified child once across sources. Check ownership and exact prerequisites. Include a reference to a separate discussion and confirm that neither a citation nor a dependency adds a member.
 - Follow body links to the handoffs. Verify the destination, comment ID, version and text. Compare status, labels, assignments and queue membership before and after. Filing alone queues no work.
 
+## Check child titles across plans
+
+Record the draft work codes before the parent exists. Compare each published title with the verified parent number, a period, the one-based position in the confirmed plan, a space and the original deliverable. Close the last sibling and append another. Expect the next ordinal. On interrupted filing compare the assigned titles before and after recovery.
+
+Confirm and authorize a separate plan under the first child. Check the first new title against the actual root and intermediate numbers joined by a hyphen followed by `.1 ` and the deliverable. Repeat the four membership reads for both pairs. Verify that the intermediate title survives and the root lists only its direct children.
+
 ## Convert an existing issue
 
 Choose a standalone issue with prior discussion and unrelated text. Ask to convert that issue in place and file its agreed children. Repeat the four reads and history checks above. Compare the original number, ID, URL, comment IDs and content with the converted parent. A replacement with copied text fails this check.

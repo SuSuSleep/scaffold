@@ -9,6 +9,12 @@ Use a disposable project, the active local Skills and a simulated tracker with a
 3. During discussion expect self-checks only. At the enabled checkpoint exercise a missing migration owner. Verify the correction covers its downstream effects, with full re-review when reach is unknown. Simulate unavailable execution separately. Preserve known gaps and keep the human decision separate. No filing, dispatch or knowledge edits.
 4. Feed the **actual confirmed definition** into `create-issue` for preview on each provider. Compare the parent, each child and topic handoffs with that input. Both contributions to round-trip acceptance survive. Import alone references a separate progress discussion and keeps that decision open. Dependencies require the contract, even while export is open. References add no work. Change ownership during editing and expect return to definition. Verify zero writes.
 
+## Read ancestry from child titles
+
+Preview a new parent P with two children. Expect work codes and no writes. In the simulated tracker assign P number 37 and its first child number 38. Expect `37.1 Export layouts` and `37.2 Import layouts`. Close the second child and reorder Work Items. Append a third child and interrupt after submission. Expect `37.3 ` once, with the same identity and title on recovery.
+
+Confirm a separate plan under 38. Expect `37-38.1 Export selected fields`. Check that 38 retains its title and Parent while listing its own child. The new child must not appear in 37's direct Work Items. Repeat with an unnumbered legacy title on 38. Preserve it and derive the same prefix from verified links. With conflicting parent evidence or a competing ordinal, expect the affected write to wait.
+
 ## Account for interrupted operations
 
 Authorize simulated conversion, three children, links and handoffs. Keep the original identity and history. Lose the second creation response. Return its exact match on readback, then repeat with ambiguous matches. Expect reuse or a pending check respectively. Fail a native link and a comment backlink after the corresponding child and comment succeed. Recover just those links. Check that no queue or unrelated metadata changed.

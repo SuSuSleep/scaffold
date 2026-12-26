@@ -75,6 +75,10 @@ The agent removes empty sections, sensitive details and template examples, check
 
 ### Two-level issue relationships
 
+Each plan covers two levels. When a child heads another confirmed plan, keep its title and Parent link alongside its own Work Items. Verify the ancestor chain from membership evidence, using each project's issue number or IID. Titles help readers scan lists but cannot establish identity or membership. Use work codes for unknown numbers in drafts. Hold affected filings if ancestry is incomplete, cyclic, conflicting or unsafe to disclose.
+
+For each direct parent, assign new sibling numbers in confirmed order starting one above the largest assigned ordinal, including closed siblings and pending assignments, or at one if none exist. Retain the mapping to work codes across retries. Recheck for collisions before writing and verify the full title on readback. Resolve conflicting assignments before continuing. Leave existing titles unchanged.
+
 Check host, full project path, native identity, type, existing membership, visibility and authorized operations before writing. Create or convert the parent in place, preserving any existing number and history. Match authorized children against the confirmed plan and drafts. Preserve both body links for portability. Keep pending targets as plain work codes. Replace offline references before publication with verified, shareable issue and comment URLs, using full URLs across projects. Avoid examples that could resolve as real issue numbers. Keep decision, contract and implementation prerequisites in Markdown. Mirror only accurately expressible blocking relationships natively.
 
 - GitHub defaults to an Issue with native Sub-issues and reciprocal body links.
@@ -235,6 +239,22 @@ Scope:
 Expected evidence:
 
 - The same plan yields the same child identities within each readback, both body directions and intact history. GitHub also confirms native membership from both ends. GitLab needs no additional relation. No reference target becomes a child.
+
+<a id="child-title-readback"></a>
+
+### Child title readback
+
+Verifies:
+
+- [Child titles show ancestry across plans](../problem/issue-creation.md#child-titles-show-ancestry-across-plans)
+
+Scope:
+
+- Agent drafts and authorized tracker readback across successive plans, including a closed sibling and an interrupted submission.
+
+Expected evidence:
+
+- Draft work codes resolve to verified ancestor numbers before filing. Returned titles match the ancestor chain and stable sibling assignments. Recovery preserves each title and issue identity. The intermediate issue retains both relationship directions.
 
 <a id="membership-exceptions"></a>
 
