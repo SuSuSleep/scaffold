@@ -16,7 +16,9 @@ Bring the implementation into compliance with an accepted change while preservin
 - For existing-baseline work, retain the accepted source locators and Git baseline, task-specific evidence, selected scope, knowledge-impact disposition, and verification boundaries. A repair supplies diagnostic evidence; a specified feature supplies scenario, collaboration and design evidence. Reusing existing acceptance does not accept new intent; code, tests, issue labels, and confidence are not substitutes for accepted sources. A goal or requirement alone is insufficient when material design remains undecided. Do not manufacture a nominal knowledge delta to satisfy this entry condition.
 - New or disputed expectations, material design changes, and important new durable reasoning require independent reconciliation before dependent implementation. If the existing basis does not actually cover the scope, return that discrepancy to the host instead of assuming acceptance.
 
-These conditions apply to standalone entry, declared reuse and separate host handoffs. Preserve the task brief and return actual changes, revision, checks, limits and discoveries to the caller for assessment against the original task.
+These conditions apply to standalone entry, declared reuse and host handoffs. When called by a feature or repair Worker, stay in that Worker's session and workspace. Return the evidence to the calling phase for task judgment and any formal reporting in the same session. Do not start an implementation subagent or publish an acceptance report from this method.
+
+Standalone technical work returns through the original channel, even with an issue link. Keep the tested revision, originals, limits, progress and responsible owner there. Resume from that handoff and workspace after interruption. Recheck counterevidence there without creating an issue or requiring platform readback.
 
 ## Phases
 
@@ -90,11 +92,13 @@ Make the accepted change while preserving applicable constraints.
 
 The implementation satisfies the accepted change, applicable constraints are preserved, and required durable knowledge is kept current.
 
-Follow the resolved method policy. When TDD applies, read and apply `implement-with-tdd` before modifying affected production code: observe the intended failing unit and integration checks, implement the passing change, and refactor with passing checks. Missing test prerequisites remain explicit rather than authorizing a silent switch to tests after implementation.
+Before editing, map accepted criteria, interactions, failure handling and regressions to cases. Fill missing cases first. Return ambiguous expectations for decision. Follow the resolved method policy. When TDD applies, read and apply `implement-with-tdd` before modifying affected production code: observe the intended failing unit and integration checks, implement the passing change, and refactor with passing checks. Missing test prerequisites remain explicit rather than authorizing a silent switch to tests after implementation.
 
 Affected failure paths follow the established handling responsibilities and caller-visible expectations, including any applicable retry, recovery, or partial-completion behavior. Discoveries that materially change accepted expectations return through reconciliation before dependent handling is implemented.
 
 Use `lint-code` in its repair stage for affected code with resolved selections. Inspect automatic fixes, repair remaining lint diagnostics within scope, and preserve accepted behavior without weakening the selected rules. Reassess languages and selections when implementation adds files or crosses package boundaries.
+
+Self-check the intended changes after repairs. When checks pass, commit within authority and compare actual contents with the workspace, including hooks and generated files. Verify an existing new commit directly without creating an empty one. Without a commit return the base, differences, incomplete work and unverified scope. Do not claim PASS.
 
 #### Relevant Knowledge
 
@@ -120,7 +124,9 @@ Demonstrate that the completed change satisfies its accepted expectations withou
 
 #### Required Outcome
 
-Proportionate verification is complete and any remaining limits or risks are known.
+Apply `verify-change` to the actual commit. Bind observations to repository, full SHA, requirements and decisions, technical owner, item results, original evidence and limits. Require passing unit and integration tests and applicable regression, lint and task checks for PASS. Reverify every changed target, including documentation-only changes. Keep later requests for the next task.
+
+Correct recoverable failures here, self-check, commit and verify again. Return FAIL for repeated failure without progress or BLOCKED for missing prerequisites. Return limits and discoveries to the caller for assessment against the original task.
 
 Material outcomes identified during impact analysis are matched to verification evidence or explicit coverage limits. Verification checks error propagation and translation, downstream execution, and side effects as applicable; success-path evidence alone does not demonstrate failure handling.
 
@@ -139,10 +145,7 @@ Use `lint-code` in its verify stage for final non-mutating checks of all affecte
 #### Required Skills
 
 - `lint-code` for non-mutating verification of affected code.
-
-#### Suggested Skills
-
-- verify-change
+- `verify-change` for the technical checks on the actual commit.
 
 ### Phase — Reconcile Knowledge
 

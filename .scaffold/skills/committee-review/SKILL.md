@@ -26,6 +26,8 @@ Read [Codex execution](references/codex.md) for seat policy, isolation and failu
 | New focus or localized semantic change | Run a partial committee with all three on affected work and dependents. Retain unaffected evidence. |
 | First review, broad change, unreliable baseline or unclear impact | Run a full committee. |
 
+Honor stricter checkpoint requirements. For parent integration, a different feature integration commit requires all three seats to examine the new target and differences, including documentation-only edits. Keep previous votes tied to their reviewed commit.
+
 When reusing prior evidence, identify the original review and what it covers. Keep valid replies even when a necessary question remains open. Carry the gap forward and reassess just the affected questions when evidence arrives. Expand coverage on reviewer evidence that the scope is insufficient. Include individual correction checks even when a broader review is needed.
 
 ## Run independent review

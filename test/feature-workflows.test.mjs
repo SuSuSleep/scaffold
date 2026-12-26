@@ -9,7 +9,7 @@ import { diffProject, initProject, inspectProject } from '../src/project.js';
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
 const { version } = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
 const publicEntries = ['prepare-feature-development', 'propagate-issue-change'];
-const methods = ['committee-review', 'decompose-issue', 'analyze-issue-impact'];
+const methods = ['committee-review', 'decompose-issue', 'analyze-issue-impact', 'report-acceptance-results'];
 const hosts = ['.agents', '.claude'];
 const pilot = path.join(packageRoot, 'test/fixtures/composition');
 const templates = [
@@ -138,7 +138,51 @@ function checkBodyEdits(root) {
   assert.match(body, /uncertain/i);
 }
 
+function checkWorkerRoles(root) {
+  for (const [caller, expected] of [
+    ['implement-change', ['implement-with-tdd', 'verify-change']],
+    ['develop-feature', ['implement-change', 'verify-change', 'report-acceptance-results']],
+    ['fix-bug', ['implement-change', 'verify-change', 'report-acceptance-results']],
+    ['orchestrate-issues', ['develop-feature', 'fix-bug', 'verify-change', 'report-acceptance-results', 'committee-review']],
+  ]) {
+    const skill = read(root, 'skills/' + caller + '/SKILL.md');
+    const required = skill.split(/^#{3,4} Required Skills$/m).slice(1)
+      .map(section => section.split(/^#/m)[0]).join('\n');
+    const calls = [...required.matchAll(/^- `([\w-]+)`/gm)].map(match => match[1]);
+    for (const name of expected) {
+      assert.ok(calls.includes(name), caller + ' must declare ' + name);
+    }
+    if (caller === 'implement-change') {
+      assert.ok(!calls.includes('report-acceptance-results'));
+    } else {
+      const reporting = required.split('\n').find(line => line.startsWith('- `report-acceptance-results`'));
+      const owner = caller === 'orchestrate-issues' ? /same integration Worker/ : /same Worker session/;
+      assert.match(reporting, owner, caller + ' must keep reporting with the verifying Worker');
+    }
+    if (caller === 'orchestrate-issues') {
+      assert.ok(!calls.includes('implement-change'));
+    }
+  }
+}
+
+function checkReporting(root) {
+  const reporter = 'report-acceptance-results';
+  const contract = 'skills/' + reporter + '/references/contract.md';
+  for (const caller of [reporter, 'develop-feature', 'fix-bug', 'orchestrate-issues']) {
+    const file = 'skills/' + caller + '/SKILL.md';
+    const link = read(root, file).match(/\]\(([^)]+contract\.md)\)/);
+    assert.ok(link, caller + ' must link to the shared reporting contract');
+    assert.equal(path.posix.join(path.posix.dirname(file), link[1]), contract);
+  }
+  const shipped = read(root, contract);
+  assert.ok(shipped.trim().length > 0);
+  assert.equal(shipped, read(packageRoot, contract));
+  discovery(root, ['implement-change'], [reporter]);
+}
+
 for (const [scope, check] of [
+  ['worker role declarations', checkWorkerRoles],
+  ['shared reporting contract', checkReporting],
   ['shared issue body edits', checkBodyEdits],
   ['optional preparation methods', checkPreparation],
 ]) {

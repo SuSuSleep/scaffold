@@ -47,7 +47,7 @@ Describe purpose, applicability, method, required results and blocking gaps in o
 
 At each phase compare the available evidence with the scope, source, actual changes, dependent assumptions, human decisions and current outcome. Investigate missing facts within authority. Reuse justified results and revisit invalidated work from its earliest dependency. Revision equality alone cannot establish currency. Tests must cover actual changes, live ownership needs current evidence and a new candidate requires a fresh writer and distinct fresh read-only reviewer in every [reconciliation iteration](change-lifecycle-and-methods.md#git-backed-candidate-knowledge-and-independent-reconciliation). Only reconciliation accepts a clean candidate.
 
-Ordinary self-verification needs no separate report or reviewer. The outer Workflow checks the original acceptance conditions after return. [Committee review](committee-review.md) applies only at declared points. Missing required Skill guidance blocks the dependent step. Once loaded, the committee method governs its own execution limitations.
+Ordinary self-verification needs no separate report or reviewer. [Task-specific implementation](task-specific-change-workflows.md#accepted-baselines-and-new-knowledge-follow-distinct-paths) requires direct reuse in the same Worker session. [Formal reporting of technical results](task-specific-change-workflows.md#direct-reporting-on-the-originating-issue) runs directly in the technical Worker's session under the outer caller's declaration. A changed delivery commit invalidates verification and reporting for that target even when preparation remains reusable. The outer Workflow checks the original acceptance conditions after return. [Committee review](committee-review.md) applies only at declared points. Missing required Skill guidance blocks the dependent step. Once loaded, the committee method governs its own execution limitations.
 
 For example, [issue orchestration](issue-orchestration.md) requires [issue retrieval](issue-retrieval.md) when it needs candidate data. It passes the target, filters, ordering, bound and required fields. The query checks current coverage and returns verified identities and limitations. The caller retains eligibility, ownership, dispatch and publishing decisions. For a read-only request return a draft if that fulfills the request, or report the missing write authority.
 
@@ -141,7 +141,7 @@ Scope:
 
 Expected evidence:
 
-- A missing issue alone is fetched when permitted. An unrelated revision preserves results, a changed decision at the same revision invalidates dependent work and remaining outer gaps stay visible.
+- A missing issue alone is fetched when permitted. A revision outside the delivery target preserves unaffected results, a changed decision at the same revision invalidates dependent work and remaining outer gaps stay visible.
 
 <a id="scoped-rule-and-operator"></a>
 

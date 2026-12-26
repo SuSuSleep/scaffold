@@ -1,6 +1,6 @@
 ---
 name: fix-bug
-description: Investigate and correct a reported deviation from intended software behavior through reproduction, causal diagnosis, repair decisions, implementation handoff, and regression verification. Use for defect reports; requests for new or changed behavior belong to develop-feature.
+description: Investigate and correct a reported deviation from intended software behavior through reproduction, causal diagnosis, repair decisions, implementation, and regression verification. Use for defect reports; requests for new or changed behavior belong to develop-feature.
 ---
 
 # Fix Bug
@@ -15,7 +15,7 @@ Start with an issue or direct report and the authorized investigation/change sco
 
 Retain a lightweight task brief throughout the work. Diagnostic history belongs in task evidence unless it meets the active knowledge-update threshold. Investigation does not authorize production experiments, destructive data changes, unrelated cleanup, publication, or tracker writes beyond the caller's scope.
 
-This workflow owns the defect-specific preparation and final assessment. Knowledge reconciliation and generic implementation are separate host-selected tasks at the stated handoff points. Carry the brief through each handoff and resume this workflow with the returned evidence to assess the original defect.
+For formal issue work, read the entire [reporting contract](../report-acceptance-results/references/contract.md) before starting, including recovery and cross-issue handling. Retain the original assignment, criteria, decisions, scope, permissions, evidence and return point throughout this session. Keep new requirements for the next round. Knowledge reconciliation remains independent.
 
 ## Phase — Assess the Defect Definition
 
@@ -71,11 +71,16 @@ The behavior/design basis is accepted, the authorized repair scope is justified,
 
 ### Inputs
 
-The implementation-ready brief and accepted basis, followed by the implementation host task's returned changes and evidence.
+The implementation-ready brief and accepted basis.
+
+### Required Skills
+
+- `implement-change` in this Worker session and workspace. Do not launch another implementation agent or host task.
+- `verify-change` for the actual repair commit, original trigger and regression boundaries.
 
 ### Method
 
-- Hand the accepted scope to the host for a separate `implement-change` task. Carry the diagnosis, recovery observations and affected boundaries into that task. It designs and runs the tests, applies `implement-with-tdd` when required and owns lint, impact and knowledge consistency.
+- Map the diagnosis, recovery observations and affected boundaries to cases. Fill gaps before editing. Apply `implement-change` to the accepted scope, self-check, commit within authority and verify the actual commit. Resume this Workflow for the repair judgment.
 - On return, inspect the actual changes and revision. Check that the repair addresses the supported mechanism instead of hiding an error or changing the expectation merely to pass a test.
 - Verify the original trigger and the selected controls/adjacent cases. Inspect actual unit and integration results, failing-before/passing-after evidence where required, and the affected error/retry/state outcomes. Test names or a worker's success claim are not evidence of the observed defect's correction.
 - If the original failure persists or new evidence contradicts the diagnosis, return to the affected investigation/decision phase with the new observations. Bound correction attempts. Route discoveries changing durable meaning through the host's reconciliation task before dependent work.
@@ -88,11 +93,11 @@ A repair assessment tied to the tested contents/revision, with original-failure 
 
 Call the defect corrected only when evidence demonstrates the intended behavior under the relevant conditions and required regression/interaction checks pass. Missing environments, unreproduced target behavior, or partial checks remain explicit incomplete evidence.
 
-### Suggested Skill
-
-- verify-change
-
 ## Phase — Return the Resolution and Handoff
+
+### Required Skills
+
+- `report-acceptance-results` for formal issue reporting only. Apply it directly in this same Worker session after technical assessment, including reassessment and rechecks. Do not delegate reporting or readback. Recover the existing assignment after interruption.
 
 ### Inputs
 
@@ -102,7 +107,9 @@ The task brief, final assessment, accepted knowledge references, and completed e
 
 - Report the symptom, expectation, supported cause, repair rationale, affected scope, actual verification, revision, and remaining risks/questions. Distinguish corrected, partially verified, blocked investigation, and reclassified work.
 - Keep temporary evidence available for recovery and retain only justified durable knowledge under the accepted outcome. Reusable prevention beyond this repair may warrant a separate finding-learning task; do not force one for every bug.
-- Return results to the caller or orchestrating host. Commit/push, PR/MR, issue updates, deployment, and closure follow the caller's actual authorization and assigned publication owner; this Skill does not grant them automatically.
+- Publish the assignment, tested commit, item results, judgment, shareable evidence and limits on the source issue, including terminal failure or blockage. Complete the issue report and readback before PR/MR submission or reassessment. Return the tested SHA, judgment, confirmed comment ID and link, and any gaps with owner and next action. Keep detailed results on the issue. Hold delivery if evidence or readback is missing. Reverify and report every changed target.
+
+For standalone work return evidence through the original channel. A reference issue alone creates no reporting task. Keep delivery and closure within the caller's actual authority.
 
 ### Output and Completion Gate
 

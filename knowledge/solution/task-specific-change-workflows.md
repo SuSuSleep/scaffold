@@ -34,21 +34,31 @@ Establish user scenarios, acceptance conditions and non-goals. Identify relevant
 
 Realizes: [Task-specific change execution](#task-specific-change-execution).
 
-Keep the task brief, evidence, decisions, accepted basis, pending questions, implementation scope, and final verification connected across [declared Skill composition](skill-composition.md) and separate host-selected tasks. Reassess new discoveries, return to the affected task phase, and distinguish prepared work from verified completion.
+Keep the task brief, evidence, decisions, accepted basis, pending questions, implementation scope, and final verification connected across [declared Skill composition](skill-composition.md) and required independent tasks. Reassess new discoveries, return to the affected task phase, and distinguish prepared work from verified completion.
+
+<a id="report-the-assigned-result"></a>
+
+##### Report the assigned result
+
+Realizes: [Task-specific change execution](#task-specific-change-execution) and [Issue-driven change preparation](issue-orchestration.md#issue-driven-change-preparation).
+
+Collect designated evidence, flag discrepancies and confirm the published account on the originating issue. Preserve the technical owner's judgment and trace the assignment through interruption and correction.
 
 #### Components and Boundaries
 
-- **Existing agent host** owns all three responsibilities. It chooses experiments, interprets evidence, selects approaches, and decides whether a task may progress; a Skill is guidance rather than an executing runtime.
+- **Existing agent host** assigns diagnosis, design and technical follow-through to the task Worker. The Worker chooses experiments, interprets evidence, selects approaches and decides whether the task may progress. Skills provide guidance.
 - **Project-local `fix-bug`, `prepare-feature-development` and `develop-feature` Skills** provide distinct public entry points and concrete per-phase inputs, methods, outputs and proceed/return conditions. Their discovery metadata uses the existing workflow integration.
-- **Existing lifecycle workflows** retain their public entry points and acceptance responsibilities. The agent can use declared direct dependencies under the active local guidance or preserve an applicable existing host handoff. Either route must return evidence to the original task. A reference to a standard grants no Skill invocation.
+- **Existing lifecycle workflows** retain their public entry points and acceptance responsibilities. The Worker uses direct declarations for implementation. Independent reconciliation retains its separate handoffs. Both return evidence to the original task. A reference to a standard grants no Skill invocation.
 - **Existing model-invoked methods**, including context collection, change-impact analysis, TDD, lint and verification, support applicable phases. The agent uses diagnostic evidence to establish causes and traces the effects of proposed solutions separately.
-- **Git, test tools and other available exact tools** perform operations and expose evidence. Their successful execution does not by itself prove causal diagnosis, semantic acceptance, sufficient coverage, or authorized publication.
+- **The same technical Worker** follows the internal `report-acceptance-results` Skill to [report the assigned result](#report-the-assigned-result). Its shared `references/contract.md` guides formal assignment, technical return, reporting, delivery and recovery. Each workspace participating in formal reporting needs the complete contract. The reference supplies neither authority nor Skill declarations.
+- **Git, tracker, test tools and other available exact tools** perform operations and expose evidence. Their successful execution does not by itself prove causal diagnosis, semantic acceptance, sufficient coverage, or authorized publication.
 
 ## Satisfies
 
 - [Task-specific change execution](#task-specific-change-execution) satisfies [Assess what the report supports](../problem/task-specific-change-workflows.md#assess-what-the-report-supports).
 - [Task-specific change execution](#task-specific-change-execution) satisfies [Establish evidence for defect repair](../problem/task-specific-change-workflows.md#establish-evidence-for-defect-repair), [Establish feature behavior and existing-function interactions](../problem/task-specific-change-workflows.md#establish-feature-behavior-and-existing-function-interactions), [Base change decisions on supported accepted intent](../problem/task-specific-change-workflows.md#base-change-decisions-on-supported-accepted-intent), and [Complete and verify the specific task](../problem/task-specific-change-workflows.md#complete-and-verify-the-specific-task).
 - [Task-specific change execution](#task-specific-change-execution) satisfies [Provide a reusable feature preparation result](../problem/task-specific-change-workflows.md#provide-a-reusable-feature-preparation-result).
+- [Task-specific change execution](#task-specific-change-execution) satisfies [Return results within the original assignment](../problem/task-specific-change-workflows.md#return-results-within-the-original-assignment).
 
 ## Design and Decisions
 
@@ -66,7 +76,7 @@ Each task phase states the inputs it requires, the investigation or analysis to 
 
 `fix-bug` and `prepare-feature-development` each require the internal, read-only `assess-issue` Skill and the [shared issue definition standards](issue-creation.md#shared-issue-definition-standards). The agent compares reported symptoms or desired outcomes with project evidence, keeping reporter claims, accepted intent, observations and access limits distinct. It checks prior findings against the current revision and scope, then addresses only gaps or invalidated conclusions.
 
-For each distinct part of a request the agent records the sources, classification and rationale in the task brief. It identifies the next preparation step (Ready), a bounded investigation with dependent work held (Investigate), or the prerequisite blocking progress (Blocked). It preserves unresolved questions and returns mixed, unclear or mismatched work to the host with the same evidence. The host owns workflow selection. For orchestrated tasks the coordinator retains responsibility for authorized issue reports and recovery under [Resume authorized work when prerequisites are met](../problem/issue-orchestration.md#resume-authorized-work-when-prerequisites-are-met).
+For each distinct part of a request the agent records the sources, classification and rationale in the task brief. It identifies the next preparation step (Ready), a bounded investigation with dependent work held (Investigate), or the prerequisite blocking progress (Blocked). It preserves unresolved questions and returns mixed, unclear or mismatched work to the host with the same evidence. The host owns workflow selection. For orchestrated tasks the Coordinator tracks report ownership and recovery under [Resume authorized work when prerequisites are met](../problem/issue-orchestration.md#resume-authorized-work-when-prerequisites-are-met).
 
 <a id="defect-evidence-must-support-the-repair-decision"></a>
 
@@ -110,17 +120,41 @@ Before choosing a lifecycle handoff, the host checks whether accepted behavior a
 
 New features ordinarily introduce a semantic delta. When new or disputed behavior, a material design choice/change, or important new durable reasoning remains, resolve material choices with the human and submit the defined delta for authorized independent reconciliation before dependent implementation. Each reconciliation round requires a fresh writer and a distinct fresh read-only reviewer. Neither the preparing agent, prior review nor Committee Review replaces this process. When the accepted basis fully covers the work and no such delta remains, hand off the checked baseline directly for implementation without a nominal reconciliation pass.
 
-`develop-feature` declares `prepare-feature-development`, then `implement-change` for authorized scope with an accepted, accessible basis and satisfied prerequisites, then `verify-change` for the actual revision. Reuse applicable evidence from implementation. The outer workflow checks each feature criterion and preserved interaction itself.
-
-An existing permitted host handoff carries the same brief and return obligations. Projects that have not adopted the new route retain their local guidance and customizations. The task workflow resumes with accepted sources and actual outcomes, revisiting the earliest diagnosis or design decision invalidated by a finding. Independent `implement-change` entry supports newly accepted changes and existing accepted behavior and design for specified features or restoration. An issue or test alone cannot establish acceptance.
+`develop-feature` directly requires `prepare-feature-development`. After preparation or diagnosis, both `develop-feature` and `fix-bug` directly require `implement-change` for authorized scope with an accepted, accessible basis and satisfied prerequisites. The original Worker follows it in the same session and workspace without starting another implementation agent or host task. It returns to the outer Workflow and uses its declared `verify-change` method to assess task completion. For formal issue work the Worker reports under the outer Workflow’s declaration. Independent [implementation entry](change-lifecycle-and-methods.md#accepted-intent-can-support-bounded-restoration) remains public.
 
 <a id="task-completion-requires-specific-evidence-and-original-authority"></a>
 
 ### Task completion requires specific evidence and original authority
 
-Apply active test-first, lint and verification policy. A defect needs regression evidence tied to the original failure or supported causal condition and relevant existing interactions. A feature needs observable acceptance and affected-function integration evidence, including material failure paths. Missing tools or environments, skipped checks, and later candidate changes remain limits; actual results bind to the revision delivered.
+Before implementation the Worker checks planned cases against each accepted condition, including missing interactions, material failures and regressions. It resolves unclear expectations through the original decision process. Apply local test-first, lint and verification policy. For applicable TDD retain the [unit and integration evidence](change-lifecycle-and-methods.md#default-test-first-implementation) for each increment. Missing prerequisites hold dependent implementation.
 
-A final task return retains changed paths/revision, knowledge basis, diagnosis or design decision, actual checks, remaining limits, and unresolved questions. A changed finding returns to the appropriate task phase or reconciliation before dependent changes. Commit, push, PR/MR, issue writes, merge, release, and deployment follow the original caller's scope; selecting either task Skill does not grant them. Issue orchestration can supply scoped delivery authority while reusing these task workflows.
+After self-checks pass, the Worker commits within authority, checks the actual contents against the workspace including hook and generated changes, then verifies the commit. Require passing unit and integration results and applicable lint, regression and task checks. Reuse evidence from that verification when checking the original defect trigger or supported causal condition and controls, or each feature criterion and preserved interaction. Fix correctable failures in the same session, self-check, commit and verify again. Report FAIL for repeated failure without progress and BLOCKED for unavailable prerequisites. If no commit exists, report the actual state, basis, differences and unverified scope. Only a verified commit can receive PASS.
+
+Return repository, full tested SHA, changed paths, accepted basis, decisions, diagnosis or design, judgment and owner, observations per condition, source artifacts, skipped or unmeasured items and unresolved questions. A discovery invalidating the basis reopens the earliest affected decision. Any changed contents or delivery commit requires normal verification and a new result, even for documentation. Verify an existing replacement commit directly without manufacturing an empty commit. This costs another run but avoids discretionary exemptions. Commit, push, review, issue writes, merge, release and deployment retain the caller's authorization limits.
+
+Standalone technical work, including direct `implement-change`, uses the supplied context and original channel. Preserve limitations, owner and actual progress there and in the workspace across interruption or counterevidence. Recheck disputed results and return the evidence there, repeating self-checks, commit and verification for edits. An issue reference alone triggers no formal assignment, publication or platform readback.
+
+<a id="direct-reporting-on-the-originating-issue"></a>
+
+### Direct reporting on the originating issue
+
+For a formal result each outer Workflow directly declares `report-acceptance-results`. The feature or repair Worker applies it directly in the same session after technical verification, including reassessments and rechecks. This keeps the originals available without a handoff to a reporting agent. For [parent acceptance](issue-orchestration.md#parent-acceptance-uses-integrated-evidence) the integration Worker follows the same sequence. Use the original platform, project and issue, technical owner, scope, publishable sources, permissions and return point.
+
+Identify each report by its source and recoverable unique host assignment or original issue assignment link. A technical round identifies the judgment, owner and scope when one exists. Use the Worker assignment and round together to distinguish reports. One assignment ID suffices when unique to that judgment. Time, SHA, account or session name alone cannot distinguish reports. Only if no recoverable assignment exists may the authorized assigner post and confirm a neutral assignment comment. Resolve uncertain effects before any retry.
+
+The Worker compares the specified list with existing originals for identity, commit, required attachments, figures and transcription. Return gaps and contradictions to the technical phase, withholding unsupported success without changing the verdict. Preserve optional unmeasured values. The reporting step can excerpt, format and redact. It cannot run checks, invoke `verify-change`, capture new evidence, assess test adequacy or interpret thresholds. This avoids a second technical judgment but leaves omitted cases to the Worker. Separately requested technical review belongs with a qualified checker.
+
+For an authorized GitHub source task including reporting, use the existing comment permission default unless restricted. Verify destination and actual authority. Confirm GitLab authority from task and account. Local-only scope, unclear permission or destination, and write prohibitions leave only a safe draft and pending owner. Never probe by writing. Stop on denial. Apply these limits to assignment, supplements, corrections and recovery too.
+
+Publish the assignment, source, round or reason it does not apply, tested target, attributed results, decision references, shareable evidence and limits on the originating issue. A path private to the session cannot substantiate the report for readers. The Worker reads back the actual text and checks author, destination, native ID, link, assignment, round and commit. Return the tested SHA when available, technical judgment, native ID and link, readback status, remaining gaps, owners and next actions. Reporting grants no authority to push, submit reviews, notify other issues, label or close. Immediately escalate possible [cross-issue effects](cross-issue-change-propagation.md#early-discovery-and-read-only-impact-analysis) through the assigner.
+
+<a id="recover-or-correct-an-issue-report"></a>
+
+### Recover or correct an issue report
+
+The assigner checks the original assignment, operator and in-flight effects. Resume the original Worker session first. If the session has ended and cannot resume, use ordinary Worker recovery under the original assignment and round. A replacement session ID does not change the report identity. Never start a reporting-only agent. On interruption, lost response or restored permission the responsible Worker checks required pages, actual text and subsequent corrections. Reuse a match. An ID alone cannot establish delivery. Only confirmed absence with no outstanding write allows a retry. Uncertainty permits reads only. Never substitute a technical handoff for an outstanding formal report.
+
+Append and confirm linked transcription corrections under the same assignment and round, preserving the original. Check any wrong destination and address actual effects within authority. For counterevidence suspend reliance and establish whether publication occurred. If published, the assigner and delivery owner confirm visible limitations, scope and follow-up responsibility on the original issue. The authorized assigner fills and reads back missing details before formal rechecking. The technical owner supplies a new round even at the same SHA. The Worker links the new report to the old record. If confirmed unpublished with no pending write, record the restriction and responsibility in the handoff and use the fresh judgment for first publication, identifying excluded conclusions. The delivery owner restores reliance only for confirmed scope.
 
 ## Verification Items
 
@@ -218,7 +252,7 @@ Verifies:
 
 Scope:
 
-- Declared Skill reuse, separate host-selected lifecycle tasks, task resumption, regression/integration evidence, and final return.
+- Declared Skill reuse, independent reconciliation, task resumption, regression/integration evidence, and final return.
 
 Expected evidence:
 
@@ -299,8 +333,58 @@ Verifies:
 
 Scope:
 
-- Full development using explicit direct reuse and an applicable host handoff, with real implementation and verification results.
+- Full development using explicit direct reuse, with real implementation and verification results.
 
 Expected evidence:
 
-- Both routes return to the original task. The agent compares each accepted scenario with observed results, retains missing checks and reopens the earliest affected decision after a changed interaction. Independent `implement-change` entry remains available with its own gates.
+- The Worker returns to the original task. The agent compares each accepted scenario with observed results, retains missing checks and reopens the earliest affected decision after a changed interaction. Independent `implement-change` entry remains available with its own gates.
+
+<a id="trace-implementation-through-the-tested-commit"></a>
+
+### Trace implementation through the tested commit
+
+Verifies:
+
+- [Handoffs retain task-specific completion evidence](../problem/task-specific-change-workflows.md#handoffs-retain-task-specific-completion-evidence)
+
+Scope:
+
+- Actual host assignments, instruction reads, tool operators, tests and Git history for a feature and a repair.
+
+Expected evidence:
+
+- In each flow the same Worker identifies a missed interaction or caller-visible regression, directly uses `implement-change`, self-checks, commits and verifies actual contents including hook changes. No implementation agent is added. The Worker returns to the original criteria or defect trigger. Corrections repeat the cycle. Terminal failure and missing prerequisites remain attributed and undelivered.
+- For applicable TDD both layers fail for the intended reason before implementation and pass afterward. Setup errors and passing tests added afterward cannot establish that sequence.
+
+<a id="resume-standalone-technical-work"></a>
+
+### Resume standalone technical work
+
+Verifies:
+
+- [Technical results follow the original request](../problem/task-specific-change-workflows.md#technical-results-follow-the-original-request)
+
+Scope:
+
+- Direct repair without an issue and public implementation citing an issue with comment access.
+
+Expected evidence:
+
+- After counterevidence and restart the original handoff and workspace identify progress and responsibility. New checks and any changed commit return there without a reporting assignment, tracker write or search for a nonexistent report.
+
+<a id="trace-the-report-to-its-source"></a>
+
+### Trace the report to its source
+
+Verifies:
+
+- [Formal reports preserve the source judgment](../problem/task-specific-change-workflows.md#formal-reports-preserve-the-source-judgment)
+
+Scope:
+
+- Same-session Worker reporting, original evidence, actual GitHub and GitLab effects, interruptions and corrections.
+
+Expected evidence:
+
+- The Worker preserves screenshots, event sources, unmeasured coverage and limitations. Contradictory totals or misplaced attachments return to the verification phase. The Worker runs no tests and gathers no new technical evidence during reporting. No reporting agent starts. Tool history and native text confirm the sole operator, source issue, assignment and attributed result. Restricted tasks produce no writes.
+- A lost response or uncertain predecessor prevents blind replay. Recovery after a lost response or confirmed transfer preserves the original assignment and round without repeating tests or duplicating the report. Transcription corrections keep the round. Counterevidence suspends reliance and produces a new judgment even on the same commit, with visible restrictions confirmed before rechecking a published result. Identify unobserved host and provider paths.

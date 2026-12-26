@@ -1,6 +1,6 @@
 ---
 name: develop-feature
-description: Develop new or changed software behavior through scenario definition, existing-feature collaboration analysis, design decisions, knowledge acceptance, implementation handoff, and acceptance verification. Use for feature requests; deviations from existing intended behavior belong to fix-bug.
+description: Develop new or changed software behavior through scenario definition, existing-feature collaboration analysis, design decisions, knowledge acceptance, implementation, and acceptance verification. Use for feature requests; deviations from existing intended behavior belong to fix-bug.
 ---
 
 # Develop Feature
@@ -13,7 +13,7 @@ Turn a desired capability into a justified, accepted change that works with exis
 
 Start with an issue or direct request, repository context, available project knowledge, and authorized change scope. Resolve missing details from evidence before asking for decisions.
 
-Retain the original task, authority, scope, revision, evidence and return point across direct reuse or separate host handoffs. If a local project uses an earlier handoff, keep it where it still satisfies the local instructions. Report missing prerequisites rather than bypassing them.
+For formal issue work, read the entire [reporting contract](../report-acceptance-results/references/contract.md) before starting, including recovery and cross-issue handling. Retain the original assignment, criteria, decisions, scope, permissions, evidence and return point throughout this session. Keep new requirements for the next round.
 
 ## Phase — Prepare the feature
 
@@ -29,7 +29,7 @@ Identify accepted behavior and design, the obtainable revision, prerequisites, p
 
 ### Required Skills
 
-- `implement-change` for each eligible implementation scope.
+- `implement-change` for each eligible implementation scope in this Worker session and workspace. Do not launch another implementation agent or host task.
 
 ### Inputs
 
@@ -37,13 +37,13 @@ The accepted basis, bounded implementation slices, current collaboration decisio
 
 ### Method
 
-- Apply the required `implement-change` Workflow to authorized, accepted and available slices, including concrete behavior, interfaces/owners, dependency order, observable criteria, preserved invariants, and unresolved excluded work. That task designs and runs the tests, applies `implement-with-tdd` when required and owns lint and knowledge consistency.
+- Apply the required `implement-change` Workflow to authorized, accepted and available slices, including concrete behavior, interfaces/owners, dependency order, observable criteria, preserved invariants, and unresolved excluded work. Map each criterion and preserved interaction to tests and fill gaps before editing. In this same session self-check, commit within authority and verify the actual commit. Resume this Workflow for the feature judgment.
 - Require each slice to preserve its prerequisite contracts and return actual change/revision, unit/integration, and failure-path evidence. Do not use partial slice success to claim feature completion.
 - If implementation reveals a different contract, owner, failure outcome, migration need, or materially changed design, return to the earliest affected analysis phase and independent reconciliation before dependent realization. Do not silently implement a new expectation discovered while coding.
 
 ### Output
 
-The implementation host task's returned changes and evidence, with slice completion, remaining scope, and any reopened design or acceptance findings.
+The actual changes and verification evidence, with slice completion, remaining scope, and any reopened design or acceptance findings.
 
 ### Gate
 
@@ -57,7 +57,7 @@ The actual changed contents/revision, accepted scenarios, implementation evidenc
 
 ### Method
 
-- Inspect the result against each material acceptance observation and preserved invariant. Run or confirm actual project-required checks, with integration evidence for changed collaborations and relevant failure effects.
+- Inspect the result against each material acceptance observation and preserved invariant. Use the results of your commit verification and run any missing project-required checks, with integration evidence for changed collaborations and relevant failure effects.
 - Verify applicable old-client/data/default/configuration and feature-combination behavior, not only the isolated new function. Check transition and recovery scenarios required by the accepted plan without performing an unauthorized production migration or rollout.
 - Bind observations to the delivered contents/revision; account for later changes, hooks, generated source, and differing environments. Passing tests for an earlier candidate do not verify a changed one.
 - Distinguish a failed implementation from an invalidated requirement/design or an unavailable environment. Return defects to the appropriate implementation or analysis phase with evidence. Bound retries and retain unresolved questions.
@@ -72,3 +72,15 @@ Map the accepted scenarios and preserved interactions to results for the deliver
 ### Required Skills
 
 - `verify-change` against the delivered revision and affected interactions. Use the result to check the original feature criteria above.
+
+## Phase — Return the verified result
+
+### Required Skills
+
+- `report-acceptance-results` for formal issue reporting only. Apply it directly in this same Worker session after technical assessment, including reassessment and rechecks. Do not delegate reporting or readback. Recover the existing assignment after interruption.
+
+### Required Outcome
+
+Publish the assignment, tested commit, item results, judgment, shareable evidence and limits on the source issue, including terminal failure or blockage. Complete the issue report and readback before PR/MR submission or reassessment. Return the tested SHA, judgment, confirmed comment ID and link, and any gaps with owner and next action. Keep detailed results on the issue. Hold delivery if evidence or readback is missing. Reverify and report every changed target.
+
+For standalone work return evidence through the original channel. A reference issue alone creates no reporting task. Keep delivery and closure within the caller's actual authority.

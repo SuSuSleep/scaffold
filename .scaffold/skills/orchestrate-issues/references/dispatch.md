@@ -1,5 +1,11 @@
 # Verify prerequisites and dispatch
 
+## Select an implementation Worker
+
+Use only the declared feature path for new or changed behavior or the repair path for deviations. Resolve uncertainty from authorized evidence and keep unclear intent unassigned. Refuse unsupported work such as pure internal refactoring. Return identity, reason, effects and unfinished state to the requester. Do not repackage, delegate, start a branch, assign a report, write to the tracker or claim completion on refusal. Neither accepted knowledge nor a public technical entry extends dispatch. A new role requires a covering Workflow with return and acceptance responsibilities and an explicit dispatch declaration.
+
+If discovered after claiming, stop this assignment. Compare initial state, this operation, live ownership and pending effects. Only the authorized original operator may release this run's verified claim. Preserve prior assignments, others' effects and unrelated fields. On restart or lost response inspect first. Reuse confirmed release. Retry and verify only a proven omission with clear ownership, permission and no pending operation. Otherwise retain the unresolved effect, owner and prerequisites. Do not redispatch unchanged work. Keep dependent parent gaps open and continue independent work.
+
 ## Identify the base
 
 Check the actual source repository, selected remote and authorized push destination, final target and base commit. Keep ordinary single features on the project's usual path. For a parent and children, prefer the explicit project strategy. Otherwise use a parent Feature Integration Branch.
@@ -21,6 +27,8 @@ The Coordinator owns this check. Launching a Child Worker to check availability 
 1. Identify the accepted revision and the files this child needs, including the linked requirements and decisions that govern its work. Check the **whole set in this worktree**. Reading some files in one worktree and the rest in another leaves both checks incomplete.
 2. Confirm the starting commit, verify ancestry or equivalent evidence, and read the actual files. Compare their contents and applicable decisions with the accepted version. A fetch, branch name or file hash alone cannot show which decisions apply.
 3. On a missing, unreadable or uncertain result, keep this child unassigned. Report the gap and what would unblock it. Continue independent work. When the source becomes available, repeat the check in the child's worktree.
+
+For formal reporting, include the full [reporting contract](../../report-acceptance-results/references/contract.md) with recovery and cross-issue instructions in each participating workspace. Verify the actual source, path, revision and complete working contents there. Check the calling phase's direct declarations before using a method. When developing these resources, let the provider deliver its own verified instructions first. Hold only dependent work until available. A declaration being developed is checked before invocation, not required to start authoring it.
 
 For example, when ordinary tracked files must match one accepted Git commit, check both the starting commit and the working files in each child's worktree. Local edits can hide a different decision in the starting commit. Set `worktree` and `accepted` to the verified path and commit. Supply the complete set of repository-relative file paths as positional arguments.
 
@@ -46,4 +54,4 @@ Check the exit status and inspect the results before launch. Re-read any omitted
 
 Launch an isolated Worker through the available host with its working directory set. Pass the assignment separately from tracker data. Include role and direct entry, active chain of unfinished goals, local guidance, issue identity, source links, observed queue and claim evidence, scope, acceptance criteria, authority, branch, worktree, starting revision, agreed target, accepted sources, incorporated decisions and notifications, relevant discussion, questions, prior effects and return point.
 
-Require the Worker to check the active Harness, follow the assigned workflow, reconcile material new knowledge independently before dependent implementation and cover applicable tests and lint. Obtain paths, revision, actual outcomes against criteria, knowledge and review evidence, test commands and results, effects and identifiers, unresolved questions and limitations. A proposal alone cannot complete an implementation task.
+Require the Worker to check the active Harness, follow the assigned workflow, reconcile material new knowledge independently before dependent implementation and cover applicable tests and lint. Give the formal Worker its source issue, reporting authority and return point. Require the tested commit, judgment, originals and confirmed report or explicit gaps before delivery. Obtain paths, revision, actual outcomes against criteria, knowledge and review evidence, test commands and results, effects and identifiers, unresolved questions and limitations. A proposal alone cannot complete an implementation task.

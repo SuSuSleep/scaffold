@@ -48,7 +48,15 @@ Related-to: [Accepted-change lifecycle](change-lifecycle-and-reconciliation.md#a
 
 Preserve the task's evidence, decisions, accepted basis, scope, pending questions, and completion conditions across lifecycle handoffs. Preparation alone must not be reported as a completed repair or implemented feature.
 
-Repair completion must demonstrate the original failure or supported causal condition is addressed and relevant existing behavior remains valid. Feature completion must demonstrate the new acceptance scenarios and affected existing-function interactions. Follow applicable testing and lint policy, retain actual unit/integration evidence and revision identity, and report unavailable coverage or unresolved outcomes. A discovery invalidating the diagnosis, acceptance, or design returns work to the affected decision stage. Publication or tracker changes remain limited to the caller's actual authorization.
+Repair completion must demonstrate the original failure or supported causal condition is addressed and relevant existing behavior remains valid. Feature completion must demonstrate the new acceptance scenarios and affected existing-function interactions. Compare planned checks with the accepted conditions before implementation and close gaps in required interactions, failure handling and regressions. Follow applicable testing and lint policy. A successful result requires self-checks followed by verification of the actual commit. Any change to the contents or delivery commit, even documentation alone, requires fresh verification and a new result. Report unavailable coverage or unresolved outcomes. A discovery invalidating the diagnosis, acceptance, or design returns work to the affected decision stage. Publication or tracker changes remain limited to the caller's actual authorization.
+
+<a id="return-results-within-the-original-assignment"></a>
+
+### Return results within the original assignment
+
+A technical result must identify the responsible party, tested scope, decisions, revision, observations, available evidence and limitations. Return standalone work and any follow-up verification through the original request, even when it cites an issue. A reference and comment access alone create no reporting assignment.
+
+When formal reporting is part of the task, the party performing the verification must publish a faithful account on the originating issue and confirm its actual text there. Preserve the distinction between the technical judgment and successful reporting. Unavailable access leaves this obligation open. Keep errors, corrections and restrictions on reliance traceable to the original result. This also applies to [parent integration results](issue-orchestration.md#show-parent-acceptance-against-the-integrated-revision).
 
 <a id="provide-a-reusable-feature-preparation-result"></a>
 
@@ -190,9 +198,51 @@ When:
 Then:
 
 - its brief, accepted baseline and pending dependencies remain available;
-- actual checks demonstrate the specific repair or feature and relevant regressions for the delivered revision;
+- planned coverage accounts for the accepted conditions, including interactions missing from existing tests. Actual unit, integration and applicable regression results demonstrate the repair or feature on the committed revision.
+- a later change requires the normal checks on the new revision before success, even for a documentation edit.
 - a new contradiction returns to the affected analysis or acceptance stage; and
 - preparation, skipped verification, or unauthorized publication is not presented as completed delivery.
+
+<a id="technical-results-follow-the-original-request"></a>
+
+### Technical results follow the original request
+
+For:
+
+- [Return results within the original assignment](#return-results-within-the-original-assignment)
+
+Given:
+
+- a standalone technical request with or without an issue reference and a later challenge to one observation.
+
+When:
+
+- the result is returned and follow-up checks resume after interruption.
+
+Then:
+
+- The original handoff identifies the disputed scope, owner, actual revision, evidence and updated result. Changed work receives fresh verification. No issue creation, report or platform confirmation is required or initiated.
+
+<a id="formal-reports-preserve-the-source-judgment"></a>
+
+### Formal reports preserve the source judgment
+
+For:
+
+- [Return results within the original assignment](#return-results-within-the-original-assignment)
+
+Given:
+
+- a task requires an issue report and the provided evidence may be incomplete, inconsistent or subject to correction.
+
+When:
+
+- publication is requested, interrupted or challenged.
+
+Then:
+
+- The party that performed the verification publishes the result on the originating issue and confirms that the text attributes each result and limitation to its source. A required attachment for a different commit or totals contradicting success leave the affected result pending clarification. Reporting supplies no new technical judgment.
+- Uncertain publication remains open until verified. Resumption preserves confirmed effects. A transcription correction preserves the original decision. Counterevidence suspends reliance on the disputed conclusion until the limitation and responsibility are recorded and fresh results are confirmed.
 
 <a id="preparation-stops-at-the-requested-boundary"></a>
 
