@@ -5,7 +5,7 @@ description: Prepare a feature, shared feature plan or child work item for devel
 
 # Prepare Feature Development
 
-Return a usable basis for each deliverable and the precise boundary of any remaining work. Start from a request, Issue, discussion, previous preparation or verified artifact. Preserve the caller's authority and original delivery goal. Stop at handoff. This Workflow does not dispatch implementation, create branches, push, file issues or publish reports.
+Return a usable basis for each deliverable and the precise boundary of any remaining work. Start from a request, Issue, discussion, previous preparation or verified artifact. Preserve the caller's authority and original delivery goal. Stop at handoff. A preparation-only request ends here. When called from parent development, return the shared basis and integration test needs to the calling feature Worker. This Workflow does not dispatch implementation, create branches, push, file issues or publish reports.
 
 ## Phase — Assess the feature definition
 
@@ -27,7 +27,7 @@ Use the subject and source map and the shared/local, read/change boundaries from
 | Scope | Examine | Return |
 | --- | --- | --- |
 | Standalone feature | Entire request, preserved behavior, compatibility and collaboration | Implementation slices, dependencies and evidence for each acceptance condition |
-| Parent Worker | Human-confirmed shared design, contracts, migration, integration risks and acceptance across work items | Shared sources and decisions, per-child prerequisites, owners, usable versions and outstanding choices |
+| Parent preparation or parent feature Worker | Human-confirmed shared design, contracts, migration, integration risks and acceptance across work items | Shared sources and decisions, per-child prerequisites, owners, usable versions and outstanding choices |
 | Child Worker | Confirm parent identity, shared baseline, prerequisites and current decisions. Deepen only local design and affected tests | Local changes and checks or the precise shared conflict returned to the parent owner |
 
 A child cannot silently redefine the shared contract. Raise a newly discovered cross-issue impact immediately under the project Rule. If part of a shared design remains undecided, retain the resolved portions and indicate exactly which work depends on the answer.

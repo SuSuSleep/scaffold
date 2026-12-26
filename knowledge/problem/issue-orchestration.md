@@ -32,7 +32,7 @@ Require successful unit and integration checks on the actual commit before publi
 
 ### Deliver reviewable results with tracker evidence
 
-Obtain a [confirmed report on the originating issue](task-specific-change-workflows.md#return-results-within-the-original-assignment) for the technical outcome, including terminal failure or blockage. Before publishing the branch require a current pass, its evidence and matching report with any subsequent corrections accounted for. Within the granted authority, publish the verified commit on its branch, create or identify the corresponding GitHub pull request or GitLab merge request, then supplement the issue with the remaining delivery details and confirm them. Distinguish prepared, published, review-requested, and tracker-reported outcomes when only some operations succeed. A reviewable result grants no authority for merging, closing the issue, releasing, or deploying.
+Obtain a [confirmed report on the originating issue](task-specific-change-workflows.md#return-results-within-the-original-assignment) for the technical outcome, including terminal failure or blockage. Require a current pass, its evidence and matching report with any subsequent corrections accounted for. Within authority, publish the verified revision and create, reuse or update the corresponding GitHub pull request or GitLab merge request for review before reassessing later requirements. Show pending changes and confirm delivery details on the issue. Distinguish prepared, published, review-requested and tracker-reported outcomes when only some operations succeed. Submission for review grants no acceptance, final delivery, merge, closure, release or deployment authority.
 
 <a id="dispatch-only-work-with-usable-prerequisites"></a>
 
@@ -40,7 +40,9 @@ Obtain a [confirmed report on the originating issue](task-specific-change-workfl
 
 Only new or changed behavior and repair of deviations from existing expectations qualify for coordinated implementation. Resolve unclear intent before dispatch. Refuse unsupported work even if queued and fully specified. Explain the reason and any outstanding effects to the caller. Preserve unrelated work and resolve only claims made for that assignment within authority.
 
-Keep parent preparation and coordination separate from product implementation. Assign eligible children independently within capacity using the agreed target and accessible, accepted basis for each. Judge prerequisites by the result each child actually needs. Preserve [membership, dependencies and references](issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references) separately.
+Shared preparation ends at handoff. Assign eligible children independently within capacity using the agreed target and accessible, accepted basis for each. Judge prerequisites by the result each child actually needs. Preserve [membership, dependencies and references](issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references) separately.
+
+Child delivery updates progress only. Revisit all authorized parents every scheduling round, independently of reassessment. Confirm membership and every required child's completed implementation with no pending writes, current passing evidence and confirmed issue report, correct review request and confirmed delivery record. Verify that the approved integration revision actually contains the required contributions. Once eligible and within capacity, start parent feature work once for that round and target without another request or marker.
 
 <a id="resume-authorized-work-when-prerequisites-are-met"></a>
 
@@ -52,13 +54,13 @@ Preserve progress, ownership, questions, diagnostics and completed effects after
 
 ### Reassess effective changes after work finishes
 
-Let active work finish against its assignment without scanning for new requirements during execution or recovery. Complete verification, reporting and confirmation against the original assignment before taking up later requirements. The result covers only that assignment. At completion, or on subsequent authorized selection of idle work, account for [change notifications and partial delivery](cross-issue-change-propagation.md#make-notification-delivery-verifiable) against the original basis and prior responses. Give outstanding changes a fresh assessment, preserve valid work and report each result before clearing the pending indication. Keep original delivery, notification, assessment and settlement distinguishable.
+Let active work finish against its assignment without scanning for new requirements during execution or recovery. Hold submission for evidence invalidating the current result. Later requirements remain pending through verification, confirmed reporting and submission for review of the original scope. After submission, or on subsequent authorized selection of idle work, account for [change notifications and partial delivery](cross-issue-change-propagation.md#make-notification-delivery-verifiable) against the original basis and prior responses. Give outstanding changes a fresh assessment, preserve valid work and verify each disposition before clearing the pending indication. Keep original delivery, notification, assessment and settlement distinguishable.
 
 <a id="show-parent-acceptance-against-the-integrated-revision"></a>
 
 ### Show parent acceptance against the integrated revision
 
-Report verified membership and progress once per child. After required child deliveries, demonstrate the actual interactions on the commit of the Feature Integration Branch and confirm the integration report on the parent issue. Map every parent acceptance condition to actual integrated evidence, missing evidence, responsible work and remaining human decisions. A changed integration commit requires fresh verification and reporting, renewed review if already submitted and renewed human confirmation of any acceptance specific to the former commit. A change to the final destination branch alone leaves the integration result intact. Keep child review, merge, integration verification, human acceptance and final delivery distinct. A review can inform acceptance without supplying missing evidence or authorizing delivery.
+Report verified membership and progress once per child. Demonstrate shared contracts and actual cross-child interactions on the integrated revision including any parent changes. Confirm the report on the parent issue. Map every parent acceptance condition to integrated evidence, gaps, responsible work and remaining human decisions. Submit the verified whole feature for review against its agreed final destination. A changed integration commit requires fresh verification and reporting, renewed review if already submitted and renewed human confirmation of any acceptance specific to the former commit. A change to the final destination branch alone leaves the integration result intact. Keep child review, merge, integration verification, human acceptance and final delivery distinct. A review can inform acceptance without supplying missing evidence or authorizing delivery.
 
 ## Acceptance Criteria
 
@@ -146,7 +148,7 @@ When:
 
 Then:
 
-- The originating issue receives the verified account of the technical result before branch publication. Neither a passing result alone nor confirmed reporting alone releases the change. Terminal failures and blocked work remain undelivered.
+- For standalone, child and parent features and repairs, the originating issue receives the verified technical account before branch publication. Failure, blockage, withdrawn evidence, incomplete confirmation, a revision mismatch or missing authority holds submission.
 - After review submission, confirmed delivery details identify the commit, branch, PR/MR and relevant decisions. A missing update can be completed without repeating submission.
 - any failure identifies which effects already completed without claiming full delivery.
 - no automatic merge, issue closure, release, or deployment occurs.
@@ -211,7 +213,28 @@ When:
 Then:
 
 - the two children can proceed in isolation toward the agreed integration target while the third waits, regardless of prerequisite issue state.
-- The parent supplies preparation and management only. An inaccessible version, ambiguous target or conflicting membership holds only dependent starts and is reported without rerouting or interrupting others.
+- Parent preparation stops at handoff. An inaccessible version, ambiguous target or conflicting membership holds only dependent starts and is reported without rerouting or interrupting others.
+
+<a id="a-waiting-parent-becomes-eligible-once"></a>
+
+### A waiting parent becomes eligible once
+
+For:
+
+- [Dispatch only work with usable prerequisites](#dispatch-only-work-with-usable-prerequisites)
+
+Given:
+
+- an authorized waiting parent without a reassessment marker and simultaneous final deliveries from children whose issues can remain open.
+
+When:
+
+- scheduling resumes after interruption, first with a required contribution missing from the integration revision and later with all prerequisites confirmed and capacity available.
+
+Then:
+
+- Child closure, links and review requests alone cannot release the parent. The gap identifies the cause, owner and action needed. Independent work proceeds without an automatic merge.
+- The next eligible pass starts one parent assignment without further instruction. Repeated passes and restart preserve the assignment and its outcome for that round and target.
 
 <a id="pending-work-competes-for-capacity-once"></a>
 
@@ -273,8 +296,8 @@ When:
 
 Then:
 
-- No recipient scan or competing edit occurs during work, waiting, retries or recovery. Verification and confirmed issue reporting cover the original conditions first. One fresh assessment then covers all surviving parts of the first three notices and traces each result. If the delivery commit has also changed, the same follow-up covers the new target and confirmed changes together.
-- The fourth waits for the next completion. Known effects are addressed before first submission. Changed decisions reopen affected work even at the same revision, preserving unrelated evidence.
+- No recipient scan or competing edit occurs during work, waiting, retries or recovery. The verified original scope reaches review with its confirmed issue report and pending changes visible. One fresh assessment then covers all surviving parts of the first three notices and traces each result. If the delivery commit has since changed, the same follow-up covers the new target and confirmed changes together.
+- The fourth waits for the next completion. A verified correction updates the matching open review. Changed decisions reopen affected work even at the same revision, preserving unrelated evidence.
 
 <a id="later-notifications-preserve-delivery-and-status"></a>
 

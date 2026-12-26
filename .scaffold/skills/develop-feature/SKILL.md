@@ -13,6 +13,8 @@ Turn a desired capability into a justified, accepted change that works with exis
 
 Start with an issue or direct request, repository context, available project knowledge, and authorized change scope. Resolve missing details from evidence before asking for decisions.
 
+Identify standalone, child or parent scope. For parent development read [parent responsibilities](references/parent.md) before preparation and use them throughout. Reuse sufficient tests on the verified integration commit and proceed directly to verification when no edits are needed. Add missing parent tests through the realization phase.
+
 For formal issue work, read the entire [reporting contract](../report-acceptance-results/references/contract.md) before starting, including recovery and cross-issue handling. Retain the original assignment, criteria, decisions, scope, permissions, evidence and return point throughout this session. Keep new requirements for the next round.
 
 ## Phase — Prepare the feature
@@ -81,6 +83,16 @@ Map the accepted scenarios and preserved interactions to results for the deliver
 
 ### Required Outcome
 
-Publish the assignment, tested commit, item results, judgment, shareable evidence and limits on the source issue, including terminal failure or blockage. Complete the issue report and readback before PR/MR submission or reassessment. Return the tested SHA, judgment, confirmed comment ID and link, and any gaps with owner and next action. Keep detailed results on the issue. Hold delivery if evidence or readback is missing. Reverify and report every changed target.
+Publish the assignment, tested commit, item results, judgment, shareable evidence and limits on the source issue, including terminal failure or blockage. Return confirmed results for authorized PR/MR submission before reassessment of later requirements. Return the tested SHA, judgment, confirmed comment ID and link, and any gaps with owner and next action. Keep detailed results on the issue. Hold delivery if evidence or readback is missing. Reverify and report every changed target.
 
 For standalone work return evidence through the original channel. A reference issue alone creates no reporting task. Keep delivery and closure within the caller's actual authority.
+
+## Phase — Arrange parent review
+
+### Required Skills
+
+- `committee-review` only for the enabled parent checkpoint before human acceptance. As parent Worker assign a fresh independent chair to organize three isolated seats under [parent review](references/parent.md#review-the-integrated-result).
+
+### Required Outcome
+
+Hand back the technical report for submission first. Resume the parent assignment for review of the confirmed integration commit. Set the Review Focus to parent criteria, shared contracts, cross-child behavior, test evidence and unsettled notices. Return execution status, verdict, individual votes, dissent, evidence, limits and next owners. Disclose unavailable capability or incomplete coverage and retain blockers. A new integration SHA requires verification and reporting again, renewed review of previously reviewed work and renewal of version-specific human acceptance. Keep human acceptance and merge separate.

@@ -2,7 +2,7 @@
 
 ## Establish the difference
 
-Finish the current criteria, verification and original issue report with readback before handling later requirements. After that return or after an idle issue is selected for reassessment, use the declared retrieval path for that issue's relevant notifications, sources and linked responses. Compare the assignment's incorporated decisions and notices with actual delivery and prior assessment. For eligible unstarted work include current differences in the initial handoff instead.
+Finish current verification and issue readback, then [submit for review and confirm delivery](../../report-acceptance-results/references/contract.md#check-before-delivery). After that checkpoint or authorized idle selection of delivered work, use the declared retrieval path for that issue's relevant notifications, sources and linked responses. Compare the assignment's incorporated decisions and notices with actual delivery and prior assessment. For eligible unstarted work include current differences in the initial handoff instead.
 
 - Account for each source and precise supersession. If N2 changes only N1's length constraint, retain N1's type constraint alongside N2 and any independent N3. Compare actual assumptions even at an unchanged Git revision.
 - Preserve verified prior responses. A fully settled item needs no Worker. Check pending report or marker effects before considering further work. Retain unread ranges, disputed decisions and pending sends explicitly. Seek actual human decisions without repeatedly dispatching blocked work.
@@ -14,7 +14,7 @@ Check ownership and inspect the existing worktree, branch, original verification
 
 Explain a finding of no impact on unchanged work. Every changed target, even a documentation edit, requires fresh verification and reporting. Return shared design or responsibility conflicts to the parent for human direction, retaining existing delivery. Escalate new cross-issue differences immediately through the Coordinator.
 
-Resolve known impacts before first submission. Update the applicable open PR/MR after endpoint checks. Preserve merged history even before feature delivery. If the issue remains open, assess a new branch and follow-up PR/MR to the same integration target. Closed issues use the propagation follow-up path.
+With no effective difference verify outstanding settlement and return to scheduling. After correction repeat verification, reporting and the same delivery procedure to update the applicable open PR/MR. Preserve merged history even before feature delivery. If the issue remains open, assess a new branch and follow-up PR/MR to the same integration target. Closed issues use the propagation follow-up path.
 
 ## Verify settlement
 

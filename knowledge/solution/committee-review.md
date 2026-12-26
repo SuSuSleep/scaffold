@@ -19,7 +19,7 @@ The internal `committee-review` Skill guides a Codex host using [declared Skill 
 
 The Skill describes the method and `committee-review/references/codex.md` owns host configuration. The host launches and isolates reviewers. Native facilities or the CLI execute individual assignments and return results and execution failures. Exact counting may use a helper limited to completeness and votes, retaining the source responses. Semantic judgment remains with reviewers. No public entry, separate service or review database is required.
 
-[Issue definition](issue-creation.md) and [orchestration](issue-orchestration.md) own their respective adoption points. A reviewer immediately raises possible cross-issue effects through the restricted review channel. The coordinator can relay evidence as a candidate without influencing other initial reviews. The caller routes it to the responsible outer owner under [cross-issue change propagation](cross-issue-change-propagation.md). The committee cannot assign delivery workers, manage the orchestration log, publish or change project records. A retry initiates no notification or recipient check.
+[Issue definition](issue-creation.md) and [parent feature development](task-specific-change-workflows.md#parent-feature-development) own the decomposition and integration checkpoints respectively. A reviewer immediately raises possible cross-issue effects through the restricted review channel. The coordinator can relay evidence as a candidate without influencing other initial reviews. The caller routes it to the responsible outer owner under [cross-issue change propagation](cross-issue-change-propagation.md). The committee cannot assign delivery workers, manage the orchestration log, publish or change project records. A retry initiates no notification or recipient check.
 
 ## Satisfies
 
@@ -116,7 +116,7 @@ Verifies:
 
 Scope:
 
-- isolated decomposition and integration Workflows using the same internal guidance at different declared points.
+- isolated `define-issue` and `develop-feature` assignments using the same internal guidance at different declared points.
 
 Expected evidence:
 

@@ -107,7 +107,7 @@ The task brief, final assessment, accepted knowledge references, and completed e
 
 - Report the symptom, expectation, supported cause, repair rationale, affected scope, actual verification, revision, and remaining risks/questions. Distinguish corrected, partially verified, blocked investigation, and reclassified work.
 - Keep temporary evidence available for recovery and retain only justified durable knowledge under the accepted outcome. Reusable prevention beyond this repair may warrant a separate finding-learning task; do not force one for every bug.
-- Publish the assignment, tested commit, item results, judgment, shareable evidence and limits on the source issue, including terminal failure or blockage. Complete the issue report and readback before PR/MR submission or reassessment. Return the tested SHA, judgment, confirmed comment ID and link, and any gaps with owner and next action. Keep detailed results on the issue. Hold delivery if evidence or readback is missing. Reverify and report every changed target.
+- Publish the assignment, tested commit, item results, judgment, shareable evidence and limits on the source issue, including terminal failure or blockage. Return confirmed results for authorized PR/MR submission before reassessment of later requirements. Return the tested SHA, judgment, confirmed comment ID and link, and any gaps with owner and next action. Keep detailed results on the issue. Hold delivery if evidence or readback is missing. Reverify and report every changed target.
 
 For standalone work return evidence through the original channel. A reference issue alone creates no reporting task. Keep delivery and closure within the caller's actual authority.
 

@@ -59,6 +59,7 @@ Collect designated evidence, flag discrepancies and confirm the published accoun
 - [Task-specific change execution](#task-specific-change-execution) satisfies [Establish evidence for defect repair](../problem/task-specific-change-workflows.md#establish-evidence-for-defect-repair), [Establish feature behavior and existing-function interactions](../problem/task-specific-change-workflows.md#establish-feature-behavior-and-existing-function-interactions), [Base change decisions on supported accepted intent](../problem/task-specific-change-workflows.md#base-change-decisions-on-supported-accepted-intent), and [Complete and verify the specific task](../problem/task-specific-change-workflows.md#complete-and-verify-the-specific-task).
 - [Task-specific change execution](#task-specific-change-execution) satisfies [Provide a reusable feature preparation result](../problem/task-specific-change-workflows.md#provide-a-reusable-feature-preparation-result).
 - [Task-specific change execution](#task-specific-change-execution) satisfies [Return results within the original assignment](../problem/task-specific-change-workflows.md#return-results-within-the-original-assignment).
+- [Task-specific change execution](#task-specific-change-execution) contributes to [Show parent acceptance against the integrated revision](../problem/issue-orchestration.md#show-parent-acceptance-against-the-integrated-revision).
 
 ## Design and Decisions
 
@@ -134,11 +135,23 @@ Return repository, full tested SHA, changed paths, accepted basis, decisions, di
 
 Standalone technical work, including direct `implement-change`, uses the supplied context and original channel. Preserve limitations, owner and actual progress there and in the workspace across interruption or counterevidence. Recheck disputed results and return the evidence there, repeating self-checks, commit and verification for edits. An issue reference alone triggers no formal assignment, publication or platform readback.
 
+<a id="parent-feature-development"></a>
+
+### Parent feature development
+
+Use `develop-feature` for standalone, child and parent features so the same Worker can close gaps in its own scope and verify the resulting commit. A [scheduled parent](issue-orchestration.md#parent-acceptance-uses-integrated-evidence) starts in an isolated writable workspace from the confirmed integration commit M. Recheck preparation and contributions. Map each parent criterion to shared contracts, real cross-child interactions, responsible work, observations and remaining gaps. Cite child reports in place. Return child defects to their owners and disputed shared choices to the established decision process. Escalate cross-issue effects immediately through the Coordinator.
+
+Run adequate existing tests directly on M without an empty commit. For missing parent tests or other authorized changes within the accepted scope, follow the same implementation path and verify the actual resulting SHA including the child contributions. Use that SHA as the new M for reporting, review and [delivery](issue-orchestration.md#verification-and-publication-remain-evidence-driven). The same Worker confirms its technical account on the parent, including failures, affected conditions, limitations and next owners.
+
+For the enabled parent checkpoint, `develop-feature` directly declares [`committee-review`](committee-review.md). With verified capability, a complete summary and confirmed report, the Worker hands the original scope, M, criteria, contracts, interactions, observed coverage, pending notifications and decisions to a fresh independent chair before human acceptance. The chair organizes three isolated reviewers, tallies without voting and returns execution status, verdict, individual views, evidence and limits. The Worker handles authorized corrections and returns the result for coordination and linked reporting.
+
+Recover the original review sessions first. Retain votes during retry and wait for all three seats without starting new coding work or recipient scans. Partial or unavailable review preserves known blockers without claiming full coverage. Count each submitted correction version once and continue while progress permits. Repeated ineffective corrections or incompatible designs require human direction with evidence, alternatives and consequences. Recheck M before review. For any replacement, even documentation alone, repeat verification and parent reporting with readback. After prior submission to the committee, return the new M and differences to all three seats while retaining votes on their original version. Review confers no human acceptance or merge authority.
+
 <a id="direct-reporting-on-the-originating-issue"></a>
 
 ### Direct reporting on the originating issue
 
-For a formal result each outer Workflow directly declares `report-acceptance-results`. The feature or repair Worker applies it directly in the same session after technical verification, including reassessments and rechecks. This keeps the originals available without a handoff to a reporting agent. For [parent acceptance](issue-orchestration.md#parent-acceptance-uses-integrated-evidence) the integration Worker follows the same sequence. Use the original platform, project and issue, technical owner, scope, publishable sources, permissions and return point.
+For a formal result each outer Workflow directly declares `report-acceptance-results`. The feature or repair Worker applies it directly in the same session after technical verification, including parent features, reassessments and rechecks. This keeps the originals available without a handoff to a reporting agent. Use the original platform, project and issue, technical owner, scope, publishable sources, permissions and return point.
 
 Identify each report by its source and recoverable unique host assignment or original issue assignment link. A technical round identifies the judgment, owner and scope when one exists. Use the Worker assignment and round together to distinguish reports. One assignment ID suffices when unique to that judgment. Time, SHA, account or session name alone cannot distinguish reports. Only if no recoverable assignment exists may the authorized assigner post and confirm a neutral assignment comment. Resolve uncertain effects before any retry.
 
@@ -338,6 +351,7 @@ Scope:
 Expected evidence:
 
 - The Worker returns to the original task. The agent compares each accepted scenario with observed results, retains missing checks and reopens the earliest affected decision after a changed interaction. Independent `implement-change` entry remains available with its own gates.
+- Parent worktree, test and Git evidence show existing checks exercised across children on M without an empty commit. A missing parent case produces a test on a new verified and reported SHA retaining the child changes. A child defect returns to its owner. A shared conflict holds the dependent decision.
 
 <a id="trace-implementation-through-the-tested-commit"></a>
 

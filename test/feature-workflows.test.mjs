@@ -141,9 +141,9 @@ function checkBodyEdits(root) {
 function checkWorkerRoles(root) {
   for (const [caller, expected] of [
     ['implement-change', ['implement-with-tdd', 'verify-change']],
-    ['develop-feature', ['implement-change', 'verify-change', 'report-acceptance-results']],
+    ['develop-feature', ['prepare-feature-development', 'implement-change', 'verify-change', 'report-acceptance-results', 'committee-review']],
     ['fix-bug', ['implement-change', 'verify-change', 'report-acceptance-results']],
-    ['orchestrate-issues', ['develop-feature', 'fix-bug', 'verify-change', 'report-acceptance-results', 'committee-review']],
+    ['orchestrate-issues', ['fetch-issues', 'prepare-feature-development', 'develop-feature', 'fix-bug', 'propagate-issue-change']],
   ]) {
     const skill = read(root, 'skills/' + caller + '/SKILL.md');
     const required = skill.split(/^#{3,4} Required Skills$/m).slice(1)
@@ -152,17 +152,35 @@ function checkWorkerRoles(root) {
     for (const name of expected) {
       assert.ok(calls.includes(name), caller + ' must declare ' + name);
     }
-    if (caller === 'implement-change') {
+    if (caller === 'orchestrate-issues') {
+      for (const name of ['implement-change', 'verify-change', 'report-acceptance-results', 'committee-review']) {
+        assert.ok(!calls.includes(name), 'Coordinator must not directly invoke ' + name);
+      }
+    } else if (caller === 'implement-change') {
       assert.ok(!calls.includes('report-acceptance-results'));
     } else {
       const reporting = required.split('\n').find(line => line.startsWith('- `report-acceptance-results`'));
-      const owner = caller === 'orchestrate-issues' ? /same integration Worker/ : /same Worker session/;
-      assert.match(reporting, owner, caller + ' must keep reporting with the verifying Worker');
-    }
-    if (caller === 'orchestrate-issues') {
-      assert.ok(!calls.includes('implement-change'));
+      assert.match(reporting, /same Worker session/, caller + ' must keep reporting with the verifying Worker');
+      assert.equal(calls.includes('committee-review'), caller === 'develop-feature');
     }
   }
+}
+
+function checkParentScope(root) {
+  const feature = read(root, 'skills/develop-feature/SKILL.md');
+  const parent = 'skills/develop-feature/references/parent.md';
+  assert.ok(feature.includes('](references/parent.md)'));
+  const instructions = read(root, parent);
+  assert.equal(instructions, read(packageRoot, parent));
+  assert.match(instructions, /committee-review/);
+  assert.match(instructions, /writable/);
+
+  const coordinator = read(root, 'skills/orchestrate-issues/SKILL.md');
+  assert.ok(!coordinator.includes('references/acceptance.md'));
+  const phases = [...coordinator.matchAll(/^## Phase — (.+)$/gm)].map(match => match[1]);
+  const submit = phases.findIndex(name => /submit/i.test(name));
+  const reassess = phases.findIndex(name => /reassess/i.test(name));
+  assert.ok(submit >= 0 && reassess > submit, 'review submission precedes reassessment');
 }
 
 function checkReporting(root) {
@@ -182,6 +200,7 @@ function checkReporting(root) {
 
 for (const [scope, check] of [
   ['worker role declarations', checkWorkerRoles],
+  ['parent feature scope and submission order', checkParentScope],
   ['shared reporting contract', checkReporting],
   ['shared issue body edits', checkBodyEdits],
   ['optional preparation methods', checkPreparation],

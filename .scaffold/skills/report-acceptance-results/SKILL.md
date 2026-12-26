@@ -1,6 +1,6 @@
 ---
 name: report-acceptance-results
-description: Publish existing technical results on the originating issue and confirm the actual comment. Apply within the current feature, repair or integration Worker, including reassessment. The Coordinator may report facts when parent verification cannot start.
+description: Publish existing technical results on the originating issue and confirm the actual comment. Apply within the current feature or repair Worker, including parent development and reassessment.
 ---
 
 # Report acceptance results
@@ -11,4 +11,4 @@ Use this method in the same session that owns the result. Do not start a reporti
 2. **Publish.** Check authority, destination, existing reports and pending effects. Post only missing content on the source issue. Identify the original assignment, round, target, item results, decision references, judgment and limits. Include safe excerpts, counts and accessible evidence links. A session-private path alone gives the reader no evidence. Redact sensitive details and use structured input or a body file.
 3. **Read back.** Confirm the native comment and applicable corrections. Return the tested SHA, technical judgment, publication status, native ID and link, and unresolved obligations. A receipt alone leaves confirmation pending. Resolve a lost response under the original assignment.
 
-For a parent check that cannot start, report only verified blocked facts and the missing prerequisites. Identify untested work, an unavailable commit and an inapplicable round explicitly where relevant. Raise possible cross-issue effects immediately through the caller. Publication grants no permission to notify, label, push, submit reviews, merge or close.
+A pre-dispatch progress update is separate from a technical report. Once parent verification starts, keep any BLOCKED judgment with its actual round. Raise possible cross-issue effects immediately through the caller. Publication grants no permission to notify, label, push, submit reviews, merge or close.
