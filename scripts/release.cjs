@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const os = require('node:os');
+const { performance } = require('node:perf_hooks');
 const process = require('node:process');
 const console = require('node:console');
 const { Buffer } = require('node:buffer');
@@ -17,7 +17,7 @@ function executeCommand(command, args, directory, options = {}) {
   return spawnSync(command, args, {
     cwd: directory, encoding: options.encoding === null ? null : 'utf8',
     maxBuffer: 16 * 1024 * 1024,
-    timeout: 5 * 60 * 1000,
+    timeout: options.timeout ?? 5 * 60 * 1000,
   });
 }
 
@@ -109,43 +109,148 @@ function packRelease({ directory = process.cwd(), tag, execute = executeCommand 
   return record;
 }
 
-function githubRelease(execute, directory, tag) {
-  for (let page = 1; ; page++) {
-    const result = execute('gh', ['api', '--include', `repos/${REPOSITORY}/releases?per_page=100&page=${page}`], directory);
-    if (result.error) { throw new Error(`GitHub lookup: ${result.error.message}`); }
+const RELEASES = `repos/${REPOSITORY}/releases`;
+const MAX_PAGES = 100;
+const READ_DELAYS = [0, 1000, 2000, 4000, 8000, 16000, 32000];
+
+function validId(id) {
+  return Number.isSafeInteger(id) && id > 0;
+}
+
+// Share one deadline across pages, retries and writes. A truncated list never establishes absence.
+function githubClient(execute, directory, tag, now = () => performance.now()) {
+  const deadline = now() + 180000;
+  function remaining() {
+    const ms = Math.floor(deadline - now());
+    if (ms <= 0) {throw new Error(`GitHub time budget exhausted for ${REPOSITORY}@${tag}`);}
+    return ms;
+  }
+  function request(endpoint, { args = [], status = 200, allowMissing = false } = {}) {
+    const result = execute('gh', ['api', '--include', endpoint, ...args], directory, { timeout: remaining() });
+    if (result.error) {throw new Error(`GitHub ${endpoint}: ${result.error.message}`);}
+    remaining();
     const response = String(result.stdout || '');
-    const status = Number(response.match(/^HTTP\/[\d.]+\s+(\d{3})\b/)?.[1]);
-    if (result.status !== 0 || status !== 200) { throw new Error(`GitHub lookup failed (HTTP ${status || 'unknown'}): ${result.stderr || ''}`); }
+    const code = Number(response.match(/^HTTP\/\d+(?:\.\d+)?[ \t]+(\d{3})(?=[ \t\r\n]|$)/)?.[1]);
+    const missing = allowMissing && code === 404 && result.status === 1;
+    if (!missing && (result.status !== 0 || code !== status)) {
+      throw new Error(`GitHub ${endpoint} failed (HTTP ${code || 'unknown'}): ${result.stderr || ''}`);
+    }
     const boundary = response.match(/\r?\n\r?\n/);
-    if (!boundary) { throw new Error('GitHub lookup returned an invalid response'); }
-    const releases = json(response.slice(boundary.index + boundary[0].length), 'GitHub lookup');
-    if (!Array.isArray(releases) || releases.some((release) => !release || typeof release.tag_name !== 'string')) {
+    if (!boundary) {throw new Error('GitHub lookup returned an invalid response');}
+    const data = json(response.slice(boundary.index + boundary[0].length), 'GitHub response');
+    if (missing && data?.message === 'Not Found') {return null;}
+    if (missing || !data) {throw new Error(`GitHub invalid response from ${endpoint}`);}
+    return data;
+  }
+  function verifyAsset(asset, record) {
+    const bytes = checked(execute, 'gh', ['api', '--header', 'Accept: application/octet-stream',
+      `${RELEASES}/assets/${asset.id}`], directory, 'GitHub asset download', { encoding: null, timeout: remaining() });
+    if (createHash('sha512').update(bytes).digest('base64') !== record.integrity.slice('sha512-'.length)) {
+      throw new Error('GitHub asset integrity conflict: existing bytes differ; no overwrite performed');
+    }
+  }
+  return { request, remaining, verifyAsset };
+}
+
+function checkRelease(release, tag, id) {
+  if (!validId(release?.id) || release.tag_name !== tag || (id !== undefined && release.id !== id) ||
+      typeof release.draft !== 'boolean' || release.prerelease !== false ||
+      !Array.isArray(release.assets) || release.assets.some((asset) => typeof asset?.name !== 'string' || !asset.name)) {
+    throw new Error(`GitHub release identity conflict for ${tag}: expected ${id ?? 'valid ID'}, found ${release?.id}`);
+  }
+  return release;
+}
+
+function findGitHubRelease(client, tag) {
+  let match = null;
+  const seen = new Set();
+  for (let page = 1; page <= MAX_PAGES; page++) {
+    const releases = client.request(`${RELEASES}?per_page=100&page=${page}`);
+    if (!Array.isArray(releases) || releases.length > 100 ||
+        releases.some((release) => typeof release?.tag_name !== 'string' || !release.tag_name.trim())) {
       throw new Error('GitHub release list returned an invalid response');
     }
-    const matches = releases.filter((release) => release.tag_name === tag);
-    if (matches.length > 1) { throw new Error('GitHub release list has duplicate matching tags'); }
-    if (matches.length === 1) {
-      const release = matches[0];
-      if (typeof release.draft !== 'boolean' || release.prerelease !== false || !Array.isArray(release.assets)) {
-        throw new Error('GitHub release identity or response does not match the stable release tag');
-      }
-      return release;
+    for (const release of releases) {
+      if (release.tag_name !== tag) {continue;}
+      if (match) {throw new Error('GitHub release list has duplicate matching tags');}
+      match = checkRelease(release, tag);
     }
-    if (releases.length < 100) { return null; }
+    if (releases.length < 100) {return match;}
+    const key = JSON.stringify(releases.map(({ id, tag_name }) => [id, tag_name]));
+    if (seen.has(key)) {throw new Error(`GitHub repeated page ${page} while looking up ${tag}`);}
+    seen.add(key);
+  }
+  throw new Error(`GitHub page budget exhausted for ${tag} after ${MAX_PAGES} pages`);
+}
+
+function pause(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+function githubRelease(execute, directory, tag, {
+  id, afterCreate = false, wait = pause, now, client = githubClient(execute, directory, tag, now),
+} = {}) {
+  if (id === undefined && !afterCreate) {return findGitHubRelease(client, tag);}
+  if (!validId(id)) {throw new Error('GitHub release identity missing');}
+  for (const ms of afterCreate ? READ_DELAYS : [0]) {
+    if (ms >= client.remaining()) {throw new Error(`GitHub time budget exhausted for draft ${id}`);}
+    if (ms) {wait(ms);}
+    const release = client.request(`${RELEASES}/${id}`, { allowMissing: afterCreate });
+    if (release === null) {continue;}
+    checkRelease(release, tag, id);
+    if (afterCreate && !release.draft) {throw new Error(`Expected a draft for ${tag}, found public release ${id}`);}
+    return release;
+  }
+  throw new Error(`GitHub draft ${id} for ${REPOSITORY}@${tag} not visible after ${READ_DELAYS.length} lookups; check existing releases before resuming`);
+}
+
+function createDraft(client, tag) {
+  // Preserve the remote tag check previously provided by gh release create --verify-tag.
+  const ref = client.request(`repos/${REPOSITORY}/git/ref/tags/${tag}`);
+  if (ref.ref !== `refs/tags/${tag}`) {throw new Error(`GitHub tag mismatch for ${tag}`);}
+  const draft = client.request(RELEASES, {
+    args: ['--method', 'POST', '-f', `tag_name=${tag}`, '-f', `name=${tag}`, '-F', 'draft=true', '-F', 'generate_release_notes=true'],
+    status: 201,
+  });
+  checkRelease(draft, tag);
+  if (!draft.draft) {throw new Error(`Expected GitHub draft for ${tag}`);}
+  return draft.id;
+}
+
+function matchingAsset(release, filename) {
+  const matches = release.assets.filter((asset) => asset.name === filename);
+  if (matches.length > 1) {throw new Error('GitHub release has conflicting duplicate assets');}
+  return matches[0];
+}
+
+function publishGitHub(execute, directory, record, archive, wait) {
+  const { tag, filename } = record;
+  const client = githubClient(execute, directory, tag);
+  const existing = findGitHubRelease(client, tag);
+  const id = existing ? existing.id : createDraft(client, tag);
+  const release = existing || githubRelease(execute, directory, tag, { id, client, afterCreate: true, wait });
+  const endpoint = `${RELEASES}/${id}`;
+  const asset = matchingAsset(release, filename) || client.request(
+    `https://uploads.github.com/${endpoint}/assets?name=${filename}`, {
+      args: ['--method', 'POST', '--header', 'Content-Type: application/octet-stream', '--input', archive],
+      status: 201,
+    });
+  if (!validId(asset.id) || asset.name !== filename || asset.state !== 'uploaded') {
+    throw new Error(`GitHub asset identity or state mismatch for release ${id}`);
+  }
+  client.verifyAsset(asset, record);
+  if (release.draft) {
+    const published = client.request(endpoint, { args: ['--method', 'PATCH', '-F', 'draft=false'] });
+    if (checkRelease(published, tag, id).draft) {throw new Error(`GitHub release ${id} is still a draft`);}
+  }
+  const completed = githubRelease(execute, directory, tag, { id, client });
+  const finalAsset = matchingAsset(completed, filename);
+  if (completed.draft || finalAsset?.id !== asset.id || finalAsset.state !== 'uploaded') {
+    throw new Error(`GitHub release ${id} is not fully published with the verified asset ${asset.id}`);
   }
 }
 
-function verifyGitHubAsset(execute, directory, record) {
-  const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'scaffold-release-asset-'));
-  try {
-    checked(execute, 'gh', ['release', 'download', record.tag, '--repo', REPOSITORY, '--pattern', record.filename, '--dir', temporary], directory, 'GitHub asset download');
-    if (integrity(path.join(temporary, record.filename)) !== record.integrity) {
-      throw new Error('GitHub asset integrity conflict: existing bytes differ; no overwrite performed');
-    }
-  } finally { fs.rmSync(temporary, { recursive: true, force: true }); }
-}
-
-function publishRelease({ directory = process.cwd(), tag, execute = executeCommand, log = console.log }) {
+function publishRelease({ directory = process.cwd(), tag, execute = executeCommand, log = console.log, wait }) {
   const identity = validateSource(directory, tag, execute);
   const output = path.join(directory, 'release-artifacts');
   const record = json(fs.readFileSync(path.join(output, 'release.json'), 'utf8'), 'Release handoff');
@@ -170,28 +275,10 @@ function publishRelease({ directory = process.cwd(), tag, execute = executeComma
   } else { throw new Error(`npm registry lookup failed: ${existing?.error?.code || lookup.stderr || 'unknown outcome'}`); }
 
   try {
-    let release = githubRelease(execute, directory, tag);
-    if (!release) {
-      checked(execute, 'gh', ['release', 'create', tag, '--repo', REPOSITORY, '--verify-tag', '--title', tag, '--generate-notes', '--draft'], directory, 'GitHub draft release creation');
-      release = githubRelease(execute, directory, tag);
-      if (!release) { throw new Error('GitHub release creation completed without a visible release'); }
-    }
-    const matches = release.assets.filter((asset) => asset.name === record.filename);
-    if (matches.length > 1) { throw new Error('GitHub release has conflicting duplicate assets'); }
-    if (matches.length === 0) {
-      checked(execute, 'gh', ['release', 'upload', tag, archive, '--repo', REPOSITORY], directory, 'GitHub asset upload');
-    }
-    verifyGitHubAsset(execute, directory, record);
-    if (release.draft) {
-      checked(execute, 'gh', ['release', 'edit', tag, '--repo', REPOSITORY, '--draft=false'], directory, 'GitHub release publication');
-    }
-    const completed = githubRelease(execute, directory, tag);
-    if (!completed || completed.draft || !completed.assets.some((asset) => asset.name === record.filename)) {
-      throw new Error('GitHub release is not fully published with the expected asset');
-    }
+    publishGitHub(execute, directory, record, archive, wait);
     log(`Published GitHub Release ${tag} with verified ${record.filename}`);
   } catch (error) {
-    throw new Error(`npm stage completed; GitHub Release remains incomplete or uncertain: ${error.message}`, { cause: error });
+    throw new Error(`npm stage completed; GitHub Release remains incomplete or uncertain for ${REPOSITORY}@${tag}; check existing releases before resuming: ${error.message}`, { cause: error });
   }
   return record;
 }
