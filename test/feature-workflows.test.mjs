@@ -123,6 +123,7 @@ function checkBodyEdits(root) {
   const procedure = 'skills/create-issue/references/issue-body.md';
   for (const caller of [
     'create-issue/SKILL.md',
+    'report-acceptance-results/references/contract.md',
     'orchestrate-issues/references/propagation.md',
     'propagate-issue-change/references/delivery.md',
   ]) {
@@ -183,6 +184,28 @@ function checkParentScope(root) {
   assert.ok(submit >= 0 && reassess > submit, 'review submission precedes reassessment');
 }
 
+function checkResultFormats(root) {
+  const contract = 'skills/report-acceptance-results/references/contract.md';
+  const formats = ['issue-comment/acceptance-report', 'review-request/description', 'conversation/development-result'];
+  const [issue, review, chat] = formats.map(name => {
+    const file = 'templates/' + name + '.md';
+    const relative = path.posix.relative(path.posix.dirname(contract), file);
+    assert.ok(read(root, contract).includes('](' + relative + ')'), 'Missing report format ' + name);
+    const body = read(root, file);
+    assert.equal(body, read(packageRoot, file));
+    assert.match(body, /^- \[ \] /m);
+    return body;
+  });
+  assert.ok(issue.startsWith('## Acceptance Criteria\n'));
+  const sections = issue.split(/^## /m);
+  assert.match(sections[1], /^- \[x\] /m);
+  assert.match(sections[2], /^Metadata\n/);
+  assert.match(review, /^## Review Focus$/m);
+  for (const body of [issue, review, chat]) {
+    assert.match(body, /<details>\s*<summary>.+<\/summary>[\s\S]+<\/details>/);
+  }
+}
+
 function checkReporting(root) {
   const reporter = 'report-acceptance-results';
   const contract = 'skills/' + reporter + '/references/contract.md';
@@ -202,6 +225,7 @@ for (const [scope, check] of [
   ['worker role declarations', checkWorkerRoles],
   ['parent feature scope and submission order', checkParentScope],
   ['shared reporting contract', checkReporting],
+  ['development result formats', checkResultFormats],
   ['shared issue body edits', checkBodyEdits],
   ['optional preparation methods', checkPreparation],
 ]) {

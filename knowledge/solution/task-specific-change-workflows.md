@@ -161,6 +161,18 @@ For an authorized GitHub source task including reporting, use the existing comme
 
 Publish the assignment, source, round or reason it does not apply, tested target, attributed results, decision references, shareable evidence and limits on the originating issue. A path private to the session cannot substantiate the report for readers. The Worker reads back the actual text and checks author, destination, native ID, link, assignment, round and commit. Return the tested SHA when available, technical judgment, native ID and link, readback status, remaining gaps, owners and next actions. Reporting grants no authority to push, submit reviews, notify other issues, label or close. Immediately escalate possible [cross-issue effects](cross-issue-change-propagation.md#early-discovery-and-read-only-impact-analysis) through the assigner.
 
+<a id="present-one-round-across-channels"></a>
+
+### Present one round across channels
+
+Use the original assigned criteria and evidence for every view. Count only verified successes. With no criteria, disclose the gap and omit the percentage. Completion alone cannot establish PASS. Keep judgment, reporting, delivery and human acceptance distinct.
+
+- The Worker opens each full issue comment with Acceptance Criteria, ordered checkboxes and completion totals. Explain each unchecked item as FAIL, BLOCKED or NOT TESTED. Metadata follows with verification, delivery, applicable parent, branch, commit, round, Worker and prior report link. Show the outcome, risks, outstanding items, owners and actions before folded implementation, test evidence, knowledge changes and traceability.
+- The delivery owner uses the confirmed report in the PR/MR description. Include summary, related issues, checklist and totals, review focus, verification by category and a report link. Fold technical details.
+- The responding agent gives a concise checklist, totals, outcome, test summary, revision, delivery status, available links and next action. Fold details where supported or point to accessible evidence. Standalone work stays in its original channel.
+
+Each technical recheck gets a new complete comment, even at the same commit. After confirming the current comment and any corrections, the Worker checks separate body-edit authority and reserves the originating issue body through the Coordinator. Read it afresh and verify the round is current. Change only corresponding checkbox marks in either direction, preserving other edits. Read back the combined result before releasing the reservation. Never apply stale results, guess changed or ambiguous criteria, or propagate child checks to a parent. Report unresolved access, mismatches and uncertain effects with owner and next action. Recover by checking existing effects and resuming only missing authorized updates without duplicating the comment.
+
 <a id="recover-or-correct-an-issue-report"></a>
 
 ### Recover or correct an issue report
@@ -402,3 +414,20 @@ Expected evidence:
 
 - The Worker preserves screenshots, event sources, unmeasured coverage and limitations. Contradictory totals or misplaced attachments return to the verification phase. The Worker runs no tests and gathers no new technical evidence during reporting. No reporting agent starts. Tool history and native text confirm the sole operator, source issue, assignment and attributed result. Restricted tasks produce no writes.
 - A lost response or uncertain predecessor prevents blind replay. Recovery after a lost response or confirmed transfer preserves the original assignment and round without repeating tests or duplicating the report. Transcription corrections keep the round. Counterevidence suspends reliance and produces a new judgment even on the same commit, with visible restrictions confirmed before rechecking a published result. Identify unobserved host and provider paths.
+
+<a id="compare-rounds-and-visible-results"></a>
+
+### Compare rounds and visible results
+
+Verifies:
+
+- [Maintainers can see progress and regressions](../problem/task-specific-change-workflows.md#maintainers-can-see-progress-and-regressions)
+
+Scope:
+
+- Worker, Coordinator and tracker interactions across rechecks and delivery on GitHub and GitLab, plus the conversation return.
+
+Expected evidence:
+
+- Compare assigned criteria and observations with actual comments, issue body revisions, PR/MR description and conversation. Check section order, totals, visible exceptions, folded evidence and links across a regression and later recovery.
+- An interrupted body update resumes independently. A stale retry, ambiguous match or missing permission cannot overwrite newer results or unrelated edits. History shows one complete report per judgment.

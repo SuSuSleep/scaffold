@@ -58,6 +58,8 @@ A technical result must identify the responsible party, tested scope, decisions,
 
 When formal reporting is part of the task, the party performing the verification must publish a faithful account on the originating issue and confirm its actual text there. Preserve the distinction between the technical judgment and successful reporting. Unavailable access leaves this obligation open. Keep errors, corrections and restrictions on reliance traceable to the original result. This also applies to [parent integration results](issue-orchestration.md#show-parent-acceptance-against-the-integrated-revision).
 
+Give maintainers a consistent view of criterion completion, verification, delivery, risks and next actions across the applicable issue comment, review request and conversation. Keep technical details available on demand. Preserve the full history of verification rounds and keep the source issue checklist current within authority.
+
 <a id="provide-a-reusable-feature-preparation-result"></a>
 
 ### Provide a reusable feature preparation result
@@ -243,6 +245,28 @@ Then:
 
 - The party that performed the verification publishes the result on the originating issue and confirms that the text attributes each result and limitation to its source. A required attachment for a different commit or totals contradicting success leave the affected result pending clarification. Reporting supplies no new technical judgment.
 - Uncertain publication remains open until verified. Resumption preserves confirmed effects. A transcription correction preserves the original decision. Counterevidence suspends reliance on the disputed conclusion until the limitation and responsibility are recorded and fresh results are confirmed.
+
+<a id="maintainers-can-see-progress-and-regressions"></a>
+
+### Maintainers can see progress and regressions
+
+For:
+
+- [Return results within the original assignment](#return-results-within-the-original-assignment)
+
+Given:
+
+- a formal assignment has an ordered set of criteria and an issue checklist.
+
+When:
+
+- verification leaves some items unmet, a recheck reverses an earlier result and a subsequent verified change goes to review.
+
+Then:
+
+- Each round has a full comment linking its predecessor when present. Acceptance Criteria comes first with every original criterion verbatim and in order, checked only for verified satisfaction. The count and percentage include every item in the denominator. Each unchecked item explains failure, blockage or missing verification. Metadata comes second.
+- The authorized issue checklist reflects both gains and regressions. Older rounds remain available. A blocked update is visible separately from the technical judgment.
+- The review description highlights what to review and links the report. The brief conversation gives progress and the next action. All applicable views agree for the same round and expose risks, blockers, limitations and decisions without expanding technical details.
 
 <a id="preparation-stops-at-the-requested-boundary"></a>
 

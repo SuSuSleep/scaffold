@@ -56,4 +56,6 @@ Track applicable review handoffs, evidence, unresolved obligations and owners. R
 
 ### Required Outcome
 
+For human-facing development results follow the [conversation format](../report-acceptance-results/references/contract.md#present-the-result) for each reported outcome. Preserve required handoff evidence.
+
 Return inspected scope, assignments, confirmed and partial effects, gaps, questions with evidence and options, verification limits and next actions. Preserve scope, queue, progress and ownership. Within authorized recurrence and retry limits continue with bounded waiting or verify the scheduled invocation and disclose its execution context. Otherwise finish this pass and report the limit. Do not install a scheduler, start a daemon or promise a wakeup.

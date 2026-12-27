@@ -85,6 +85,8 @@ Map the accepted scenarios and preserved interactions to results for the deliver
 
 Publish the assignment, tested commit, item results, judgment, shareable evidence and limits on the source issue, including terminal failure or blockage. Return confirmed results for authorized PR/MR submission before reassessment of later requirements. Return the tested SHA, judgment, confirmed comment ID and link, and any gaps with owner and next action. Keep detailed results on the issue. Hold delivery if evidence or readback is missing. Reverify and report every changed target.
 
+For human-facing development results follow the [conversation format](../report-acceptance-results/references/contract.md#present-the-result) for each reported outcome. Preserve required handoff evidence.
+
 For standalone work return evidence through the original channel. A reference issue alone creates no reporting task. Keep delivery and closure within the caller's actual authority.
 
 ## Phase — Arrange parent review

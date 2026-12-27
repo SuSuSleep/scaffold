@@ -18,6 +18,8 @@ Bring the implementation into compliance with an accepted change while preservin
 
 These conditions apply to standalone entry, declared reuse and host handoffs. When called by a feature or repair Worker, stay in that Worker's session and workspace. Return the evidence to the calling phase for task judgment and any formal reporting in the same session. Do not start an implementation subagent or publish an acceptance report from this method.
 
+For human-facing development results follow the [conversation format](../report-acceptance-results/references/contract.md#present-the-result) for each reported outcome. Preserve required handoff evidence.
+
 Standalone technical work returns through the original channel, even with an issue link. Keep the tested revision, originals, limits, progress and responsible owner there. Resume from that handoff and workspace after interruption. Recheck counterevidence there without creating an issue or requiring platform readback.
 
 ## Phases
