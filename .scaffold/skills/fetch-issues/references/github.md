@@ -15,7 +15,7 @@ gh issue list --repo "$github_repository" --state "$issue_state" --limit 30 \
   --json number,title,state,assignees,labels,updatedAt,url
 ```
 
-This example covers a bounded general list. For queue discovery use the narrower field set below. Supply the user's supported `--label`, `--assignee`, `--author`, `--milestone`, or `--search` conditions. Use installed help or tool schemas to check uncertain syntax and supported fields. Derive selection criteria from the request and project mapping. Preserve Boolean meaning; for example, repeated label filters and search expressions can have different conjunction semantics. Do not manufacture unsupported flags to express a custom status or ordering.
+For this bounded general list, preserve the requested filters and Boolean meaning. Check supported options for custom status, ordering and field selection. Queue discovery uses fewer fields.
 
 The REST repository route is `GET /repos/{owner}/{repo}/issues`, with `state=open|closed|all`, pagination, labels and other documented query parameters. Its results may include pull requests; exclude objects with a `pull_request` field before counting or limiting issues. Search operations must target issues and the intended repository explicitly. Bind API access to the selected host; Enterprise installations need their own API base rather than an assumed `api.github.com` URL.
 
@@ -44,7 +44,7 @@ Use only the requested queues and the fields needed for discovery. For a single 
 
 For a request matching either queue, if the ordinary queue uses `ready` and reassessment uses `revisit`, an issue labeled `In Review` and `revisit` qualifies through `revisit`. `In Review` alone does not qualify under this mapping. An issue with both queue labels appears once with both reasons.
 
-For REST with `gh`, resolve the host and owner/repository separately. Check the repository label catalog. Run the second command once per requested, verified queue label. Set `queue_label` to that label. Adapt the lifecycle, common filters, sort and returned fields to the request. The example orders by most recently updated. Project only the fields needed, even if the API returns more. Leave out `body` and `assignees` unless needed for the task. A feature description alone does not require an extra `gh issue view` call.
+Resolve host and owner/repository separately. Check the label catalog, then run one query per verified queue label. Adapt state, filters, sort and fields. Omit body, assignees and detail calls unless needed.
 
 ```bash
 gh api --hostname "$host" --paginate "repos/$owner_repo/labels?per_page=100" --jq '.[].name'

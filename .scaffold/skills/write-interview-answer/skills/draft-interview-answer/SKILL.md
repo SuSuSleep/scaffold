@@ -5,7 +5,7 @@ description: Internal direct-writing method for a spoken English interview answe
 
 # Draft Interview Answer
 
-Apply the accompanying direct-writing Prompt to the supplied context. Let the interview question determine which experience details matter. Write directly in natural paragraphs; a separate Narrative Plan is not required.
+Apply the direct-writing Prompt. Select details by the question. No Narrative Plan is needed.
 
 Treat company/role/culture context as guidance for emphasis, never as evidence of the candidate's motives or experience. Use the supplied source facts as the factual basis. Writing instructions and other available methods do not supply additional story facts. Do not invent metrics, causal links, outcomes, or personal reflections.
 

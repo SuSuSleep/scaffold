@@ -50,7 +50,3 @@ When evidence, a trusted baseline or an owner decision is missing, leave the aff
 Give a concise account in the caller's working brief. Group identical effects when their evidence and scope agree. Include the baseline and sources, classification, affected locator or proposed subject, action, current and proposed meaning, reason, dependent changes, verification implications, limits and unresolved prerequisites as applicable. No separate file or fixed response format is required.
 
 Distinguish a supported proposal for independent reconciliation, checked coverage without a durable change, and unresolved portions. A Reuse or No Impact finding alone cannot authorize implementation. When the evidence or proposal changes, recheck affected conclusions and their dependents.
-
-## Example
-
-An accepted checkout rule already rejects nonpositive quantities before charging. A negative charge can justify repairing the implementation while reusing that rule. The incident's temporary request ID has no durable impact. If the project also needs a previously missing verification expectation for the absence of a charge, propose creating that item under the applicable existing subject and link it to the relevant acceptance condition. The requirement itself can stay unchanged.

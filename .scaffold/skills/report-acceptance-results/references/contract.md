@@ -71,8 +71,8 @@ Use one procedure for standalone, child and parent features and repairs. The Coo
 
 ## Handle cross-issue effects immediately
 
-Raise possible effects to the assigner immediately. A Worker passes them up the chain and retains responsibility until acknowledged. The Coordinator or standalone main agent starts read-only impact analysis immediately under the collaboration Rule, even while publication is pending. Trace references, dependencies, criteria, evidence, recipients, uncertainty and owners. Hold only affected work. Do not redefine requirements.
+Report through the assigner now and retain ownership until acknowledged. The Coordinator or standalone main agent starts read-only impact analysis under the collaboration Rule even during publication. Hold only affected work. Never redefine requirements.
 
-Only after human confirmation of the problem, notification content and targets and required acceptance and authority may the designated sender act. Send immediately with a distinct comment and native ID per decision per destination. Read back the body before checking or applying a required marker. These notices are separate from acceptance reports.
+After human confirmation of problem, message and targets, required acceptance and authorization, send a distinct Comment per decision and destination immediately. Verify before marking. Separate notices from reports.
 
-On recovery inspect each actual comment, marker, follow-up, return link and later disposition. Repair only confirmed omissions, such as a still-required missing marker. A receipt contradicting text or an uncertain effect blocks resending, replacement and marking for that item. Preserve verified work elsewhere. The receiving Coordinator verifies each disposition and its evidence before clearing a marker. Keep parent obligations open until required sends, reassessments, rechecks and current integration evidence are complete.
+Follow [delivery recovery](../../propagate-issue-change/references/delivery.md). Never resend, replace or mark uncertain effects. Verify dispositions before clearing markers. Parent completion needs verified sends, reassessments, rechecks and current integration evidence.

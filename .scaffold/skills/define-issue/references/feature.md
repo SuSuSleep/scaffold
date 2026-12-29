@@ -24,5 +24,3 @@ Describe observable success, important boundary and failure cases, and preserved
 
 - **Ready for Reporting** — An identifiable user need, current limitation and observable desired difference are clear in a concrete scenario. Scope questions may remain. The reporter need not design the solution.
 - **Ready for Implementation** — Reporting criteria hold. The collaboration analysis supports a justified approach, scope and dependencies. Material ownership, compatibility, failure and transition decisions are settled. Acceptance covers new behavior and preserved interactions, and the knowledge impact is explicit.
-
-**Example** — A customer wants to cancel an order before dispatch. The request can be reported while paid-order eligibility is open. Trace reservation release, delayed payment callbacks, dispatch and old clients before choosing a state transition. A proposed cancel endpoint alone leaves those decisions unresolved.

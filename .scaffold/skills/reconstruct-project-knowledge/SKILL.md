@@ -97,6 +97,4 @@ Reconstructed knowledge is internally consistent, supported by evidence, and exp
 
 ## Required Outcomes
 
-- The selected repository area has evidence-based durable knowledge suitable for future human and agent work.
-- Important inference and unresolved uncertainty remain visible.
-- Equivalent existing content and genuine gaps are distinguished against the active representation; independent reconstruction precedes consolidated questions, and dependent work waits for actual answers.
+- Distinguish existing coverage and gaps. Preserve evidence, inferences, unanswered questions and dependent holds.

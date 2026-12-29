@@ -77,9 +77,7 @@ Results retain target/type/status identity, required filters, and honest paginat
 
 ### Required Outcome
 
-The user receives actionable issue information and can distinguish complete, bounded, partial, and unavailable results.
+State the target, filters, state mapping, order and inspected pages. Distinguish complete, bounded, partial, empty and inaccessible results within actual visibility. Claim totals only if verified.
 
-- State provider/host, repository/project, applied state/status mapping, filters, ordering, and result/page coverage. Do not present a retrieved count as a repository-wide total unless that total is verified. Even exhausted pagination covers only issues visible to the current credentials; do not imply visibility into confidential issues.
-- For queue discovery use the limited field set above. For other lists, normally return issue number/IID, title, native lifecycle, requested workflow status with its source, assignees, labels, updated time, and a clickable issue URL where available. Omit irrelevant columns and identify unavailable requested fields rather than guessing them.
-- For a detail request, summarize the issue and relevant requested discussion while preserving its factual boundaries and links. Clearly mark incomplete discussion coverage.
-- Report no matches, partial results, or unavailable access accurately. Return evidence and limits to the immediate caller. Draw no conclusions about semantic impact, eligibility, knowledge acceptance or overall completion. Never claim, dispatch, comment or change the tracker.
+- Keep discovery fields limited. Return relevant list fields, sourced status and links. Mark unavailable fields, missing discussion ranges and uncertainty.
+- Return evidence to the caller. Leave impact, eligibility, acceptance and completion to them. Never claim, dispatch, comment or change the tracker.

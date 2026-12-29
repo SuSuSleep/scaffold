@@ -34,21 +34,21 @@ The proposed semantic delta, its classification decisions and material relations
 
 #### Goal
 
-Update candidate Project Knowledge from the proposal and current resolvable findings.
+Prepare an independent update. Give both roles pending questions and dependencies. Each inspects current evidence and finishes independent work without assuming answers or expanding dependent questions.
 
 #### Required Outcome
 
-A fresh writer subagent executes `update-knowledge`, independently inspects the current repository, and updates the candidate state with the classification decisions and material relationships represented. Supply pending questions and their dependencies with the assignment. The writer completes independently resolvable work within scope, preserves unresolved baseline portions or explicit candidate uncertainty, and returns questions with evidence and blocked work to the coordinating host. It must not assume an unanswered decision or extend dependent inferences, edits, or follow-up questions from it. The writer has no authority to accept the result.
+A fresh writer subagent executes `update-knowledge`. Represent classifications and relationships, preserve unresolved baselines or uncertainty, return evidence, questions and blocked work. No acceptance authority.
 
 ### Phase — Independently Review Candidate
 
 #### Goal
 
-Determine whether the current candidate state is semantically acceptable.
+Check the current proposal independently.
 
 #### Required Outcome
 
-A distinct fresh reviewer subagent executes `review-change`. It independently inspects the Git baseline, candidate Project-Knowledge diff, current repository, proposed intent, materially affected knowledge, and applicable guidance. Supply pending questions and their dependencies with the assignment. The reviewer completes all independently assessable checks within scope and returns the available findings together rather than stopping at the first question. It identifies blocked checks without guessing answers or treating unreviewed dependent portions as acceptable. The reviewer does not modify reviewed Project Knowledge.
+A distinct fresh reviewer subagent executes `review-change`. Inspect Git baseline, candidate Project-Knowledge diff, repository, intent, affected knowledge and guidance. Return findings together, identifying blocked checks without passing them. Never edit reviewed knowledge.
 
 ### Phase — Resolve Review Result
 

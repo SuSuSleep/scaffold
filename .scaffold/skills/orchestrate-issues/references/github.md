@@ -1,6 +1,6 @@
 # GitHub Coordination
 
-Use the selected GitHub host and full `owner/repository`, including Enterprise hosts. Use the declared read-only `fetch-issues` path for issue queries. Check returned type, native identity, filters and pagination before selection. Verify claim and write authority separately.
+Keep the selected GitHub host and owner/repository. Use `fetch-issues` read-only. Check identity, type, filters and pages before selection. Verify each write or claim separately.
 
 Reconcile native Sub-issues with Work Items and Parent links. Verify both Body directions and any permitted fallback before counting membership. Use a native blocker only for an equivalent prerequisite.
 
@@ -12,7 +12,7 @@ Reconcile native Sub-issues with Work Items and Parent links. Verify both Body d
 
 ## Review Delivery and Recovery
 
-- Prefer sufficient connected issue/PR/Project capabilities; otherwise use authenticated same-host `gh` or API access. Inspect actual schemas/help for supported fields and operations before writing.
+- Prefer capable integrations, then authenticated same-host `gh` or API. Check supported operations before writing.
 - Inspect PRs for the intended head repository, head branch, base, and actual commit. Account for forks, closed/merged requests, pagination, and changed commits; a matching title is not task identity. Create a PR only when absence is established and the branch is verified.
 - GitHub's repository PR API is `/repos/{owner}/{repo}/pulls`. Issue reporting uses `/repos/{owner}/{repo}/issues/{issue_number}/comments`; Project-field writes require the appropriate Project interface. Use structured bodies or body files so issue text is not interpreted as shell code.
 - Preserve the existing PR/comment identity or an established task report marker for recovery. Verify the relevant author and contents rather than trusting any comment that repeats a marker. Ambiguous write completion requires lookup before another create.

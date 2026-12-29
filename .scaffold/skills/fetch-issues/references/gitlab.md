@@ -15,7 +15,7 @@ glab issue list --repo "$gitlab_project_url" --closed \
   --output json --page 1 --per-page 30
 ```
 
-This example reads one page of closed issues. The CLI defaults to open issues; use `--closed` for closed issues or `--all` for all lifecycle states. Page/per-page options remain separate. Check installed help rather than assuming a GitHub-style `--state` flag. Supported conditions include labels, assignee, author, milestone, search, dates, and ordering; preserve the user's conjunction/disjunction meaning and actual result bound.
+This reads one page. Check installed CLI options. Preserve the requested filter logic, ordering, bounds and pagination separately from lifecycle.
 
 Use `GET /projects/:id/issues` for a project query with explicit `scope=all` where appropriate, `state=opened|closed|all`, and the requested supported filters. Encode a full namespace/project path as one project identifier without losing subgroup separators. Avoid substituting global `/issues`, whose scope/defaults can narrow results to the authenticated user's issues and whose availability differs by installation. For an explicitly requested group scope, use that group's supported issue interface.
 

@@ -40,11 +40,11 @@ The change intent, applicable guidance, relevant durable knowledge, and authorit
 
 #### Goal
 
-Elicit the decisions needed to understand the intended change without silently filling material gaps.
+Build an evidence-based decision tree for scope, constraints and observable success.
 
 #### Required Outcome
 
-The intent is represented as a decision tree. The user and agent share a detailed, evidence-informed picture of the desired outcome, scope, constraints, and observable success; material uncertainty is either resolved or explicitly retained for reconciliation or an owner decision.
+Retain material uncertainty for the owner or reconciliation.
 
 #### Method
 
@@ -75,23 +75,15 @@ Trace the proposed effects with `analyze-change-impact`. Use `analyze-knowledge-
 
 #### Goal
 
-Provide `reconcile-project-change` with a sufficiently defined, non-mutating proposal when durable changes remain. Otherwise return the checked coverage or limits to the caller.
+Return a proposal, checked coverage or limits.
 
 #### Required Outcome
 
-For a proposed delta, carry the knowledge impact findings into the handoff alongside the intent, scope, non-goals, decisions, rationale, acceptance scenarios, assumptions and remaining questions. Distinguish a sufficiently defined proposal for `reconcile-project-change` from any parts still awaiting evidence or a decision. A proposal has no acceptance authority.
-
-Do not create, edit, or draft Project Knowledge documents in this Workflow. `reconcile-project-change` owns candidate-document editing through its fresh `update-knowledge` writer, followed by independent review and any required owner decision.
+Pass intent, scope, exclusions, decisions, rationale, scenarios, assumptions, knowledge impact and questions to `reconcile-project-change`. Separate ready and pending portions. Do not draft, edit or accept Project Knowledge. Only reconciliation's fresh writer edits, followed by independent review and required owner decisions.
 
 ## Required Outcomes
 
-- Intent and expected outcome are understood.
-- Relevant existing knowledge and Project Rules are considered.
-- A detailed shared change picture is established through evidence gathering and prerequisite-aware questioning.
-- Material ambiguities are resolved or explicitly recorded.
-- Conflicts with existing project knowledge are addressed.
-- The intended knowledge delta is established without assuming knowledge is append-only.
-- A proposed Project Knowledge delta is sufficiently defined for `reconcile-project-change`, or the caller receives the evidence for unchanged coverage or the outstanding prerequisite.
+- Resolve or expose conflicts and gaps against existing knowledge and Rules. Supply the delta including replacements or return unchanged coverage and remaining prerequisites.
 
 ## Conditional Outcomes
 

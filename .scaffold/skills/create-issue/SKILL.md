@@ -36,14 +36,12 @@ The source material, scope, applicable project evidence and prior assessment, if
 ### Method
 
 - For a report or plan draft, apply `assess-issue` to the request and available definition. Preserve supported findings and prior decisions. Recheck only changed or uncertain claims. Resolve factual gaps with focused reads before asking the reporter. Keep observations, accepted behavior, proposed outcomes and suggestions distinct.
-- For a suspected bug, identify the action and actual result first. If these are unclear, ask what the person did and saw, or request one redacted example. If the expectation is disputed, ask what should have happened and why. An intermittent report can use the last occurrence instead of a reliable reproduction.
-- For a feature, identify who needs what outcome and the current limitation. If the request only names a mechanism, ask for a representative use and observable success. Ask about a boundary such as permissions only when it affects the described scope. Leave technical design and impact analysis to later work.
-- Group currently answerable questions and explain what each answer changes. Update only affected parts after replies. Skip optional details that would not change the report. Do not require a diagnosis, a design or a completed test plan.
-- For mixed requests, explain the distinct outcomes and dependencies. Preserve related context in one report when it serves one outcome. For independent reports, flag the distinction and preserve each draft until the intended filing scope is clear. For a feature split, use the supplied plan. Return any missing division of responsibilities to the host for definition.
+- Use the shared type criteria. Ask only material, currently answerable questions together, explaining their effects. Revisit affected findings on reply. A last occurrence can replace repeatable steps. Clarify mechanisms through a use and observable result.
+- Separate independent outcomes, preserve related context and dependencies. Keep drafts pending unclear filing scope. Use the supplied split or return missing responsibilities to the host.
 
 ### Output and gate
 
-Aim for **Ready for Reporting** under the shared type standard. Keep a partial draft and ask for the missing information if this level is unsupported. Do not force a classification. If the caller requests deeper analysis, return the brief to the host for a separate `define-issue` task. Filing a clear report never requires **Ready for Implementation**.
+Require **Ready for Reporting** to file, never **Ready for Implementation**. Keep partial drafts, uncertainties and questions. Return deeper analysis to the host for a separate `define-issue` task.
 
 For an isolated relationship, comment, marker or verification operation, identify the exact change and applicable existing issue instead of requiring a new report.
 
@@ -63,9 +61,9 @@ The assessment, reporter's language and examples, project writing conventions an
 
 ### Method
 
-- For a direct report read the applicable local [Bug](../../templates/issue/bug-report.md) or [Feature](../../templates/issue/feature-request.md) template. Use it as a writing aid. Preserve equivalent information in a requested or project-required format. If a template is unavailable, use the prompts below.
-- **Bug** — Title the observable failure and trigger. Describe impact, starting conditions, steps or last occurrence, actual and expected results, and useful diagnostics. Give an observable check for recovery and a working control when supported. Attribute unconfirmed explanations to their source.
-- **Feature** — Title the user outcome. Describe the need, current limitation, desired scenario, known interactions, preserved behavior and scope exclusions. Turn supported examples into unchecked acceptance criteria with a starting condition, action and observable outcome. Keep undecided cases in open questions.
+- For direct reports use the local [Bug](../../templates/issue/bug-report.md) or [Feature](../../templates/issue/feature-request.md) template or requested equivalent. If unavailable, preserve the same substance.
+- **Bug** — Name symptom and trigger. Include impact, conditions, steps or last occurrence, actual and expected results, diagnostics, recovery check and any control. Attribute hypotheses.
+- **Feature** — Name the outcome. Include need, limitation, scenario, interactions, invariants and exclusions. Give unchecked criteria with starting state, action and observation. Leave undecided cases open.
 - When a definition exists, preserve shareable diagnosis or collaboration findings, the proposed approach and rationale, affected behavior, acceptance criteria and unresolved decisions. Summarize material changes to existing obligations or design, with safe source links or a revision where useful. Keep the detailed knowledge analysis in the handoff. Keep hypotheses and unaccepted proposals clearly qualified.
 - Use the caller's language unless the destination requires another. Remove template instructions, placeholders, sample text and empty sections. Redact credentials, personal information, private paths and inaccessible internal material. Preserve relevant evidence using shareable links or concise sanitized excerpts. Avoid unintended mentions, automation commands and other tracker actions.
 - Compare the draft with the original request and answers. Check that no requirement was lost, no suggestion became a decision, and no unperformed verification appears complete. Apply the assessment to changed meaning only. Keep the internal task brief separate from the public body.
@@ -141,4 +139,4 @@ For each work code return available identity, number or IID, title and URL. Acco
 
 ## Template adoption
 
-During deliberate update review, compare local `issue/bug.md` with `issue/bug-report.md` and `issue/feature.md` with `issue/feature-request.md`. Carry forward project prompts and custom fields, reconcile competing versions, and update local references before retiring old names. Review the tracking, work-item and two comment prompts with these Skills. Verify all six paths under the project's `.scaffold/templates/`. Do not overwrite custom content or migrate files while drafting.
+Only during update review, map legacy issue/bug.md and issue/feature.md to bug-report.md and feature-request.md. Reconcile custom content and references before retiring names. Verify both replacements, tracking, work-item and two comment templates. Never migrate during drafting.

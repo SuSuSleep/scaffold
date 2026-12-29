@@ -1,6 +1,6 @@
 # GitLab Coordination
 
-Use the selected GitLab host and full project identity, retaining every subgroup segment. Use the declared read-only `fetch-issues` path for issue queries. Check returned type, native identity, filters and pagination before selection. Verify claim and write authority separately.
+Keep the GitLab host and complete subgroup path. Use `fetch-issues` read-only. Check type, identity, filters and pages before selection. Verify each claim or write separately.
 
 Use reciprocal Work Items and Parent links on ordinary issues by default. Linked Items alone cannot establish direction. Verify any project-specific hierarchy on the actual deployment before using it.
 
@@ -12,7 +12,7 @@ Use reciprocal Work Items and Parent links on ordinary issues by default. Linked
 
 ## Review Delivery and Recovery
 
-- Prefer sufficient connected issue/MR/work-item capabilities; otherwise use authenticated same-host `glab` or API access. Inspect available schemas/help and server support rather than manufacturing status flags.
+- Prefer capable integrations, then authenticated same-host `glab` or API. Verify server support and status fields.
 - Inspect MRs for the actual source and target projects, branches, target base, and verified source commit. A fork can have a branch with the same name; a matching source-branch string alone does not establish identity. Account for existing closed/merged MRs and pagination before creating a request.
 - The project MR API is `/projects/:id/merge_requests`. Issue reporting uses `/projects/:id/issues/:issue_iid/notes`; use supported status/label/assignment interfaces for claims. Use structured request bodies or body files and preserve the selected host.
 - Retain MR IID, note ID, or the project's established report marker. When recovering, inspect note authors/content and existing requests before repeating uncertain creates. A failed lookup is not evidence that no note or MR exists.

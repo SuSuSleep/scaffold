@@ -43,11 +43,11 @@ The accepted baseline, candidate diff, intended semantic change, classification 
 
 #### Goal
 
-Identify knowledge that depends on or is contradicted by the intended change.
+Check affected dependencies before editing.
 
 #### Required Outcome
 
-Check the proposed effects with `analyze-change-impact`. Apply `analyze-knowledge-impact` to recheck the caller's findings against the accepted baseline and current candidate. Identify missing or stale coverage, material relationship effects and remaining consistency updates. Preserve valid candidate changes, avoid duplicate objects and report conflicts with their evidence. Complete this analysis before editing.
+Use `analyze-change-impact` and `analyze-knowledge-impact` against baseline and current candidate. Preserve valid changes. Identify gaps, stale relationships, duplicate risks and conflicts with evidence.
 
 #### Relevant Knowledge
 
@@ -62,11 +62,11 @@ Check the proposed effects with `analyze-change-impact`. Apply `analyze-knowledg
 
 #### Goal
 
-Make the semantic change while restoring candidate knowledge consistency.
+Restore consistency within scope.
 
 #### Required Outcome
 
-Resolvable stale knowledge is corrected, removed, or explicitly superseded; classification decisions and material relationships are represented; each affected field is completed according to the selected Template's local instructions when applicable; and the candidate is ready for independent review. Necessary semantic migration is identified for deliberate handling. Only the reconciliation coordinator can accept the candidate after independent review.
+Repair, remove or supersede stale claims. Complete fields under the selected Template's local instructions. Preserve classification and relationships. Flag semantic migrations and return for independent review. Only the reconciliation coordinator accepts.
 
 Complete independently resolvable changes within scope and return all available user-needed questions, evidence, alternatives and effects, and blocked work to the coordinator. Preserve unresolved baseline portions or explicit candidate uncertainty. Do not assume an unanswered owner decision, extend dependent reasoning or edits, or generate follow-up questions that rely on its answer. An uncertainty label does not authorize those extensions. Partial replies release only settled dependencies; silence or elapsed time does not supply an answer. Question batching and user clarification belong to the coordinating reconciliation workflow.
 

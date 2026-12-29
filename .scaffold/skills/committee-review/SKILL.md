@@ -90,7 +90,3 @@ Disclose incomplete review. The caller may continue other authorized work subjec
 Return a concise summary with subject, version, scope, focus, both results and remaining actions. Include or link the common task, source versions, seat configurations, coverage, original findings, individual votes, decisions, dissent and limits. Trace each correction to its root cause, evidence, change, reason, submission, result, related items and actual human answers. Retain useful progress for unfinished work. Exclude secrets, private conversations and hidden reasoning.
 
 Supply a portable draft if no shared location is accessible and state the limitation. Only an authorized caller may append a published update linking the intact prior version. Otherwise return a draft. Clear unnecessary temporary material and leave durable decisions to the separate knowledge process.
-
-For example, this draft can accompany accessible source reports.
-
-> Export proposal v2, re-review 1, timeout coverage. See v1 finding F1 and the linked seat reports. No child owned timeout display, so v2 assigns it to Download and adds a failure check. A and B found the change effective. C stopped before replying, then quota ran out. PARTIAL. F1 remains ADDRESSED and blocking. Resume C on F1 after rechecking v2 and execution state. Other v1 coverage is unchanged.

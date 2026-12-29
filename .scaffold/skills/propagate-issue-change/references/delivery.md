@@ -21,16 +21,14 @@ Check provider, actual host, full project, native issue number or IID, lifecycle
 
 ## Recover by effect
 
-The original sender checks the intended destination, source, difference, version, author, returned IDs, timing and existing platform evidence. Use the same checks after timeout, interruption or lost acknowledgment. An incomplete lookup cannot establish absence.
-
-If the returned Comment ID reads back with a different author or conflicting content, keep the original write unresolved even if the full comment list shows the same mismatch. A mismatch alone establishes neither a missing notice nor a new decision. Retain the receipt and compare the original Comment with the submitted text and approved source. Report any persistent conflict to the owner. Once verified, reuse that Comment and complete only proven omissions.
+The original sender rechecks destination, author, source version, change, IDs, timing and actual effects on interruption or lost receipt. Incomplete lookup cannot prove absence.
 
 | Evidence | Next action |
 | --- | --- |
-| Comment uncertain | Resolve the original write. Neither resend nor mark while uncertain. |
-| Comment verified, marker missing | Check prior delivery and settlement. If marking remains due and safe, complete just that operation and verify it. Even a recipient response alone cannot establish marking. |
-| Prior verified delivery and linked settlement for that notification | Preserve settlement. Do not mark again. |
-| Follow-up created, return link unconfirmed | Check both directions and repair only proven omissions. |
-| Access missing or operation still unknown | Retain ownership, evidence and required action. Resume automatically when resolved within authority. A reminder cannot complete delivery. |
+| Uncertain or contradictory receipt | Keep the receipt pending. Check original text and approved source, escalate persistent mismatch even if the list agrees. No resend, correction or marking. |
+| Verified Comment without marker | Check settlement. Repair only a due, safe omission and verify. A reply alone cannot prove marking. |
+| Verified delivery with linked settlement | Never re-mark. |
+| Follow-up created | Check both directions and repair only proven omissions. |
+| Missing access or uncertain effect | Retain owner, evidence and action. Resume when resolved within authority. |
 
 Release a target only after all applicable operations are confirmed or ownership transfer is verified. Transfer preserves the obligation.

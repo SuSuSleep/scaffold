@@ -63,6 +63,6 @@ Update the caller's task brief with the source and coverage limits, intent and r
 
 ## Examples
 
-- **Ready** — A checkout report gives a negative quantity and the resulting charge. The contract requires rejection. Start reproduction even if the optional environment fields are blank and the reporter blames rounding.
-- **Investigate** — An issue labeled bug asks for a new cancellation option. Eligibility for paid orders is undecided. Trace when payment can complete and which states reach dispatch. Hold eligibility rules and refund design until the scope is settled.
-- **Blocked** — “It failed again” refers only to a missing attachment. After checking available discussion and finding no identifiable operation, ask for the action and observed error or a redacted copy of the attachment.
+- **Ready** — Reproduce an identifiable defect before its cause is established.
+- **Investigate** — Trace reachable states while a scope decision is pending.
+- **Blocked** — With only a missing attachment, request the action and symptom or a redacted copy.

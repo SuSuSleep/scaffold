@@ -80,9 +80,4 @@ Continue all independently assessable checks within scope and return the availab
 
 ## Required Outcomes
 
-- Semantic concepts are valid.
-- The active Knowledge Schema is satisfied.
-- Important relationships are consistent.
-- Applicable Project Rules are satisfied.
-- The reviewer reports `ACCEPTABLE` or `NOT ACCEPTABLE` with concrete findings.
-- The reviewer leaves Project Knowledge unmodified.
+- Return `ACCEPTABLE` or `NOT ACCEPTABLE` with findings to the coordinator. Remain read-only.

@@ -19,11 +19,11 @@ Deliberately add or replace a project-local Knowledge Model, Knowledge Schema, S
 
 #### Goal
 
-Identify the active project-local artifact, package candidate when relevant, and dependent knowledge or guidance.
+Identify the local artifact and relevant package version.
 
 #### Required Outcome
 
-The artifact identity, active source, resolution behavior, and relevant dependencies are understood.
+Establish active source, resolution and dependencies.
 
 #### Suggested Skills
 
@@ -33,21 +33,21 @@ The artifact identity, active source, resolution behavior, and relevant dependen
 
 #### Goal
 
-Specify the intended addition or full replacement and its rationale.
+Define and justify the change.
 
 #### Required Outcome
 
-The proposed artifact change is sufficiently defined without assuming partial inheritance from the shared artifact.
+Specify addition or full replacement without inheritance.
 
 ### Phase — Determine Resolution Semantics
 
 #### Goal
 
-Confirm the artifact’s defined replacement behavior.
+Check the artifact type.
 
 #### Required Outcome
 
-Knowledge Model, Knowledge Schema, Skill, or Template is treated as a full replacement by identity. Project Rules are redirected to `evolve-project-rules` because their collection semantics differ.
+Replace Model, Schema, Skill or Template by identity. Route Rules to `evolve-project-rules`.
 
 ### Phase — Review Dependency and Update Impact
 
@@ -67,11 +67,11 @@ Affected workflows, skills, templates, project knowledge, and package-candidate 
 
 #### Goal
 
-Make the deliberate project-local artifact update.
+Apply the local update.
 
 #### Required Outcome
 
-The project-local artifact is changed deliberately, with no automatic content-level merge from a package candidate.
+No automatic package content merge.
 
 ### Phase — Reconcile Affected Knowledge or Guidance
 

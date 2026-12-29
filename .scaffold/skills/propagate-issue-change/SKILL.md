@@ -31,6 +31,5 @@ Separate confirmed recipients from provisional effects, local exclusions, unreso
 
 Each required effect has a verified result or a named owner and remaining action. Start [delivery and recovery](references/delivery.md) immediately for each confirmed, authorized decision and recipient. Do not wait for other analyses, workers, implementation, merge or the next poll.
 
-- Send one separate Change Notification Comment per distinct decision per recipient. Each needs its own native comment ID, even when decisions arrive together or share a source.
-- Recheck the substantive decision, recipient and prior effects. Reserve a single sender. Append and verify the notification before applying and verifying `needs-reassessment` or the project's equivalent on open issues. Notify closed issues and verify any required follow-up and return links.
-- Retain incomplete sends across interruptions. Recheck uncertain effects before retrying. If a Comment readback conflicts with its write receipt, keep delivery unverified. Do not resend, post a correction or mark that decision while the conflict remains. Return actual sources, recipients, verified operations and remaining gaps to the caller. Propagation completes only when all required targets and links are verified. The sender neither schedules nor waits for recipient assessment.
+- Confirm the decision, target, single sender and prior effects. Verify one distinct native Comment per decision and recipient before marking open issues. Notify closed issues and verify needed follow-ups and links.
+- Recover unfinished sends per delivery guidance. Never resend, correct or mark a conflicting receipt. Return sources, targets, effects and gaps. Require every delivery and link verified, without scheduling or awaiting assessment.

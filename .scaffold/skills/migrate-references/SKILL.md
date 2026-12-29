@@ -95,9 +95,9 @@ Demonstrate that affected references resolve and retain their supported meaning.
 
 #### Required Outcome
 
-Search again for former locators and inspect the diff. Account for remaining occurrences: deliberate historical descriptions differ from live references needing repair. Check affected paths and object locators from their actual referring locations, including local fragments after title changes and outgoing links after moves. Confirm that referenceable titles/fragments are unambiguous under the active Schema, resolved conflicts preserve the accepted meanings and relationships, and independent knowledge review covers the result. Confirm obsolete files, old locator aliases, and redirect stubs are absent. A syntactically valid link or a conflict-free Git merge does not establish semantic preservation.
+Repeat the original search and inspect the diff. Distinguish historical mentions from live references. Check actual referring paths, outgoing links, fragments and Schema uniqueness. Confirm preserved meaning, relationships and independent review. Verify obsolete files, aliases and redirects are gone.
 
-Report completed checks, assessed scope, exclusions, external-reference limits, and unresolved work. Missing targets, unsupported mappings, unresolved document/object conflicts, unreviewed source or target changes, or incomplete searches prevent a claim of complete migration. Do not add a deterministic semantic validator or a new agent runtime.
+Report scope, evidence, exclusions and external limits. Any unresolved mapping, conflict, missing target, incomplete search or unreviewed change prevents completion. Do not build a semantic validator or agent runtime.
 
 #### Suggested Skills
 

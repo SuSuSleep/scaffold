@@ -7,7 +7,7 @@ description: Analyze an observed finding to determine whether reusable Project K
 
 ## Goal
 
-Convert a discovered problem into durable reusable knowledge when appropriate.
+Identify reusable lessons supported by the finding.
 
 ## Entry Conditions
 
@@ -45,11 +45,11 @@ Root cause, affected scope, and safe generalization are identified from the find
 
 #### Goal
 
-Preserve justified learning as durable knowledge when appropriate.
+Prepare justified learning for independent review.
 
 #### Required Outcome
 
-The proposed durable knowledge is defined with its evidence, justified scope, classification decisions, and material relationships, then supplied to `reconcile-project-change`. This Workflow does not directly accept the resulting Project Knowledge.
+Pass scoped evidence, classification and relationships to `reconcile-project-change` without accepting the proposal.
 
 ### Phase — Link Resolution and Evidence
 
@@ -67,4 +67,4 @@ The solution change and verification are linked where appropriate.
 
 ## Required Outcomes
 
-- The finding is converted into durable reusable knowledge when appropriate.
+- Preserve only justified lessons.

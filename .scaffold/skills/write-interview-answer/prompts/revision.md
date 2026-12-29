@@ -21,10 +21,7 @@ that already work well.
 Add source facts only when they are needed to develop
 or clarify the central point.
 
-Preserve meaningful reasoning, concrete outcomes,
-personal reflections, and factual boundaries.
-
-Do not invent facts, motivations, or relationships.
+Preserve reasoning, outcomes, reflections and factual limits. Invent nothing.
 
 Make changes only where they improve the answer.
 If the draft already works, leave it unchanged.

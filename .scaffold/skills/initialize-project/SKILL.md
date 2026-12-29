@@ -91,12 +91,9 @@ Retain the materialized `verification.tdd` Rule as the starter testing policy wi
 Establish language lint sources as part of this agent-run Phase:
 
 - Start from the active local `.scaffold` preset sources in the starter language Rules; no initial source-selection question is required.
-- Inspect relevant languages and project/package boundaries for existing linter settings. Use configuration content, lint scripts, CI commands, and repository instructions to establish each source's actual applicability. For example, consider ESLint flat/legacy configurations or `package.json`'s `eslintConfig`, and Ruff settings in `ruff.toml`, `.ruff.toml`, or `pyproject.toml`. An ordinary manifest without lint settings is not a linter configuration. Follow evidence for a different project-owned linter instead of imposing the preset's tool.
-- When an existing source is established, replace the corresponding starter Rule's source reference and related working directory, toolchain, and check/fix commands with the project configuration. Record project-relative source paths and separate language/package scopes; a nested source governs its applicable files, while other files retain their root source or preset. Preserve configuration composition and use commands compatible with its format; do not force preset or flat-config flags onto a different setup.
-- Keep the local preset where no existing source applies. Preserve explicit user choices and customized local guidance; do not overwrite original project configuration files or infer that every language uses the same source. Resolve competing candidates from repository evidence and applicable tool behavior, or request direction before dependent source changes if intent remains ambiguous. Continue independent baseline work.
-- Review the resulting Rules for conflicts and report which sources were retained or adopted for each scope. Recording a source does not establish installed dependencies or passing lint checks. Tool installation follows project authorization; lint verification belongs to the applicable implementation/verification work.
-
-This source inspection and Rule editing is performed by the agent guided by this Skill. The `scaffold init` CLI only materializes the Harness and does not discover or adopt project lint configurations.
+- Inspect actual lint settings, scripts, CI and repository instructions by language and package. A plain manifest is insufficient. Adopt established tools with their configuration composition, scope, working directory, dependencies and compatible commands in the matching Rule.
+- Keep presets elsewhere. Preserve custom Rules, explicit choices and original configurations. Resolve competing sources from evidence or ask before dependent changes. Continue independent work.
+- Review conflicts and report selections. The agent selects sources, while `scaffold init` materializes files. Selection neither installs tools nor proves lint passed. Respect installation authority and verify separately.
 
 ## Required Outcomes
 

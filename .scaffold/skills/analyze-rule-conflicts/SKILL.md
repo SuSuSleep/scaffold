@@ -9,4 +9,4 @@ description: Review changed Project Rules for semantic contradiction, compatible
 2. Limit comparison to Rules whose `Applies When` conditions overlap with the changed or newly active Rule.
 3. Compare mandatory strength, guidance, exceptions, and intended scope. Classify each overlap as compatible, specialization, semantic contradiction, redundancy, explicit replacement, or unknown intent.
 4. Surface incompatible required behavior, materially duplicated guidance, and unresolved precedence. Do not infer project intent or claim deterministic validation.
-5. Report the affected identities, evidence, classification, recommended resolution, and any decision that requires a project owner.
+5. Return identities, evidence, classification, remedy and owner decisions.

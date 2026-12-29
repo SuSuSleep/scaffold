@@ -24,5 +24,3 @@ Describe what happens on the original trigger, which side effects must be absent
 
 - **Ready for Reporting** — An identifiable operation or occurrence, observed deviation and affected scenario are clear enough to investigate. Include available impact and the claimed expectation or the precise uncertainty. A last occurrence or diagnostic signal can replace exact steps. The reporter need not identify the cause.
 - **Ready for Implementation** — Reporting criteria hold. The intended behavior has a supported basis, reproduction or alternative evidence distinguishes a causal mechanism, and a justified repair covers the affected paths. Material repair choices are resolved. Recovery, regression observations and knowledge impact are explicit.
-
-**Example** — A checkout charge of −20 for quantity −2 is reportable. A rounding guess does not establish a repair. Compare positive, zero and negative quantities, trace the validation and charge paths, and check whether the accepted rule requires rejection before any charge.

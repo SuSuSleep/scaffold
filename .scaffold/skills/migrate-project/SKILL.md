@@ -71,7 +71,7 @@ Confirm the migrated project has the intended version and remains usable.
 
 #### Required Outcome
 
-Proportionate migration verification is complete, and the intended target version and supported project lifecycle facts are available for the caller's final update review. Lifecycle state belongs in the bounded final section of `.scaffold/agent-guide.md`; legacy `.scaffold/metadata.md` is historical migration evidence only, not runtime authority or proof of completion. Return the verified migration result to the caller. The agent guided by `adopt-harness-update` records the actual reviewed version in that guide section only after the entire update review is complete; this migration phase does not prematurely attest review completion.
+Return verified migration, target version and supported lifecycle facts to `adopt-harness-update`. Only that workflow records completion in the final guide state after the full review. Legacy metadata is historical only.
 
 #### Suggested Skills
 

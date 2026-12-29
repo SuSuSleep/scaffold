@@ -126,13 +126,11 @@ Demonstrate that the completed change satisfies its accepted expectations withou
 
 #### Required Outcome
 
-Apply `verify-change` to the actual commit. Bind observations to repository, full SHA, requirements and decisions, technical owner, item results, original evidence and limits. Require passing unit and integration tests and applicable regression, lint and task checks for PASS. Reverify every changed target, including documentation-only changes. Keep later requests for the next task.
+Apply `verify-change` to the actual commit. For PASS require unit and integration success plus applicable regression, lint and task checks. Bind item observations, original evidence, limits, owner and decisions to repository and full SHA. Reverify any changed target including docs. Defer new requests.
 
-Correct recoverable failures here, self-check, commit and verify again. Return FAIL for repeated failure without progress or BLOCKED for missing prerequisites. Return limits and discoveries to the caller for assessment against the original task.
+Self-check, commit and reverify repairs. Repeated failure without progress yields FAIL, missing prerequisites BLOCKED. Return gaps and discoveries.
 
-Material outcomes identified during impact analysis are matched to verification evidence or explicit coverage limits. Verification checks error propagation and translation, downstream execution, and side effects as applicable; success-path evidence alone does not demonstrate failure handling.
-
-Use `lint-code` in its verify stage for final non-mutating checks of all affected language scopes. Report selected sources, actual coverage and results; missing selections, unavailable tools, configuration failures, skipped files, or remaining violations must not be reported as lint success.
+Map material outcomes to evidence or limits, including caller-visible failures, downstream execution and side effects. Use `lint-code` for non-mutating final verification of each affected scope. Report sources, coverage and gaps.
 
 #### Relevant Knowledge
 
@@ -169,6 +167,4 @@ Mechanical durable synchronization is completed where needed, with affected evid
 
 ## Required Outcomes
 
-- The accepted change is implemented.
-- Required durable knowledge is current.
-- Proportionate verification is complete.
+- Deliver the accepted change with current knowledge and verification.

@@ -23,8 +23,8 @@ Keep deduplication, pending evidence and sender assignments in the Coordinator C
 
 ## Resume and release
 
-- Preserve changes, failure cause, diagnostic evidence, questions, identifiers and completed effects. For formal acceptance reports follow [report recovery](../../report-acceptance-results/references/contract.md#recover-correct-and-recheck). Keep technical publication with the responsible Worker under the original assignment. Report other blockage within authority or retain the gap. Resolve recoverable failures and resume automatically when prerequisites hold. No separate resume prompt is needed.
-- Respect explicit pauses, cancellations, technical limits and updated instructions within their scope. Missing authority, unresolved human decisions or repeated attempts without progress hold only dependent work. Show the evidence, alternatives and effects. A poll, elapsed time or silence cannot answer a question.
+- Follow normal guide recovery. Retain work, causes, evidence, decisions and effects. Keep [formal reporting](../../report-acceptance-results/references/contract.md#recover-correct-and-recheck) with the original Worker assignment. Preserve gaps.
+- Resume authorized work automatically. Respect pauses, cancellations, changed instructions and limits. Hold only dependent work on missing permission, pending decisions or stalled retries. Wait for actual answers.
 - Verify the current issue state, claim, worktree changes, tested revision, remote refs and review state against the original assignment. Check actual results before repeating anything. Only the responsible operator may retry a proven missing effect. Inspecting one's own prior operation is distinct from scanning recipient comments. Never add a new notification scan during recovery. Preserve independent knowledge review and committee seat recovery rules.
 - Remove an entry only after completed handoff or verified transfer. Retain the index for active tasks, untransferred blockers and pending sends. Delete it once this run has no outstanding responsibilities, even if the feature remains open. Host shutdown requires an actual subsequent invocation.
 
