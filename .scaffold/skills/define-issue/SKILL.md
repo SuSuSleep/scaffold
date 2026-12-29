@@ -77,7 +77,7 @@ For a feature, apply `decompose-issue` whenever the caller wants a split evaluat
 
 This Workflow provisionally enables one Committee Review checkpoint when the review capability is verified and a complete decomposition is ready for formal human confirmation. Supply the same original request, proposal revision, evidence, constraints, human decisions, dependencies, coverage and prior review sources for the complete plan.
 
-- **Scope** — The parent, proposed children, shared contracts and their acceptance map.
+- **Scope** — The parent, proposed children classified as preparation evidence or implementation deliveries, shared contracts and their acceptance map.
 - **Focus** — Missing outcomes, responsibility overlap, granularity, dependency cycles, knowledge ownership and gaps in parent acceptance including migration.
 - Apply `committee-review` under its own execution and recovery rules. Recheck corrections with all three seats across the affected work and dependents, expanding to full review if reach is unclear. Preserve unresolved conflicts, versions, alternatives and effects for human decision. Missing required instructions block that step. Disclose unverified capability or incomplete execution, retain known blockers and continue only where other conditions allow.
 

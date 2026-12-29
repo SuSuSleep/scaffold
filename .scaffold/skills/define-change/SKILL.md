@@ -79,7 +79,7 @@ Return a proposal, checked coverage or limits.
 
 #### Required Outcome
 
-Pass intent, scope, exclusions, decisions, rationale, scenarios, assumptions, knowledge impact and questions to `reconcile-project-change`. Separate ready and pending portions. Do not draft, edit or accept Project Knowledge. Only reconciliation's fresh writer edits, followed by independent review and required owner decisions.
+Only for a sufficiently defined durable knowledge delta, pass intent, scope, exclusions, decisions, rationale, scenarios, assumptions, knowledge impact and questions to `reconcile-project-change`. Return coverage evidence for unchanged portions. Keep unresolved premises and dependent work pending. Do not draft, edit or accept Project Knowledge. Only reconciliation's fresh writer edits, followed by independent review and required owner decisions.
 
 ## Required Outcomes
 

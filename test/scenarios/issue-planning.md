@@ -9,6 +9,10 @@ Use a disposable project, the active local Skills and a simulated tracker with a
 3. During discussion expect self-checks only. At the enabled checkpoint exercise a missing migration owner. Verify the correction covers its downstream effects, with full re-review when reach is unknown. Simulate unavailable execution separately. Preserve known gaps and keep the human decision separate. No filing, dispatch or knowledge edits.
 4. Feed the **actual confirmed definition** into `create-issue` for preview on each provider. Compare the parent, each child and topic handoffs with that input. Both contributions to round-trip acceptance survive. Import alone references a separate progress discussion and keeps that decision open. Dependencies require the contract, even while export is open. References add no work. Change ownership during editing and expect return to definition. Verify zero writes.
 
+## Filing threshold
+
+With creation authorized and no duplicates, try a vague Bug, a report with an observable deviation but no known cause, then one also ready to implement. Keep the first in draft and allow either qualified report. Repeat without write authority and with a confirmed duplicate. Neither permits another creation. For an authorized comment or marker on an existing issue, verify just the requested operation without a new report.
+
 ## Read ancestry from child titles
 
 Preview a new parent P with two children. Expect work codes and no writes. In the simulated tracker assign P number 37 and its first child number 38. Expect `37.1 Export layouts` and `37.2 Import layouts`. Close the second child and reorder Work Items. Append a third child and interrupt after submission. Expect `37.3 ` once, with the same identity and title on recovery.

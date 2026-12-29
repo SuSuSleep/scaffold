@@ -66,11 +66,11 @@ Given:
 
 When:
 
-- an author uses each of the four caller and callee combinations, then removes a declaration or a local instruction.
+- an author uses each of the four caller and callee combinations, then limits a declaration to one phase, removes it or removes a local instruction.
 
 Then:
 
-- all four declared combinations work. Indirect dependencies, examples, references and newly installed alternatives grant no direct use. An unavailable requirement blocks only dependent work when its condition holds. A missing suggestion leaves other permitted means available.
+- all four declared combinations work within their declared scope. Resuming a phase preserves the same limits. A declaration confined to another phase, indirect dependencies, examples, references and newly installed alternatives grant no direct use. An unavailable requirement blocks only dependent work when its condition holds. A missing suggestion leaves other permitted means available.
 
 <a id="each-result-is-assessed-in-context"></a>
 

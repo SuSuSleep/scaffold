@@ -40,9 +40,9 @@ Obtain a [confirmed report on the originating issue](task-specific-change-workfl
 
 Only new or changed behavior and repair of deviations from existing expectations qualify for coordinated implementation. Resolve unclear intent before dispatch. Refuse unsupported work even if queued and fully specified. Explain the reason and any outstanding effects to the caller. Preserve unrelated work and resolve only claims made for that assignment within authority.
 
-Shared preparation ends at handoff. Assign eligible children independently within capacity using the agreed target and accessible, accepted basis for each. Judge prerequisites by the result each child actually needs. Preserve [membership, dependencies and references](issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references) separately.
+Shared preparation ends at handoff. Judge prerequisites by the result each child actually needs. A pure investigation in the [confirmed plan](issue-creation.md#give-maintainers-control-over-feature-decomposition) supplies preparation evidence. Require its owner, checkable conclusion and accessible source version before dependent work proceeds. Do not dispatch the investigation as implementation or require a commit or review request for its evidence. Assign eligible implementation children independently within capacity using the agreed target and accessible, accepted basis for each. Preserve [membership, dependencies and references](issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references) separately.
 
-Child delivery updates progress only. Revisit all authorized parents every scheduling round, independently of reassessment. Confirm membership and every required child's completed implementation with no pending writes, current passing evidence and confirmed issue report, correct review request and confirmed delivery record. Verify that the approved integration revision actually contains the required contributions. Once eligible and within capacity, start parent feature work once for that round and target without another request or marker.
+Child delivery updates progress only. Revisit all authorized parents every scheduling round, independently of reassessment. Confirm membership and required preparation evidence. For each required implementation delivery, confirm completion with no pending writes, current passing evidence and confirmed issue report, correct review request and confirmed delivery record. Verify that the approved integration revision actually contains the required contributions. Once eligible and within capacity, start parent feature work once for that round and target without another request or marker.
 
 <a id="resume-authorized-work-when-prerequisites-are-met"></a>
 
@@ -225,7 +225,7 @@ For:
 
 Given:
 
-- an authorized waiting parent without a reassessment marker and simultaneous final deliveries from children whose issues can remain open.
+- an authorized waiting parent without a reassessment marker, a required investigation and simultaneous implementation deliveries from children whose issues can remain open.
 
 When:
 
@@ -233,7 +233,8 @@ When:
 
 Then:
 
-- Child closure, links and review requests alone cannot release the parent. The gap identifies the cause, owner and action needed. Independent work proceeds without an automatic merge.
+- Child closure, links and review requests alone cannot release the parent. An unavailable investigation conclusion holds only the work that needs it, including the waiting parent. The gap identifies the cause, owner and action needed. Independent work proceeds without an automatic merge.
+- The investigation is complete when the named owner supplies a checkable answer with an accessible source and version. No implementation assignment, empty commit or review request follows for that item.
 - The next eligible pass starts one parent assignment without further instruction. Repeated passes and restart preserve the assignment and its outcome for that round and target.
 
 <a id="pending-work-competes-for-capacity-once"></a>

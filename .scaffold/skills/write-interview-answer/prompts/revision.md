@@ -26,10 +26,10 @@ Preserve reasoning, outcomes, reflections and factual limits. Invent nothing.
 Make changes only where they improve the answer.
 If the draft already works, leave it unchanged.
 
-Return:
+Return the following sections in order with nonempty content. Omit the last section unless a material limitation exists.
 
 ## Narrative issues
 
 ## Revised spoken answer
 
-## Material limitations, if any
+## Material limitations

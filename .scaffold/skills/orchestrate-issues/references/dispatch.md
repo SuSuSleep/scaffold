@@ -2,6 +2,8 @@
 
 ## Select an implementation Worker
 
+Before claiming, distinguish preparation evidence from implementation deliveries in the confirmed plan. Route pure investigation through shared preparation. Never claim or dispatch it as implementation, create an empty commit or require technical PASS or a PR/MR for the evidence.
+
 Use only the declared feature path for new or changed behavior or the repair path for deviations. Resolve uncertainty from authorized evidence and keep unclear intent unassigned. Refuse unsupported work such as pure internal refactoring. Return identity, reason, effects and unfinished state to the requester. Do not repackage, delegate, start a branch, assign a report, write to the tracker or claim completion on refusal. Neither accepted knowledge nor a public technical entry extends dispatch. A new role requires a covering Workflow with return and acceptance responsibilities and an explicit dispatch declaration.
 
 If discovered after claiming, stop this assignment. Compare initial state, this operation, live ownership and pending effects. Only the authorized original operator may release this run's verified claim. Preserve prior assignments, others' effects and unrelated fields. On restart or lost response inspect first. Reuse confirmed release. Retry and verify only a proven omission with clear ownership, permission and no pending operation. Otherwise retain the unresolved effect, owner and prerequisites. Do not redispatch unchanged work. Keep dependent parent gaps open and continue independent work.
@@ -16,7 +18,8 @@ Confirm branch ownership, local and remote refs and exact revision before reuse.
 
 - Verify parent and child links against the confirmed plan. Keep membership separate from Dependencies and References. Preserve conflicting native and Body evidence for human resolution. Hold only affected new starts and relationship edits. Existing work continues.
 - If shared preparation is incomplete, assign the Parent Worker the confirmed responsibilities, contracts, compatibility, migration and cross-issue acceptance boundaries. Obtain an accepted, accessible basis and the prerequisites still open for each child. Integrate needed changes through authorized project procedures. A revision available only in the Parent Worker's checkout cannot release other workspaces.
-- Identify what each child needs. An accepted accessible contract can suffice with its provider still open. A required implementation must actually be present even after closure. Use native blocking links only where they express the same condition. Shared reads permit parallel work. Coordinate or sequence conflicting writes.
+- For each required investigation, check that the named owner's conclusion answers the question, is supported by the evidence and has an applicable source version accessible to each dependent. Hold only work missing its prerequisite.
+- Identify what each implementation child needs. An accepted accessible contract can suffice with its provider still open. A required implementation must actually be present even after closure. Use native blocking links only where they express the same condition. Shared reads permit parallel work. Coordinate or sequence conflicting writes.
 
 ## Verify one child before dispatch
 
@@ -40,15 +43,28 @@ For example, when ordinary tracked files must match one accepted Git commit, che
   printf '%s\n' "$start"
   git merge-base --is-ancestor "$accepted" "$start" || exit 1
   for source_file do
-    git cat-file -e "$accepted:$source_file" || exit 1
+    test -f "./$source_file" && test ! -L "./$source_file" || exit 1
+    entry=$(git --literal-pathspecs ls-files -v -- "$source_file") || exit 1
+    case "$entry" in
+      'H '*) ;;
+      *) printf 'Check index state for %s\n' "$source_file" >&2; exit 1 ;;
+    esac
+    attrs=$(git check-attr text eol filter ident working-tree-encoding -- "$source_file") || exit 1
+    printf '%s\n' "$attrs" | awk '!/: (unspecified|unset)$/ {print "Check attribute:", $0; exit 1}' >&2 || exit 1
+    expected=$(git rev-parse --verify "$accepted:$source_file") || exit 1
+    actual=$(git hash-object --no-filters -- "./$source_file") || exit 1
+    test "$actual" = "$expected" || {
+      printf 'Working bytes differ for %s\n' "$source_file" >&2
+      exit 1
+    }
     git --literal-pathspecs diff --quiet "$accepted" "$start" -- "$source_file" || exit 1
-    git --literal-pathspecs diff --quiet "$accepted" -- "$source_file" || exit 1
+    git --literal-pathspecs diff --cached --quiet "$accepted" -- "$source_file" || exit 1
     cat -- "./$source_file" || exit 1
   done
 )
 ```
 
-Check the exit status and inspect the results before launch. Re-read any omitted decisions in smaller sections. If a later revision intentionally changes a file, resolve which approved decisions still apply and verify that basis before assigning work.
+Hold on any failure. Inspect special index flags, filtering, encoding and line ending conversions separately before accepting equivalence. Never clear flags or rewrite files to pass this check. On success still inspect the applicable decisions before launch. Re-read any omitted decisions in smaller sections. If a later revision intentionally changes a file, resolve which approved decisions still apply and verify that basis before assigning work.
 
 ## Hand off one workspace
 
@@ -61,8 +77,8 @@ Require the Worker to check the active Harness, follow the assigned workflow, re
 Include each authorized parent on each scheduling pass, even without a new instruction or reassessment marker. Reuse valid shared preparation or obtain what is missing. A preparation-only request stops there. In development runs use these checks before the normal claim and capacity decision.
 
 1. Count confirmed members once. Reconcile GitHub Sub-issues with reciprocal Work Items and Parent links, or reciprocal GitLab issue links, respecting verified project alternatives. Distinguish references and dependencies, permitted fallbacks, one-sided evidence, conflicts and unreadable relationships. Protect restricted details.
-2. For each required delivery confirm implementation ended, no writes remain, current PASS and supporting evidence match the confirmed issue report, the correct PR/MR reaches the agreed target and delivery details were read back. Open children can qualify. Use verified records and targeted checks, without repeating child discussion scans.
-3. Inspect the approved integration repository, branch, full SHA and actual contents for every required contribution. Closure, dependency links and review requests alone prove no inclusion. Never merge to satisfy this check.
+2. Recheck required preparation evidence, including investigations, against the plan. For each required implementation delivery confirm implementation ended, no writes remain, current PASS and supporting evidence match the confirmed issue report, the correct PR/MR reaches the agreed target and delivery details were read back. Open children can qualify. Use verified records and targeted checks, without repeating child discussion scans.
+3. Inspect the approved integration repository, branch, full SHA and actual contents for every required implementation contribution. Closure, dependency links and review requests alone prove no inclusion. Never merge to satisfy this check.
 4. On gaps keep the parent waiting. Identify cause, affected criteria, owner and release condition. Confirm any authorized [progress record](../../report-acceptance-results/references/contract.md#identify-the-record) and continue independent work.
 5. Match parent identity, assignment round and integration revision against live, interrupted and completed work, including the resulting SHA if the Worker changed it. Reconcile uncertain effects first. Concurrent completions, overlapping queries, rescans and restarts must reuse the same assignment. A move of the final target alone changes no integration revision.
 6. Once ready, dispatch one ordinary `develop-feature` with parent scope from the verified commit, even if only verification is needed. Provide an isolated writable workspace, child and contract evidence, approved source, final target and outstanding obligations. Track the returned condition map, report, decisions and applicable review. Missing membership, technical evidence, delivery, notification, settlement or required review keeps final completion open.

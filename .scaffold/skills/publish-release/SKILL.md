@@ -35,7 +35,7 @@ The remote tag identifies the intended committed source without changing unrelat
 
 - When absent, create an annotated tag at the selected commit using quoted arguments, such as `git tag -a "$release_tag" "$release_commit" -m "Release $release_tag"`.
 - Run the repository's identity validator once the local tag exists, from clean tagged source. Do not run a local publication helper as a substitute for the project's CI.
-- Push only the selected ref to the resolved remote, such as `git push origin "refs/tags/$release_tag"`. Avoid `--tags` and `--follow-tags`, which can publish unrelated tags. Verify the remote tag's peeled commit.
+- Push only the selected ref to the resolved remote, disabling configured tag following with `git push --no-follow-tags "$release_remote" "refs/tags/$release_tag:refs/tags/$release_tag"`. Push a branch only with separate authority, an explicit branch refspec and `--no-follow-tags`. Verify the remote tag's peeled commit.
 - A matching existing remote tag is a resume path; locate its execution first. A no-op push is not a new trigger. Never move, force-update, delete or recreate a remote tag merely to trigger CI without explicit authorization for that action; do not invent a different version/tag as a workaround.
 
 ## Phase — Follow Execution and Verify Required Results

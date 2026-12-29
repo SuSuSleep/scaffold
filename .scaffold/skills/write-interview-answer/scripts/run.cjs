@@ -161,15 +161,32 @@ function readOutput(file, stage) {
 }
 
 function validateFinal(text) {
-  const sections = text.split(/^##[ \t]+/m).slice(1).map((section) => {
-    const [title, ...body] = section.split(/\r?\n/);
-    return { title: title.trim(), body: body.join('\n').trim() };
-  });
-  for (const title of ['Narrative issues', 'Revised spoken answer']) {
-    const matches = sections.filter((section) => section.title === title);
-    if (matches.length !== 1 || !matches[0].body) {
-      throw new WorkflowError(`Reviewer output must contain one nonempty ${title} section.`);
+  const titles = ['Narrative issues', 'Revised spoken answer', 'Material limitations'];
+  const sections = [];
+  let fence;
+  for (const line of text.split(/\r?\n/)) {
+    if (fence) {
+      if (fence.test(line)) {
+        fence = undefined;
+      }
+      continue;
     }
+    const opening = line.match(/^ {0,3}(`{3,}(?!.*`)|~{3,})/);
+    if (opening) {
+      const run = opening[1];
+      fence = new RegExp(`^ {0,3}${run[0]}{${run.length},}[ \\t]*$`);
+      continue;
+    }
+    const heading = line.match(/^ {0,3}##(?:[ \t]+(.*))?$/);
+    if (heading) {
+      sections.push({ title: heading[1]?.trim(), hasContent: false });
+    } else if (line.trim() && sections.length) {
+      sections.at(-1).hasContent = true;
+    }
+  }
+  if (fence || sections.length < 2 || sections.length > titles.length || sections.some((section, index) =>
+    !section.hasContent || section.title !== titles[index])) {
+    throw new WorkflowError('Expected nonempty sections in order: Narrative issues, Revised spoken answer, then optional Material limitations.');
   }
   return text;
 }
@@ -232,7 +249,7 @@ async function main() {
   }
 }
 
-module.exports = { validateContext, buildTask, loadResources };
+module.exports = { validateContext, validateFinal, buildTask, loadResources };
 
 if (require.main === module) {
   main().catch((error) => {

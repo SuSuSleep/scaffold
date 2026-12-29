@@ -30,6 +30,8 @@ Use the subject and source map and the shared/local, read/change boundaries from
 | Parent preparation or parent feature Worker | Human-confirmed shared design, contracts, migration, integration risks and acceptance across work items | Shared sources and decisions, per-child prerequisites, owners, usable versions and outstanding choices |
 | Child Worker | Confirm parent identity, shared baseline, prerequisites and current decisions. Deepen only local design and affected tests | Local changes and checks or the precise shared conflict returned to the parent owner |
 
+For a pure investigation in the confirmed plan, the Parent Worker obtains the named owner's checkable conclusion. Return the question, evidence, accessible source and version, limits and dependent work. Identify unanswered questions and hold only the affected scope. Route any durable change through the next phase.
+
 A child cannot silently redefine the shared contract. Raise a newly discovered cross-issue impact immediately under the project Rule. If part of a shared design remains undecided, retain the resolved portions and indicate exactly which work depends on the answer.
 
 ## Phase — Establish the accepted change

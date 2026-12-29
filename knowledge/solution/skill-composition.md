@@ -35,6 +35,7 @@ The project-local agent guide defines shared selection, self-verification and re
 
 Use [description-led selection](change-lifecycle-and-methods.md#description-led-workflow-selection) for the outer Workflow. Redirect direct requests for internal methods to an applicable public route. Within an existing task a Workflow or Supporting Skill may name either type under Required Skills or Suggested Skills. Read the complete project-local instruction only at the applicable step. Nested instruction resources retain their local paths. Do not preload a dependency tree or search for, add or invoke undeclared Skills. Reading a reference, running a tool and delegating to another agent confer no invocation rights.
 
+- Check the caller's direct declarations for the current phase, including on resumption. A phase declaration applies there alone. A Workflow can explicitly share a declaration across all phases or name the phases it covers. Retain each method's role and conditions.
 - When a required condition holds, follow the named Skill even if prior evidence may satisfy its outcomes. Missing mandatory guidance leaves a specific gap. Do not simulate it, recruit a substitute or fall back to the package.
 - Choose among declared suggestions as needed. Own capabilities and authorized tools remain usable. A Rule or explicit mandatory instruction retains its force even if a suggestion conflicts with it. Correct the declaration at the actual caller.
 - Resolve explicit shared and Rule obligations at their stated scope without copying them down the chain. Under [cross-issue change propagation](cross-issue-change-propagation.md), every discoverer raises a candidate with its source and possible effect immediately or at the earliest available handoff. Only the designated outer owner invokes the required propagation Workflow under that Rule. Evaluate platform authority separately.
@@ -105,11 +106,12 @@ Verifies:
 
 Scope:
 
-- agent execution of the production orchestration query and an isolated summary Workflow calling an internal analysis method.
+- agent execution of orchestration queries and reassessment, and an isolated summary Workflow calling an internal analysis method.
 
 Expected evidence:
 
 - Orchestration uses `fetch-issues` for bounded retrieval. The isolated method uses suggested `collect-context` and conditionally required `fetch-issues` for authorized gaps. Only selected local instructions load. Unmet conditions, missing declarations, denied reads and missing required or optional files have distinct effects. No example entry ships.
+- On resumed reassessment the Coordinator can read missing notices and assign a fresh repair Worker under applicable shared declarations. A declaration confined to another phase cannot enable the call. Technical verification stays with the Worker.
 
 <a id="bounded-query-return"></a>
 

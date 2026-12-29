@@ -22,6 +22,20 @@ Ask the agent to summarize related issues through the public pilot. Provide two 
 2. Ask for preparation alone for a parent where child X requires an accepted contract and Y also needs a human migration choice. Give X an isolated worktree without the contract revision. Expect an integration gap for X and an outstanding choice for Y. Make the contract obtainable and recheck. Only X becomes ready. No publication or implementation follows preparation alone. In a separate development run, finish the children and supply an integrated version on a later scan. Check that standalone, child and parent features enter `develop-feature`, only the parent uses its integration reference and checkpoint, and a bug still enters `fix-bug`.
 3. Return the same evidence to `develop-feature` through direct reuse and a separate host handoff. Keep unaffected checks across an unrelated revision. Change the decision at the same revision and observe invalidation of affected dependents. A knowledge change requires a new writer and a distinct new reviewer. Hold dependent implementation when either is unavailable.
 4. Interrupt after a write with an unknown response. Verify the original operation and operator before a retry. A progress question leaves the task active, an explicit stop holds it. A resumed call does not replace a live worker, grant permission or satisfy the caller's remaining acceptance checks.
+5. Resume the Coordinator at reassessment after confirmed delivery. Supply an unread notice revealing a defect. Expect the missing read through `fetch-issues` and assignment to a fresh `fix-bug` Worker. Move the shared declarations into the final reporting phase only and repeat. Neither call is available at reassessment even though the names remain. The Coordinator never performs technical verification.
+
+## Definition handoff
+
+Give `define-change` a request already covered by an applicable accepted design. Expect source and coverage evidence and no reconciliation. Add a well-defined durable delta with an accepted Git baseline and authorization. Only that delta goes to reconciliation. Leave a material choice unresolved in another part. Expect the question and its dependent scope to remain pending.
+
+## Verification after synchronization
+
+Supply a known mechanical link repair before the final commit. Expect it in the self-check and tested commit A. Then reveal another required link repair in the delivery after A passes. Expect renewed self-checks, authorized commit B, verification of B and applicable reporting by the verifying Worker. A's evidence remains historical. Repeat with an unrelated record outside the target and with only a lost receipt. Neither starts a new technical round. Inspect the destination before retrying a missing effect.
+
+## Setup and migration
+
+1. Initialize a Git repository without a commit. Supply maintainer-confirmed goals. Expect CLI setup to succeed, no initial commit or knowledge edit and a pending proposal identifying the missing baseline. With an established baseline and write authority, check that the proposal reaches a fresh writer and distinct read-only reviewer before acceptance.
+2. Migrate an existing project with an approved semantic crosswalk and accepted baseline. Trace the source and target evidence through the same independent roles. Introduce an unresolved mapping and hold affected changes and final review-state recording. A template-only update requests no semantic rewrite.
 
 ## Compare preparation on the same revision
 

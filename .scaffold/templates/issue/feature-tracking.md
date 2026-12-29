@@ -18,7 +18,7 @@
 
 | Child | Responsibility | Deliverable |
 | --- | --- | --- |
-| [Work code or child link] | [Scope and boundary] | [Independently observable result] |
+| [Work code or child link] | [Scope and boundary] | [Preparation evidence or implementation delivery and its observable result] |
 
 ## Dependencies
 

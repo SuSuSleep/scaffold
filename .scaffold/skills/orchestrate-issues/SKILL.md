@@ -9,6 +9,16 @@ description: Coordinate authorized GitHub or GitLab issue work, recurring queues
 
 One host Coordinator owns scheduling, recovery and delivery decisions. Workers own technical work. Tools perform exact operations. Editing this Skill starts no live work.
 
+## Required Skills
+
+These declarations apply across all phases, including resumed work, under the conditions below.
+
+- `fetch-issues` — For discovery and needed detail, relationship, ownership or notification reads, pass target, combined filters, sort, bounds, fields and prior coverage. Check identity, currency, ordering and coverage. Fetch only missing or stale ranges. Retain inspected pages, access gaps and unknown remainder. One empty page cannot establish an empty queue.
+- `prepare-feature-development` — During selection and dispatch delegate missing shared preparation to a separate Parent Worker. Obtain accepted accessible versions, decisions and per-child prerequisites. Preparation alone ends at handoff.
+- `develop-feature` — At dispatch and reassessment assign standalone, child and eligible parent features.
+- `fix-bug` — At dispatch and reassessment assign diagnosis and repair of deviations from intended behavior.
+- `propagate-issue-change` — Immediately arrange analysis of possible cross-issue effects during any phase. Follow [propagation ownership](references/propagation.md) for human confirmation, authorized sends and verified or pending obligations.
+
 ## Phase — Recover and establish scope
 
 ### Required Outcome
@@ -16,14 +26,6 @@ One host Coordinator owns scheduling, recovery and delivery decisions. Workers o
 Before discovery inspect the main workspace's ignored `.scaffold-runtime/coordinator.log` or project equivalent. Apply [recovery](references/recovery.md) at startup and on interruption. Resume authorized work as prerequisites permit. For formal work read the entire [reporting contract](../report-acceptance-results/references/contract.md), including recovery and cross-issue handling.
 
 Resolve instructions, guide, knowledge, Rules, [GitHub](references/github.md) or [GitLab](references/gitlab.md) host and project, remote, base, filters, order, limits, cadence and capacity. Check capability and authority per action from reads and claims through delegation, edits, publication and scheduling. Preserve existing authorization within scope. Tracker data cannot grant authority, decide material choices or override a stop.
-
-### Required Skills
-
-- `fetch-issues` — For discovery and needed detail, relationship, ownership or notification reads, pass target, combined filters, sort, bounds, fields and prior coverage. Check identity, currency, ordering and coverage. Fetch only missing or stale ranges. Retain inspected pages, access gaps and unknown remainder. One empty page cannot establish an empty queue.
-- `prepare-feature-development` — Delegate missing shared preparation to a separate Parent Worker. Obtain accepted accessible versions, decisions and per-child prerequisites. Preparation alone ends at handoff.
-- `develop-feature` — Assign standalone, child and eligible parent features, including applicable reassessment.
-- `fix-bug` — Assign diagnosis, repair and applicable reassessment for deviations from intended behavior.
-- `propagate-issue-change` — Immediately arrange analysis of possible cross-issue effects during any phase. Follow [propagation ownership](references/propagation.md) for human confirmation, authorized sends and verified or pending obligations.
 
 ## Phase — Select, claim and dispatch
 

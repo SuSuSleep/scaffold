@@ -208,3 +208,43 @@ test('initialized projects discover public workflow and use their local instruct
   assert.equal(f.calls()[0].soulPath, path.join(target, '.scaffold/skills/init-writing-agent/SOUL.md'));
   assert.ok(f.calls()[1].input.includes(path.join(local, 'skills/revise-interview-answer/SKILL.md')));
 });
+
+const limits = '## Material limitations\nNo measurements were supplied.\n';
+const invalidRevisions = [
+  '## Revised spoken answer\nAnswer.\n## Narrative issues\nNone.\n',
+  finalAnswer + '## Material limitations\n  \n',
+  finalAnswer + limits + limits,
+  finalAnswer + limits + '##\nUnexpected.\n',
+  '```markdown\n' + finalAnswer + '```\n',
+  '~~~\n' + finalAnswer + '~~~\n',
+  finalAnswer + '## Material limitations, if any\nNone.\n',
+  finalAnswer.replace(draft, '  \n') + limits,
+  finalAnswer + '## Narrative issues\nExtra.\n',
+];
+
+test('the revision prompt and validator agree on the ordered optional final section', () => {
+  const { validateFinal } = require(runner);
+  for (const output of invalidRevisions) {
+    assert.throws(() => validateFinal(output), /section/);
+  }
+  const nested = finalAnswer.replace('No material', '````md\n```\n## Revised spoken answer\n````\nNo material');
+  for (const output of [finalAnswer, finalAnswer + limits, nested.replaceAll('\n', '\r\n')]) {
+    assert.equal(validateFinal(output), output);
+  }
+  const prompt = fs.readFileSync(path.join(workflow, 'prompts/revision.md'), 'utf8');
+  assert.deepEqual(prompt.match(/^## .+$/gm), ['## Narrative issues', '## Revised spoken answer', '## Material limitations']);
+});
+
+test('invalid revisions fail before stdout delivery through the Bash entry', (t) => {
+  for (const output of invalidRevisions) {
+    const f = fixture(t);
+    const result = invoke(workflow, f, context, { INTERVIEW_TEST_FINAL: output });
+    assert.equal(result.status, 1, output);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, /section/);
+    assert.equal(f.calls().length, 2);
+  }
+  const valid = invoke(workflow, fixture(t), context, { INTERVIEW_TEST_FINAL: finalAnswer + limits });
+  assert.equal(valid.status, 0, valid.stderr);
+  assert.equal(valid.stdout, finalAnswer + limits);
+});

@@ -45,7 +45,9 @@ Compare the old and new meaning, including changed human decisions at the same r
 - Independently compare scope, dependencies, acceptance conditions, shared contracts, knowledge and implementation effects. Check which version, decision or prerequisite supported prior test and review evidence. Preserve unaffected evidence. Shared files alone do not establish impact.
 - Unite the recipients by native identity while retaining all reasons. Distinguish membership, execution prerequisites and informational references. Preserve both sides of conflicts. Return uncovered conditions with proposed owners or additional work, confirmed targets, provisional effects and unread ranges. Analysis neither creates follow-ups nor changes an active assignment.
 
-Existing authority can settle a correction without a new design decision. Material requirements or design choices need human direction and any necessary [knowledge reconciliation](change-lifecycle-and-methods.md#project-knowledge-reconciliation). Check each recipient's substantive difference and publication authority separately. Explain local exclusions, retain pending responsibilities and return portable drafts when limited to analysis or missing access. Send a confirmed target immediately, even before implementation, merge, another poll or completion of other analyses. Disclose unavailable versions.
+Existing authority can settle a correction without a new design decision. Material requirements or design choices need human direction and any necessary [knowledge reconciliation](change-lifecycle-and-methods.md#project-knowledge-reconciliation). Explain local exclusions and return portable drafts for analysis alone.
+
+Before each send the standalone owner or Coordinator checks human confirmation of the problem, notification content and recipient against the current revision. Reuse matching confirmation. Check required decisions, knowledge acceptance and write authority independently. Keep a portable draft if any check fails or a revision or new recipient falls outside the confirmation. Send each ready notice immediately, even before implementation, merge, another poll or completion of other analyses. Disclose unavailable versions and retain pending responsibilities.
 
 <a id="one-sender-for-each-decision-and-target"></a>
 
@@ -137,7 +139,7 @@ Scope:
 
 Expected evidence:
 
-- Only a confirmed authorized target proceeds, with any accessibility limitation. Other targets retain their pending decision or draft. Local exclusions have reasons. This evidence alone cannot demonstrate delivery.
+- Both routes release the same confirmed, authorized notices with any accessibility limits. An accepted correction and general write authority leave unconfirmed wording in draft. Matching approval still covers unchanged recipients. Local exclusions have reasons. This evidence alone cannot demonstrate delivery.
 
 <a id="concurrent-analysis-and-delivery-ownership"></a>
 

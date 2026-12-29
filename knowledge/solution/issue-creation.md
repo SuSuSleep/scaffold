@@ -55,7 +55,7 @@ After identifying observable acceptance conditions, the agent carries the [knowl
 
 ### Decompose by outcome and responsibility
 
-`define-issue` declares `assess-issue` and requires the internal `decompose-issue` when a split needs analysis. The agent judges size by independent outcomes, locality of knowledge and evidence of acceptance. Several implementation layers can serve one outcome. Include shared capabilities, migration and investigation where they have distinct results. An investigation needs a checkable conclusion and stated limits.
+`define-issue` declares `assess-issue` and requires the internal `decompose-issue` when a split needs analysis. The agent judges size by independent outcomes, locality of knowledge and evidence of acceptance. Several implementation layers can serve one outcome. Include shared capabilities, migration and investigation where they have distinct results. Identify each item as preparation evidence or an implementation delivery. For a pure investigation, specify the question, owner, evidence needed for a checkable conclusion, limits and dependent work.
 
 Confirm scope and material design with the human before settling the split. Establish feasibility, ownership, contracts and dependencies only as far as needed for that choice. Locate subjects and sources under the active Model (L1), then distinguish shared and local scope, reads and expected edits, existing, proposed and unresolved meaning (L2). Describe shared knowledge once. Map each parent observation to all responsible items or to integrated acceptance. Distinguish prerequisites such as an available contract from completion of its provider. Resolve overlap and cycles in the proposal with the maintainer. Revisit affected boundaries and coverage after changes. Report the impact of splitting or merging existing children without restructuring them. [Feature preparation](task-specific-change-workflows.md#reusable-feature-preparation) owns deeper design.
 
@@ -174,7 +174,7 @@ Scope:
 
 Expected evidence:
 
-- The proposal explains granularity, traces shared and local scope and many-to-many coverage, and shows revised prerequisites without inventing local designs or changing existing issues.
+- The proposal explains granularity, traces shared and local scope and many-to-many coverage, and shows revised prerequisites without inventing local designs or changing existing issues. A compatibility investigation identifies its owner and the implementation that needs its conclusion.
 
 <a id="plan-review-before-confirmation"></a>
 

@@ -51,6 +51,8 @@ Relationships:
 
 The Harness must support Git-backed, iterative reconciliation of a Project Knowledge change. A fresh writer execution may update candidate knowledge, and a distinct fresh reviewer execution must inspect the resulting repository state before reconciliation can complete. When authoritative evidence cannot resolve a conflict or material ambiguity, the Harness must collect the needed user decisions and complete all remaining independent analysis, candidate updates, and review within the requested scope before presenting a consolidated question list. Each question must identify the evidence, viable selectable alternatives and effects, affected candidate knowledge, and work blocked by its answer. An unanswered question must not be treated as an assumed answer or used to extend dependent reasoning, edits, or follow-up questions. When no independent work remains, clarification is due; the Harness must not indefinitely postpone it. Candidate knowledge becomes accepted automatically after a clean independent review.
 
+This applies to [confirmed foundational Project Context](scaffold-product.md#confirmed-foundational-project-context) and durable knowledge changes during project migration. Report infrastructure, human decisions, Git baseline, independent review and acceptance separately. A missing baseline holds the knowledge change without an automatic initial commit.
+
 Relationships:
 
 - Satisfied-by: [Project Knowledge reconciliation](../solution/change-lifecycle-and-methods.md#project-knowledge-reconciliation).
@@ -172,3 +174,15 @@ Then:
 - a user clarification refreshes context and repeats the loop with fresh writer and reviewer contexts; partial answers release only the portions whose prerequisites are now settled, while silence, elapsed time, or a suggested default does not supply an answer;
 - a clean review automatically accepts the candidate; and
 - completion shows the changed Project Knowledge records and a concise semantic delta.
+
+Given:
+
+- a maintainer has confirmed initial context or approved a semantic migration.
+
+When:
+
+- the agent identifies a durable change but cannot establish the accepted Git baseline.
+
+Then:
+
+- the proposal stays pending without knowledge edits or an automatic commit. The result distinguishes completed setup and human decisions from the missing baseline and outstanding review and acceptance.

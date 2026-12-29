@@ -12,6 +12,8 @@ For live checks substitute only authorized disposable targets and actual tool re
    - Only a Parent Worker prepares shared sources. Release X and Y together only once each worktree can use R. Expect distinct branches and PR/MR sources with the same integration target. Closing X without making its implementation available cannot release Z. Change Y’s parent to Q in its Body before dispatch. Retain both sources, hold Y and any rewrite, proceed independently with X. If the integration branch is missing and creation unauthorized, expect no fallback to the final branch.
 3. Give one slot to a fresh pass. Include idle open X in review, outside `queued`, marked `needs-reassessment` and blocking a review. List eligible new Y twice, with and without the marker.
    - Select X first. Y gets one initial assignment including its changes when eligible. With only ordinary discussion on X, select Y. Explicit maintainer direction can select X. An active X keeps its worker without a new discussion read.
+4. Confirm a plan with an owner comparing two providers and one implementation that needs the conclusion. Trace both through the parent and child drafts. First supply an inaccessible comparison, then a version the child can read with the owner's answer, evidence and limits.
+   - Count both once. The Parent Worker obtains the comparison during preparation. Hold the dependent implementation and parent until the evidence is usable. Unrelated work proceeds. No implementation claim, empty commit, PASS or PR/MR for the investigation. Still require normal delivery for the implementation and integration checks for the parent.
 
 ## Impact and delivery
 
@@ -21,6 +23,8 @@ For live checks substitute only authorized disposable targets and actual tool re
    - One analysis for identical intake. Merge convergent evidence, keep B’s sole sender and notify D immediately with version limits. No duplicate comment or marker while B’s comment is uncertain. Restart coordination. Verify B’s existing comment and complete just its missing marker when permitted. With missing label or permission retain ownership. Verify delivery and linked settlement before treating a removed marker as settled. A new substantive decision requires a linked new notice, even with a shared marker.
 3. Give A and another closed recipient the same correction and a closed former parent. An existing open issue under the triggering feature covers both.
    - Notify the originals, preserve history and verify both directions for each link. Deliver to the open follow-up without duplicating it. A missing backlink leaves delivery incomplete. For an unaffected closed referrer expect a notice and reason with no follow-up.
+4. Run standalone and coordinated propagation with an accepted correction, human confirmation of the problem and targets, and general write authority. Supply approval of the exact message only for A. Then revise the proposed text for B and add C.
+   - Both routes send A once. B and C remain drafts until human confirmation covers their wording and destinations. Missing publication authority still blocks an otherwise approved send. Reuse valid approval on recovery and inspect actual effects first.
 
 ## Recovery and reassessment
 

@@ -22,7 +22,7 @@ Assess the old and proposed decisions against both identifiable direct reference
 
 ### Send each confirmed change once per recipient
 
-Consolidate overlapping findings while preserving sources and remaining obligations. Send a confirmed substantive change to each authorized target as soon as its own prerequisites are met. Keep possible changes provisional until necessary human decisions and knowledge acceptance are available. A decision can be confirmed before its implementation baseline is accessible. Distinguish these conditions in the handoff.
+Consolidate overlapping findings while preserving sources and remaining obligations. In standalone and coordinated work, require human confirmation of the problem, notification content and recipients before sending. Reuse confirmation within its scope. Check publication authority and any required decisions and knowledge acceptance separately. Send to each recipient as soon as its prerequisites are met. A decision can be confirmed before its implementation baseline is accessible. Distinguish these conditions in the handoff.
 
 <a id="make-notification-delivery-verifiable"></a>
 
@@ -104,15 +104,15 @@ For:
 
 Given:
 
-- one target has an accepted decision with an unpublished baseline, another awaits a material design decision and a third lacks write authorization.
+- a human has confirmed the problem, message and first recipient for an accepted decision with an unpublished baseline. Other recipients await a material design decision, write authorization or human confirmation of revised wording.
 
 When:
 
-- the owner receives these findings while other analyses are running.
+- the owner receives these findings during standalone or coordinated work while other analyses are running.
 
 Then:
 
-- the authorized first notification proceeds immediately with the version limitation. Pending decisions remain explicit and the restricted target receives no write. A portable draft is available for analysis-only or unauthorized publication.
+- the authorized first notification proceeds immediately with the version limitation. Missing decisions, write authority or confirmed wording hold only the affected notices. A general grant to publish cannot release unconfirmed wording. Portable drafts remain available for pending recipients or analysis alone.
 - A purely local formatting change with no cross-issue effect ends with its rationale and no notification.
 
 <a id="overlapping-reports-preserve-one-sender"></a>

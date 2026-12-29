@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const test = require('node:test');
-const { initProject } = require('../src/project');
+const { initProject, inspectProject } = require('../src/project');
 const packageInfo = require('../package.json');
 const repository = path.resolve(__dirname, '..');
 
@@ -29,7 +29,7 @@ function guide(directory) {
 function snapshot(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const file = path.join(directory, entry.name);
-    if (entry.isSymbolicLink()) return [[file, fs.readlinkSync(file)]];
+    if (entry.isSymbolicLink()) { return [[file, fs.readlinkSync(file)]]; }
     return entry.isDirectory() ? snapshot(file) : [[file, fs.readFileSync(file, 'utf8')]];
   });
 }
@@ -38,7 +38,8 @@ test('failed initialization clears imported completion and resumes missing child
   const directory = fixture(t);
   const source = fixture(t);
   fs.cpSync(path.join(repository, '.scaffold'), path.join(source, '.scaffold'), { recursive: true });
-  fs.appendFileSync(guide(source), '\n<!-- scaffold:state:start -->\n## Scaffold Project State\n\nInitialization: complete\nLast Reviewed Scaffold Version: imported\nInstalled At: imported\n<!-- scaffold:state:end -->\n');
+  const example = '```md\n<!-- scaffold:state:start -->\nInitialization: example\n<!-- scaffold:state:end -->\n```\nKeep this  \n\n';
+  fs.writeFileSync(guide(source), example + state('complete'));
   const custom = path.join(directory, '.scaffold/skills/define-change/SKILL.md');
   fs.mkdirSync(path.dirname(custom), { recursive: true });
   fs.writeFileSync(custom, '# Preserve custom content\n');
@@ -46,12 +47,12 @@ test('failed initialization clears imported completion and resumes missing child
   const original = fs.symlinkSync;
   let calls = 0;
   fs.symlinkSync = (...args) => {
-    if (++calls === 2) throw new Error('injected link failure');
+    if (++calls === 2) { throw new Error('injected link failure'); }
     return original(...args);
   };
   try { await assert.rejects(() => initProject(options), /injected link failure/); }
   finally { fs.symlinkSync = original; }
-  assert.doesNotMatch(fs.readFileSync(guide(directory), 'utf8'), /^Initialization: complete$/m);
+  assert.equal(fs.readFileSync(guide(directory), 'utf8'), example);
   assert.match(run(directory, 'status').stdout, /Initialization Status: incomplete or unrecorded/);
   assert.equal(fs.existsSync(path.join(directory, '.scaffold/metadata.md')), false);
   fs.unlinkSync(path.join(directory, '.scaffold/skills/define-change/agents/openai.yaml'));
@@ -159,4 +160,122 @@ test('guide state remains part of ordinary artifact comparison and drives review
   assert.match(run(directory, 'status').stdout, /Update Review Status: required/);
   assert.match(run(directory, 'diff').stdout, /changed: agent-guide\.md/);
   assert.equal(fs.readFileSync(guide(directory), 'utf8'), state.replace(/Last Reviewed Scaffold Version: .+/, 'Last Reviewed Scaffold Version: previous'));
+});
+
+function state(initialization) {
+  return `<!-- scaffold:state:start -->
+## Scaffold Project State
+
+Initialization: ${initialization}
+Last Reviewed Scaffold Version: imported
+Installed At: imported
+<!-- scaffold:state:end -->
+`;
+}
+
+test('only the final state outside examples controls status and retry', async (t) => {
+  for (const fence of ['````', '~~~']) {
+    const directory = fixture(t);
+    const options = { directory, packageRoot: repository, version: packageInfo.version };
+    fs.mkdirSync(path.dirname(guide(directory)));
+    const prefix = `  ${fence}md\n${state('complete')}\`\`\`\n${fence}\n本地指引  \n\n\n`.replaceAll('\n', '\r\n');
+    const suffix = '  \r\n\r\n';
+    fs.writeFileSync(guide(directory), prefix + state('incomplete').trimEnd() + suffix);
+    assert.ok(inspectProject(options).lines.includes('Initialization Status: incomplete or unrecorded'));
+    assert.equal((await initProject(options)).ok, true);
+    const result = fs.readFileSync(guide(directory), 'utf8');
+    assert.ok(result.startsWith(prefix + '<!-- scaffold:state:start -->'));
+    assert.ok(result.endsWith('<!-- scaffold:state:end -->' + suffix));
+    assert.ok(inspectProject(options).lines.includes('Initialization Status: complete'));
+  }
+});
+
+test('a fenced example alone leaves room to append a real state', (t) => {
+  const directory = fixture(t);
+  fs.mkdirSync(path.dirname(guide(directory)));
+  const contents = '```md\n' + state('complete') + '```\nTrailing spaces  ';
+  fs.writeFileSync(guide(directory), contents);
+  assert.equal(run(directory, 'init').status, 0);
+  assert.ok(fs.readFileSync(guide(directory), 'utf8').startsWith(contents + '\n\n<!-- scaffold:state:start -->'));
+  assert.equal(run(directory, 'init').status, 1);
+});
+
+test('ambiguous state blocks init before any writes and status identifies the conflict', (t) => {
+  const directory = fixture(t);
+  fs.mkdirSync(path.dirname(guide(directory)));
+  const block = state('incomplete');
+  for (const contents of [
+    block + 'local instructions\n' + block,
+    block + 'local instructions\n',
+    block.replace('Installed At: imported', 'local instructions'),
+    block.replace('<!-- scaffold:state:end -->', ''),
+    block.replace('<!-- scaffold:state:start -->', ''),
+    block.replace('Initialization:', 'Initialization: complete\nInitialization:'),
+    '```md\n' + block,
+  ]) {
+    fs.writeFileSync(guide(directory), contents);
+    const before = snapshot(directory);
+    for (const command of ['status', 'init']) {
+      const result = run(directory, command);
+      assert.match(result.stdout + result.stderr, /state conflict/i);
+      assert.equal(result.status, 1);
+      assert.deepEqual(snapshot(directory), before);
+    }
+  }
+});
+
+test('state examples indented as code are preserved and do not complete initialization', (t) => {
+  const directory = fixture(t);
+  fs.mkdirSync(path.dirname(guide(directory)));
+  const example = state('complete').replace(/^./gm, '    $&');
+  fs.writeFileSync(guide(directory), example);
+  assert.equal(run(directory, 'init').status, 0);
+  assert.ok(fs.readFileSync(guide(directory), 'utf8').startsWith(example));
+});
+
+test('status and discovery agree on the two required Workflow files', (t) => {
+  const directory = fixture(t);
+  const options = { directory, packageRoot: repository, version: packageInfo.version };
+  assert.equal(run(directory, 'init').status, 0);
+  const workflow = 'Workflow Skill: fix-bug';
+  assert.ok(inspectProject(options).lines.includes(workflow));
+  for (const name of ['agents/openai.yaml', 'SKILL.md']) {
+    const relative = '.scaffold/skills/fix-bug/' + name;
+    const file = path.join(directory, relative);
+    const original = fs.readFileSync(file);
+    fs.unlinkSync(file);
+    assert.ok(!inspectProject(options).lines.includes(workflow));
+    fs.mkdirSync(file);
+    assert.ok(!inspectProject(options).lines.includes(workflow));
+    const before = snapshot(directory);
+    for (const command of ['status', 'diff']) {
+      const result = run(directory, command);
+      assert.equal(result.status, 0, result.stderr);
+      assert.ok(result.stdout.includes('wrong-type: ' + relative + ' (expected a file)'));
+      assert.match(result.stdout, /stale: \.agents\/skills\/fix-bug/);
+      assert.match(result.stdout, /stale: \.claude\/skills\/fix-bug/);
+      assert.deepEqual(snapshot(directory), before);
+    }
+    fs.rmdirSync(file);
+    fs.writeFileSync(file, original);
+    assert.ok(inspectProject(options).lines.includes(workflow));
+  }
+});
+
+test('host integration requires the guide instruction inside the managed block', (t) => {
+  const directory = fixture(t);
+  assert.equal(run(directory, 'init').status, 0);
+  const host = path.join(directory, 'AGENTS.md');
+  const original = fs.readFileSync(host, 'utf8');
+  assert.match(run(directory, 'status').stdout, /AGENTS.md: configured/);
+  for (const value of ['', 'See some other file.', 'Do not read .scaffold/agent-guide.md.']) {
+    const contents = original.replace(/^Read .+$/m, value) + '\nRead `.scaffold/agent-guide.md` before meaningful project work.\n';
+    fs.writeFileSync(host, contents);
+    const status = run(directory, 'status').stdout;
+    assert.match(status, /AGENTS.md: integration required .*managed block/);
+    assert.match(status, /CLAUDE.md: configured/);
+    assert.equal(fs.readFileSync(host, 'utf8'), contents);
+  }
+  fs.unlinkSync(host);
+  assert.match(run(directory, 'status').stdout, /AGENTS.md: integration required$/m);
 });

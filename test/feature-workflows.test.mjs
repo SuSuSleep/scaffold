@@ -139,6 +139,66 @@ function checkBodyEdits(root) {
   assert.match(body, /uncertain/i);
 }
 
+function checkPreparationEvidence(root) {
+  for (const caller of ['decompose-issue', 'create-issue']) {
+    assert.match(read(root, 'skills/' + caller + '/SKILL.md'), /preparation evidence.*implementation deliver/i);
+  }
+  const preparation = read(root, 'skills/prepare-feature-development/SKILL.md');
+  assert.match(preparation, /pure investigation.*owner.*conclusion.*source and version/i);
+  const dispatch = read(root, 'skills/orchestrate-issues/references/dispatch.md');
+  const [selection, revisit] = dispatch.split('## Revisit waiting parents');
+  assert.match(selection, /pure investigation.*preparation.*never claim/i);
+  assert.match(revisit, /required preparation evidence.*investigations/i);
+  assert.match(revisit, /required implementation delivery.*PASS.*PR\/MR/);
+}
+
+function checkKnowledgeHandoffs(root) {
+  for (const caller of ['initialize-project', 'migrate-project']) {
+    const skill = read(root, 'skills/' + caller + '/SKILL.md');
+    assert.match(skill, /Git baseline.*`reconcile-project-change`.*fresh writer.*read-only reviewer/i);
+    assert.match(skill, /never assume an empty baseline.*initial commit/i);
+  }
+  const implementation = read(root, 'skills/implement-change/SKILL.md');
+  const realize = implementation.split('### Phase — Realize Change')[1].split('### Phase — Verify Result')[0];
+  assert.match(realize, /synchronization.*before.*self-check and commit/);
+  const late = implementation.split('### Phase — Reconcile Knowledge')[1];
+  assert.match(late, /documentation.*Realize Change.*Verify Result.*reporting/);
+  assert.match(late, /lost receipt.*no technical rerun/);
+}
+
+function checkDefinitionGates(root) {
+  const handoff = read(root, 'skills/define-change/SKILL.md').split('### Phase — Prepare Reconciliation Handoff')[1]
+    .split('## Required Outcomes')[0];
+  assert.match(handoff, /only for a sufficiently defined durable .*delta.*`reconcile-project-change`/i);
+  assert.match(handoff, /coverage evidence/i);
+  assert.match(handoff, /pending/i);
+  const filing = read(root, 'skills/create-issue/SKILL.md')
+    .split('## Phase — Understand and clarify the report')[1]
+    .split('### Output and gate')[1].split('### Required Skills')[0];
+  assert.match(filing, /at least \*\*Ready for Reporting\*\*/i);
+  assert.match(filing, /\*\*Ready for Implementation\*\* (also )?meets/i);
+  assert.match(filing, /existing issue/i);
+}
+
+function checkNotificationGate(root) {
+  const gate = 'skills/propagate-issue-change/references/delivery.md#before-each-send';
+  for (const caller of [
+    'rules/collaboration/cross-issue-change-propagation.md',
+    'skills/propagate-issue-change/SKILL.md',
+    'skills/orchestrate-issues/references/propagation.md',
+    'skills/report-acceptance-results/references/contract.md',
+  ]) {
+    const link = read(root, caller).match(/\]\(([^)]+delivery\.md#before-each-send)\)/);
+    assert.ok(link, caller + ' must use the shared send check');
+    assert.equal(path.posix.join(path.posix.dirname(caller), link[1]), gate);
+  }
+  const delivery = read(root, gate.split('#')[0]);
+  const check = delivery.split('## Before each send')[1]?.split('\n## ')[0];
+  assert.match(check ?? '', /human confirmation.*problem.*content.*recipient/i);
+  assert.match(check, /knowledge acceptance/i);
+  assert.match(check, /write authority/i);
+}
+
 function checkWorkerRoles(root) {
   for (const [caller, expected] of [
     ['implement-change', ['implement-with-tdd', 'verify-change']],
@@ -147,13 +207,21 @@ function checkWorkerRoles(root) {
     ['orchestrate-issues', ['fetch-issues', 'prepare-feature-development', 'develop-feature', 'fix-bug', 'propagate-issue-change']],
   ]) {
     const skill = read(root, 'skills/' + caller + '/SKILL.md');
-    const required = skill.split(/^#{3,4} Required Skills$/m).slice(1)
+    const required = skill.split(/^#{2,4} Required Skills$/m).slice(1)
       .map(section => section.split(/^#/m)[0]).join('\n');
     const calls = [...required.matchAll(/^- `([\w-]+)`/gm)].map(match => match[1]);
     for (const name of expected) {
       assert.ok(calls.includes(name), caller + ' must declare ' + name);
     }
     if (caller === 'orchestrate-issues') {
+      // Dispatch and resumed reassessment must be able to use the same direct declarations.
+      const introduction = skill.split(/^## Phase — /m)[0];
+      const shared = introduction.split(/^## Required Skills$/m)[1]?.split(/^#/m)[0];
+      assert.match(shared ?? '', /across all phases.*resum/i);
+      const available = [...shared.matchAll(/^- `([\w-]+)`/gm)].map(match => match[1]);
+      for (const name of expected) {
+        assert.ok(available.includes(name), name + ' must be available on resumption');
+      }
       for (const name of ['implement-change', 'verify-change', 'report-acceptance-results', 'committee-review']) {
         assert.ok(!calls.includes(name), 'Coordinator must not directly invoke ' + name);
       }
@@ -227,6 +295,10 @@ for (const [scope, check] of [
   ['shared reporting contract', checkReporting],
   ['development result formats', checkResultFormats],
   ['shared issue body edits', checkBodyEdits],
+  ['investigation evidence versus implementation delivery', checkPreparationEvidence],
+  ['knowledge reconciliation and late edits', checkKnowledgeHandoffs],
+  ['definition and filing gates', checkDefinitionGates],
+  ['notification approval across roles', checkNotificationGate],
   ['optional preparation methods', checkPreparation],
 ]) {
   test('source guidance for ' + scope, () => check(packageRoot));

@@ -26,24 +26,22 @@ Use an npm account with package publishing rights. See [npm Trusted Publishing](
 
 Use the project-local [publish-release Skill](../.scaffold/skills/publish-release/SKILL.md) with the exact prepared tag, for example: `Use $publish-release to publish 0.4.2 and confirm the npm and GitHub Release results.` It verifies committed identity, creates and pushes the tag, then uses the internal [monitor-pipeline method](../.scaffold/skills/monitor-pipeline/SKILL.md) to follow the matching execution and verify this repository's npm and GitHub Release results. Prepare and commit the matching version first; the Skill does not choose a version or merge branches automatically.
 
-For the prepared `0.4.1` release, first commit the version files and workflow changes, then tag that commit:
+Version preparation is separate. When authorized, update both version files, for example with `npm version patch --no-git-tag-version`, then review and commit the intended changes. The release commit must contain the workflow, helper and matching version files.
 
-```bash
-git tag -a 0.4.1 -m "Release 0.4.1"
-git push origin main
-git push origin 0.4.1
+Set `release_tag`, `release_commit` and `release_remote` to the approved tag, full commit ID and verified remote. From a clean checkout of that commit, inspect both local and remote tags. Stop on a conflict or lookup failure. Resume an existing matching remote release without pushing again. Create the local tag only if missing.
+
+```sh
+git tag -a "$release_tag" "$release_commit" -m "Release $release_tag"
 ```
 
-Use the intended release branch; this example uses `main`. The tagged commit must contain the workflow, helper, and matching version files.
+Validate the prepared tag before pushing it alone. Disable automatic tag following even when configured locally.
 
-For later releases, from a clean working tree on the intended branch:
-
-```bash
-npm version patch --tag-version-prefix="" -m "Release %s"
-git push origin main --follow-tags
+```sh
+node scripts/release.cjs validate "$release_tag" &&
+  git push --no-follow-tags "$release_remote" "refs/tags/$release_tag:refs/tags/$release_tag"
 ```
 
-`npm version` updates both files and creates a commit and annotated tag. The empty `--tag-version-prefix` produces a numeric tag instead of npm's default prefix. Use `minor` or an explicit stable version as needed. See [npm version](https://docs.npmjs.com/cli/v11/commands/npm-version/). Keep unrelated changes out of the release commit.
+Verify the remote tag's peeled commit. Pushing a branch requires separate authorization and its own explicit branch refspec with `--no-follow-tags`.
 
 Only unprefixed canonical stable tags such as `0.4.1` are supported. Tags such as `v0.4.1` do not trigger this workflow. Prerelease tags, build metadata, leading-zero components, and mismatches fail validation before publication. Branch pushes do not trigger publication. The workflow publishes stable versions to npm's `latest` dist-tag.
 

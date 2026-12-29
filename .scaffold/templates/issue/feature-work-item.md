@@ -6,7 +6,7 @@
 
 ## Goal and scope
 
-[Outcome, own responsibility, exclusions, behavior to preserve and any joint outcome with a peer's contribution.]
+[Preparation evidence or implementation delivery, responsibility, exclusions, preserved behavior and joint outcomes. For investigations give the owner, question and limits.]
 
 ## Decisions and open questions
 

@@ -37,7 +37,7 @@ Make semantic correspondences and non-correspondences between a retiring and tar
 
 #### Required Outcome
 
-When a Knowledge Model changes, a project-owned Model Migration Crosswalk identifies source and target Model identities for concept and relationship mappings. When represented fields require migration, it also identifies the source and target Schema identities that own those fields. Each entry records mapping kinds and cardinalities, ID and reference treatment, migration disposition, review decisions, and unresolved ambiguity. The Crosswalk does not activate both Models or authorize automatic semantic rewriting.
+When a Knowledge Model changes, propose a project-owned Model Migration Crosswalk for reconciliation during Realize Migration. Identify source and target Model identities for concept and relationship mappings. When represented fields require migration, it also identifies the source and target Schema identities that own those fields. Each entry records mapping kinds and cardinalities, ID and reference treatment, migration disposition, review decisions, and unresolved ambiguity. The Crosswalk does not activate both Models or authorize automatic semantic rewriting.
 
 ### Phase — Determine Migration Impact
 
@@ -61,7 +61,9 @@ Apply the necessary project-owned migration decisions safely.
 
 #### Required Outcome
 
-Necessary changes to durable project knowledge are made deliberately rather than by automatic rewrite for a Schema or template change, and decisions that cannot be safely inferred are recorded for the project owner.
+Identify the Git baseline representing accepted knowledge. Pass sufficiently defined, authorized Project Knowledge changes, including any durable Model Migration Crosswalk, to `reconcile-project-change` with source and target evidence. Require a fresh writer and distinct read-only reviewer. Only clean review accepts the candidate. A Schema or template change alone triggers no rewrite.
+
+Keep unresolved decisions with the owner. Without a baseline retain the proposal and identify missing evidence. Never assume an empty baseline or automatically create an initial commit. Continue independent migration work.
 
 ### Phase — Verify Migration
 
@@ -71,7 +73,7 @@ Confirm the migrated project has the intended version and remains usable.
 
 #### Required Outcome
 
-Return verified migration, target version and supported lifecycle facts to `adopt-harness-update`. Only that workflow records completion in the final guide state after the full review. Legacy metadata is historical only.
+Distinguish infrastructure changes, maintainer decisions, Git baseline, independent review and knowledge acceptance. Keep dependent migration pending on gaps. Return verified migration, target version and supported lifecycle facts to `adopt-harness-update`. Only that workflow records completion in the final guide state after the full review. Legacy metadata is historical only.
 
 #### Suggested Skills
 

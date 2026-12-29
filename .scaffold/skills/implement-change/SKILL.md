@@ -100,7 +100,7 @@ Affected failure paths follow the established handling responsibilities and call
 
 Use `lint-code` in its repair stage for affected code with resolved selections. Inspect automatic fixes, repair remaining lint diagnostics within scope, and preserve accepted behavior without weakening the selected rules. Reassess languages and selections when implementation adds files or crosses package boundaries.
 
-Self-check the intended changes after repairs. When checks pass, commit within authority and compare actual contents with the workspace, including hooks and generated files. Verify an existing new commit directly without creating an empty one. Without a commit return the base, differences, incomplete work and unverified scope. Do not claim PASS.
+Complete foreseeable mechanical knowledge synchronization, including affected evidence and links, before the final self-check and commit. Self-check the intended changes after repairs. When checks pass, commit within authority and compare actual contents with the workspace, including hooks and generated files. Verify an existing new commit directly without creating an empty one. Without a commit return the base, differences, incomplete work and unverified scope. Do not claim PASS.
 
 #### Relevant Knowledge
 
@@ -155,7 +155,9 @@ Ensure durable project knowledge reflects discoveries made while realizing and v
 
 #### Required Outcome
 
-Mechanical durable synchronization is completed where needed, with affected evidence and relationships kept current. A discovery that materially changes Project Knowledge semantics returns through `reconcile-project-change`; the implementation agent must not silently accept it.
+Check for remaining synchronization. Route material discoveries through `reconcile-project-change` before relying on them. Revisit the earliest affected decision.
+
+Any change to delivery contents or SHA invalidates the prior result for that target. For late edits, even documentation, return to Realize Change for self-check and authorized commit. Verify the actual replacement commit in Verify Result. Return fresh evidence for the caller's judgment and applicable reporting in this session. Keep earlier results tied to their original SHAs. An unrelated record outside the target or a lost receipt alone requires no technical rerun. Recover uncertain effects before retrying.
 
 #### Relevant Knowledge
 

@@ -29,7 +29,7 @@ Separate confirmed recipients from provisional effects, local exclusions, unreso
 
 ### Required Outcome
 
-Each required effect has a verified result or a named owner and remaining action. Start [delivery and recovery](references/delivery.md) immediately for each confirmed, authorized decision and recipient. Do not wait for other analyses, workers, implementation, merge or the next poll.
+Each required effect has a verified result or a named owner and remaining action. Apply the [human confirmation and delivery checks](references/delivery.md#before-each-send) per recipient. Send only when covered. Keep other notices in draft. Do not wait for other analyses, workers, implementation, merge or the next poll.
 
 - Confirm the decision, target, single sender and prior effects. Verify one distinct native Comment per decision and recipient before marking open issues. Notify closed issues and verify needed follow-ups and links.
 - Recover unfinished sends per delivery guidance. Never resend, correct or mark a conflicting receipt. Return sources, targets, effects and gaps. Require every delivery and link verified, without scheduling or awaiting assessment.

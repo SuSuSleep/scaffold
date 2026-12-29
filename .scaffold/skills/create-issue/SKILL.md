@@ -41,7 +41,7 @@ The source material, scope, applicable project evidence and prior assessment, if
 
 ### Output and gate
 
-Require **Ready for Reporting** to file, never **Ready for Implementation**. Keep partial drafts, uncertainties and questions. Return deeper analysis to the host for a separate `define-issue` task.
+Require at least **Ready for Reporting** to file. **Ready for Implementation** also meets this threshold. Check authorization and duplicates separately. Keep partial drafts, uncertainties and questions. Return deeper analysis to the host for a separate `define-issue` task.
 
 For an isolated relationship, comment, marker or verification operation, identify the exact change and applicable existing issue instead of requiring a new report.
 
@@ -72,8 +72,8 @@ The assessment, reporter's language and examples, project writing conventions an
 
 Use the project-local templates below. Preserve the same meaning in any required local format. Body holds the current definition. Use one shareable comment draft per supplementary topic.
 
-- [Feature tracking](../../templates/issue/feature-tracking.md) — One parent. List only direct children under Work Items. Preserve shared decisions, unresolved choices, knowledge, dependencies, parallel options and every acceptance condition with all contributors and integrated checks.
-- [Feature work item](../../templates/issue/feature-work-item.md) — One per item. Include Parent, goal, scope, exclusions, decisions, open questions, knowledge sources and expected changes. Give the exact prerequisites under Dependencies, and each observable result including its contribution to joint acceptance.
+- [Feature tracking](../../templates/issue/feature-tracking.md) — One parent. List only direct children under Work Items. Label preparation evidence and implementation deliveries as confirmed in the plan. Preserve shared decisions, unresolved choices, knowledge, dependencies, parallel options and every acceptance condition with all contributors and integrated checks.
+- [Feature work item](../../templates/issue/feature-work-item.md) — One per item. Include Parent, goal, scope, exclusions, decisions, open questions, knowledge sources and expected changes. Give the exact prerequisites under Dependencies and each observable contribution to joint acceptance. For pure investigation keep the question, owner, expected evidence, limits and dependents.
 - [Work handoff](../../templates/issue-comment/work-handoff.md) — Put detailed analysis and evidence with the relevant work. Preserve shared responsibilities and open design. Reuse for reassessment results linking each notification to its disposition. For shareable review evidence include source, revision, scope, focus, seat results and limits distinct from human decisions.
 - [Change Notification](../../templates/issue-comment/change-notification.md) — Use for a supplied change and recipient. For all updates append a new comment identifying the previous source and exactly what is superseded. Preserve prior comments.
 

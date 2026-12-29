@@ -3,7 +3,10 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const PROJECT_STATE = /\n?<!-- scaffold:state:start -->[\s\S]*?<!-- scaffold:state:end -->\s*$/;
+const { parseGuide } = require('./guide-state.cjs');
+
+const WORKFLOW_FILES = ['SKILL.md', 'agents/openai.yaml'];
+const GUIDE_INSTRUCTION = 'Read `.scaffold/agent-guide.md` before meaningful project work.';
 const AGENT_FILES = ['AGENTS.md', 'CLAUDE.md'];
 const AGENT_SKILL_DIRECTORIES = ['.agents/skills', '.claude/skills'];
 const MANAGED_BLOCK = /<!-- scaffold:start -->[\s\S]*?<!-- scaffold:end -->/;
@@ -41,41 +44,44 @@ function projectState({ lastReviewedVersion, installedAt }) {
     `Last Updated: ${installedAt}`,
     '<!-- scaffold:state:end -->',
   ];
-  return `${lines.join('\n')}\n`;
+  return lines.join('\n');
 }
 
 function agentInstruction() {
   return `# Scaffold Project Instructions
 
 <!-- scaffold:start -->
-Read \`.scaffold/agent-guide.md\` before meaningful project work.
+${GUIDE_INSTRUCTION}
 <!-- scaffold:end -->
 `;
 }
 
+function agentIntegration(file) {
+  const block = isFile(file) && fs.readFileSync(file, 'utf8').match(MANAGED_BLOCK)?.[0];
+  if (!block) {
+    return 'integration required';
+  }
+  return block.split(/\r?\n/).some((line) => line.trim() === GUIDE_INSTRUCTION)
+    ? 'configured' : 'integration required (managed block present, guide instruction missing or changed)';
+}
+
 function readProjectState(directory) {
   const file = guidePath(directory);
-  if (!isFile(file)) return null;
-  const contents = fs.readFileSync(file, 'utf8').match(PROJECT_STATE)?.[0];
-  if (!contents) return null;
-  const field = (name) => contents.match(new RegExp(`^${name}:[ \\t]*(.+)$`, 'm'))?.[1]?.trim();
-  return {
-    complete: field('Initialization') === 'complete' && Boolean(field('Installed At')),
-    lastReviewedVersion: field('Last Reviewed Scaffold Version'),
-    installedAt: field('Installed At'),
-    updatedAt: field('Last Updated'),
-  };
+  return isFile(file) ? parseGuide(fs.readFileSync(file, 'utf8')).state : null;
+}
+
+function isWorkflow(directory) {
+  return WORKFLOW_FILES.every((name) => isFile(path.join(directory, name)));
 }
 
 function workflowSkillNames(skillsRoot) {
   return directoryEntries(skillsRoot, (entry) => entry.isDirectory()
-    && isFile(path.join(skillsRoot, entry.name, 'SKILL.md'))
-    && isFile(path.join(skillsRoot, entry.name, 'agents', 'openai.yaml'))).sort();
+    && isWorkflow(path.join(skillsRoot, entry.name))).sort();
 }
 
 function entryAt(file) {
   try { return fs.lstatSync(file); } catch (error) {
-    if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return null;
+    if (error.code === 'ENOENT' || error.code === 'ENOTDIR') { return null; }
     throw error;
   }
 }
@@ -89,12 +95,18 @@ function copyMissing(source, destination, isGuide = false) {
   }
   if (sourceEntry.isDirectory()) {
     fs.mkdirSync(destination, { recursive: true });
-    for (const name of fs.readdirSync(source)) copyMissing(path.join(source, name), path.join(destination, name));
+    for (const name of fs.readdirSync(source)) {
+      copyMissing(path.join(source, name), path.join(destination, name));
+    }
   } else if (!existing) {
     fs.mkdirSync(path.dirname(destination), { recursive: true });
     // Imported package state must never mark a partially initialized target complete.
-    if (isGuide) fs.writeFileSync(destination, fs.readFileSync(source, 'utf8').replace(PROJECT_STATE, '').trimEnd() + '\n');
-    else fs.copyFileSync(source, destination, fs.constants.COPYFILE_EXCL);
+    if (isGuide) {
+      const { prefix } = parseGuide(fs.readFileSync(source, 'utf8'));
+      fs.writeFileSync(destination, prefix, { flag: 'wx' });
+    } else {
+      fs.copyFileSync(source, destination, fs.constants.COPYFILE_EXCL);
+    }
   }
   return !existing;
 }
@@ -109,7 +121,7 @@ function materializeHarness(directory, packageRoot) {
 
 function synchronizeAgentSkills(directory) {
   const skillsRoot = path.join(scaffoldDirectory(directory), 'skills');
-  if (!fs.existsSync(skillsRoot)) return { linked: [], conflicts: [] };
+  if (!fs.existsSync(skillsRoot)) { return { linked: [], conflicts: [] }; }
   const linked = [];
   const conflicts = [];
   for (const relativeDirectory of AGENT_SKILL_DIRECTORIES) {
@@ -123,7 +135,7 @@ function synchronizeAgentSkills(directory) {
       try {
         existing = fs.lstatSync(destination);
       } catch (error) {
-        if (error.code !== 'ENOENT') throw error;
+        if (error.code !== 'ENOENT') { throw error; }
       }
       if (existing) {
         const existingTarget = existing.isSymbolicLink() ? fs.readlinkSync(destination) : null;
@@ -180,20 +192,25 @@ async function initProject({ directory, version, packageRoot, decideHostIntegrat
     : 'Created AGENTS.md and CLAUDE.md to direct coding agents to the Scaffold guide.';
   const issues = inspectAgentSkills(directory);
   const missing = missingHarnessStructure(directory);
-  if (issues.length || missing.length) return { ok: false, lines: [
-    'Scaffold initialization is incomplete; existing content is preserved. Resolve the reported entries and retry scaffold init.',
-    ...missing.map((name) => `Missing or incorrectly typed Harness entry: ${name}`),
-    ...agentSkillLines(issues),
-    integration,
-  ] };
+  if (issues.length || missing.length) {
+    return { ok: false, lines: [
+      'Scaffold initialization is incomplete; existing content is preserved. Resolve the reported entries and retry scaffold init.',
+      ...missing.map((name) => `Missing or incorrectly typed Harness entry: ${name}`),
+      ...agentSkillLines(issues),
+      integration,
+    ] };
+  }
   const guide = guidePath(directory);
-  const contents = fs.readFileSync(guide, 'utf8').replace(PROJECT_STATE, '').trimEnd();
+  const { prefix, suffix, state } = parseGuide(fs.readFileSync(guide, 'utf8'));
+  const separator = state || !prefix || /\n\r?\n$/.test(prefix) ? '' : prefix.endsWith('\n') ? '\n' : '\n\n';
+  const contents = prefix + separator + projectState({ lastReviewedVersion: version, installedAt: timestamp() })
+    + (state ? suffix : '\n');
   const temporary = `${guide}.${process.pid}.tmp`;
   try {
-    fs.writeFileSync(temporary, `${contents}\n\n${projectState({ lastReviewedVersion: version, installedAt: timestamp() })}`, 'utf8');
+    fs.writeFileSync(temporary, contents, 'utf8');
     fs.renameSync(temporary, guide);
   } catch (error) {
-    if (fs.existsSync(temporary)) fs.unlinkSync(temporary);
+    if (fs.existsSync(temporary)) { fs.unlinkSync(temporary); }
     throw error;
   }
   return { ok: true, lines: [
@@ -207,36 +224,36 @@ async function initProject({ directory, version, packageRoot, decideHostIntegrat
 }
 
 function directoryEntries(root, predicate) {
-  if (!isDirectory(root)) return [];
+  if (!isDirectory(root)) { return []; }
   return fs.readdirSync(root, { withFileTypes: true }).filter(predicate).map((entry) => entry.name);
 }
 
 function templateNames(root, relative = '') {
   const directory = path.join(root, relative);
-  if (!isDirectory(directory)) return [];
+  if (!isDirectory(directory)) { return []; }
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const name = path.join(relative, entry.name);
-    if (entry.isDirectory()) return templateNames(root, name);
+    if (entry.isDirectory()) { return templateNames(root, name); }
     return entry.isFile() && entry.name.endsWith('.md') ? [name] : [];
   });
 }
 
 function markdownFiles(root, relative = '') {
   const directory = path.join(root, relative);
-  if (!isDirectory(directory)) return [];
+  if (!isDirectory(directory)) { return []; }
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const name = path.join(relative, entry.name);
-    if (entry.isDirectory()) return markdownFiles(root, name);
+    if (entry.isDirectory()) { return markdownFiles(root, name); }
     return entry.isFile() && entry.name.endsWith('.md') ? [name] : [];
   });
 }
 
 function filesAt(root, relative = '') {
   const directory = path.join(root, relative);
-  if (!isDirectory(directory)) return [];
+  if (!isDirectory(directory)) { return []; }
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     const name = path.join(relative, entry.name);
-    if (entry.isDirectory()) return filesAt(root, name);
+    if (entry.isDirectory()) { return filesAt(root, name); }
     return entry.isFile() ? [name] : [];
   });
 }
@@ -257,7 +274,7 @@ function resolvedRules(directory) {
   const rules = rulesAt(path.join(scaffoldDirectory(directory), 'rules'));
   const invalid = rules.filter((rule) => !rule.identity);
   const duplicates = rules.reduce((duplicates, rule) => {
-    if (!rule.identity) return duplicates;
+    if (!rule.identity) { return duplicates; }
     const matching = rules.filter((candidate) => candidate.identity === rule.identity);
     if (matching.length > 1 && !duplicates.some((entry) => entry.identity === rule.identity)) {
       duplicates.push({ identity: rule.identity, paths: matching.map((entry) => entry.path) });
@@ -277,17 +294,19 @@ function resolvedArtifacts(directory) {
   const addNamed = (label, type, predicate, filePath) => {
     const localBase = path.join(localRoot, type);
     const names = type === 'templates' ? templateNames(localBase) : directoryEntries(localBase, predicate);
-    for (const name of names.sort()) artifacts.push({
-      label: `${label}: ${name.replace(/\.md$/, '')}`,
-      name: `${type}/${name}`,
-      path: path.join(localBase, filePath(name)),
-    });
+    for (const name of names.sort()) {
+      artifacts.push({
+        label: `${label}: ${name.replace(/\.md$/, '')}`,
+        name: `${type}/${name}`,
+        path: path.join(localBase, filePath(name)),
+      });
+    }
   };
-  addNamed('Skill', 'skills', (entry) => entry.isDirectory() && fs.existsSync(path.join(localRoot, 'skills', entry.name, 'SKILL.md')), (name) => path.join(name, 'SKILL.md'));
+  addNamed('Skill', 'skills', (entry) => entry.isDirectory(), (name) => path.join(name, 'SKILL.md'));
   addNamed('Template', 'templates', (entry) => entry.isFile() && entry.name.endsWith('.md'), (name) => name);
   return artifacts.filter((artifact) => isFile(artifact.path)).map((artifact) => {
     const isSkill = artifact.name.startsWith('skills/');
-    const isWorkflowSkill = isSkill && fs.existsSync(path.join(path.dirname(artifact.path), 'agents', 'openai.yaml'));
+    const isWorkflowSkill = isSkill && isWorkflow(path.dirname(artifact.path));
     return {
       ...artifact,
       label: isWorkflowSkill ? artifact.label.replace('Skill:', 'Workflow Skill:') : artifact.label,
@@ -306,7 +325,7 @@ function projectArtifactFiles(directory) {
   const add = (base, prefix = '') => filesAt(base).forEach((name) => files.set(path.join(prefix, name), path.join(base, name)));
   for (const name of HARNESS_FILES) {
     const file = path.join(root, name);
-    if (isFile(file)) files.set(name, file);
+    if (isFile(file)) { files.set(name, file); }
   }
   add(path.join(root, 'rules'), 'rules');
   add(path.join(root, 'templates'), 'templates');
@@ -326,6 +345,14 @@ function inspectAgentSkills(directory) {
   const skillsRoot = path.join(scaffoldDirectory(directory), 'skills');
   const expected = workflowSkillNames(skillsRoot);
   const issues = [];
+  for (const skill of directoryEntries(skillsRoot, (entry) => entry.isDirectory())) {
+    for (const name of WORKFLOW_FILES) {
+      const file = path.join(skillsRoot, skill, name);
+      if (entryAt(file) && !isFile(file)) {
+        issues.push(`wrong-type: ${path.relative(directory, file)} (expected a file)`);
+      }
+    }
+  }
   for (const host of AGENT_SKILL_DIRECTORIES) {
     const hostRoot = path.join(directory, host);
     if (entryAt(hostRoot) && !isDirectory(hostRoot)) {
@@ -336,24 +363,29 @@ function inspectAgentSkills(directory) {
       const destination = path.join(hostRoot, name);
       const relative = path.join(host, name);
       const entry = entryAt(destination);
-      if (!entry) issues.push(`missing: ${relative}`);
-      else if (!entry.isSymbolicLink()) issues.push(`wrong-type: ${relative} (expected a symbolic link)`);
-      else if (!fs.existsSync(destination)) issues.push(`broken: ${relative} -> ${fs.readlinkSync(destination)}`);
-      else if (!isDirectory(destination)
+      if (!entry) {
+        issues.push(`missing: ${relative}`);
+      } else if (!entry.isSymbolicLink()) {
+        issues.push(`wrong-type: ${relative} (expected a symbolic link)`);
+      } else if (!fs.existsSync(destination)) {
+        issues.push(`broken: ${relative} -> ${fs.readlinkSync(destination)}`);
+      } else if (!isDirectory(destination)
           || fs.realpathSync(destination) !== fs.realpathSync(path.join(skillsRoot, name))) {
         issues.push(`wrong-target: ${relative} -> ${fs.readlinkSync(destination)}`);
       }
     }
-    if (!isDirectory(hostRoot)) continue;
+    if (!isDirectory(hostRoot)) { continue; }
     for (const name of fs.readdirSync(hostRoot)) {
       const destination = path.join(hostRoot, name);
-      if (expected.includes(name) || !entryAt(destination)?.isSymbolicLink()) continue;
+      if (expected.includes(name) || !entryAt(destination)?.isSymbolicLink()) { continue; }
       const target = path.resolve(hostRoot, fs.readlinkSync(destination));
       const scaffoldRoots = [skillsRoot, path.join(directory, 'skills')];
       if (scaffoldRoots.some((root) => {
         const relative = path.relative(root, target);
         return relative && relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
-      })) issues.push(`stale: ${path.join(host, name)} -> ${fs.readlinkSync(destination)}`);
+      })) {
+        issues.push(`stale: ${path.join(host, name)} -> ${fs.readlinkSync(destination)}`);
+      }
     }
   }
   return issues;
@@ -364,13 +396,15 @@ function agentSkillLines(issues) {
 }
 
 function diffProject(directory, packageRoot) {
-  if (!isDirectory(scaffoldDirectory(directory))) return { ok: false, lines: [`Scaffold is not initialized in ${directory}.`, 'Run "scaffold init" first.'] };
+  if (!isDirectory(scaffoldDirectory(directory))) {
+    return { ok: false, lines: [`Scaffold is not initialized in ${directory}.`, 'Run "scaffold init" first.'] };
+  }
   const project = projectArtifactFiles(directory);
   const candidate = candidateFiles(packageRoot);
   const names = new Set([...project.keys(), ...candidate.keys()]);
   const lines = [...names].sort().flatMap((name) => {
-    if (!project.has(name)) return [`added: ${name}`];
-    if (!candidate.has(name)) return [`package-removed: ${name}`];
+    if (!project.has(name)) { return [`added: ${name}`]; }
+    if (!candidate.has(name)) { return [`package-removed: ${name}`]; }
     return fs.readFileSync(project.get(name), 'utf8') === fs.readFileSync(candidate.get(name), 'utf8') ? [] : [`changed: ${name}`];
   });
   return { ok: true, lines: [
@@ -380,7 +414,9 @@ function diffProject(directory, packageRoot) {
 }
 
 function inspectProject({ directory, version, packageRoot }) {
-  if (!isDirectory(scaffoldDirectory(directory))) return { ok: false, lines: [`Scaffold is not initialized in ${directory}.`, 'Run "scaffold init" first.'] };
+  if (!isDirectory(scaffoldDirectory(directory))) {
+    return { ok: false, lines: [`Scaffold is not initialized in ${directory}.`, 'Run "scaffold init" first.'] };
+  }
   const details = readProjectState(directory);
   const artifacts = resolvedArtifacts(directory);
   const ruleSet = resolvedRules(directory);
@@ -407,7 +443,7 @@ function inspectProject({ directory, version, packageRoot }) {
     `Package Candidate Root: ${packageRoot}`,
     ...artifactLines,
     'Agent Integration:',
-    ...AGENT_FILES.map((filename) => `  ${filename}: ${isFile(path.join(directory, filename)) && MANAGED_BLOCK.test(fs.readFileSync(path.join(directory, filename), 'utf8')) ? 'configured' : 'integration required'}`),
+    ...AGENT_FILES.map((filename) => `  ${filename}: ${agentIntegration(path.join(directory, filename))}`),
     ...agentSkillLines(inspectAgentSkills(directory)),
     `Active Harness Artifacts: ${[...projectArtifactFiles(directory).keys()].sort().join(', ') || 'none'}`,
     `Project-local Rules: ${ruleSet.rules.length ? ruleSet.rules.map((rule) => path.relative(scaffoldDirectory(directory), rule.path)).join(', ') : 'none'}`,
