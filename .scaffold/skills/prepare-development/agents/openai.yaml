@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prepare Development"
+  short_description: "Link confirmed work to a remote knowledge baseline"
+  default_prompt: "Use $prepare-development to plan the confirmed change, create or reuse the relevant issues and publish their accepted knowledge baseline within my authorization. Report readiness without starting implementation."

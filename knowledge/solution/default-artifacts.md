@@ -144,7 +144,7 @@ Relationships:
 
 Workflow Skills own ordered phases, phase intent and required outcomes. Supporting Skills remain internal. Under [Skill composition](skill-composition.md) either can explicitly reuse either kind while preserving both sets of conditions. Project Rules can require named methods for particular roles. [Description-led workflow selection](change-lifecycle-and-methods.md#description-led-workflow-selection) defines selection and the guide inventory without duplicating workflow applicability here.
 
-Maintainers check the whole distribution for compatibility. Consuming projects choose when and what to adopt. Preserve justified host handoffs, independent roles, retry limits and authorization checks. Correct only conflicting instructions, obsolete restrictions and missing required declarations. For example, a mandatory initial issue assessment remains required when feature preparation moves to its own Workflow. Keep genuine suggestions optional. No mandatory Skill template or static dependency checker accompanies this change.
+Maintainers check the whole distribution for compatibility. Consuming projects choose when and what to adopt. Preserve justified host handoffs, independent roles, retry limits and authorization checks. Correct only conflicting instructions, obsolete restrictions and missing required declarations. For example, `prepare-development` retains mandatory initial issue assessment and keeps decomposition guidance in its own reference. Keep genuine suggestions optional. No mandatory Skill template or static dependency checker accompanies this change.
 
 <a id="superseded-pending-candidate-bundle-materialization"></a>
 
@@ -255,7 +255,7 @@ Scope:
 Expected evidence:
 
 - A versioned inventory covers all Workflow, Supporting and nested Skills, including additions, moves and later changes through the final revision. Each entry records why it stays, changes or remains unresolved, with affected callers, Guide, README and applicable Rule declarations checked together. Missing inputs or unchecked changes remain gaps.
-- Preparation, decomposition, impact analysis, propagation and orchestration preserve required methods and independence. Package and link checks alone cannot establish runtime behavior.
+- Preparation, impact analysis, propagation and orchestration preserve required methods and independence. The agent resolves decomposition within preparation and uses the shared Bug and Feature references during assessment. Package and link checks alone cannot establish runtime behavior.
 
 <a id="brownfield-reconstruction-preserves-confidence"></a>
 

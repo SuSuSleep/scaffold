@@ -59,4 +59,4 @@ In a separate read-only context, ask for all open candidates matching either que
 
 ## Handoff
 
-Pass verified member identities, relationships, actual states and outstanding gaps to development and notification cases. Leave shared contract preparation to the Parent Worker. Retain the plan, decisions, version, ownership and deduplicated counts for later comparison. Defer GitLab ordinary issue links and cross-platform comparison, including GitLab checks for one-way links, mentions and generic related items.
+Pass verified member identities, relationships, actual states and outstanding gaps to development and notification cases. Continue with the same main agent in `prepare-development` to establish the shared remote baseline before implementation dispatch. Retain the plan, decisions, version, ownership and deduplicated counts for later comparison. Defer GitLab ordinary issue links and cross-platform comparison, including GitLab checks for one-way links, mentions and generic related items.

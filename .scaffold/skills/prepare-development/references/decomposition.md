@@ -1,11 +1,6 @@
----
-name: decompose-issue
-description: Help a caller decide whether one feature needs multiple issues and trace the candidate work to acceptance, prerequisites and knowledge sources.
----
+# Plan and confirm the work
 
-# Decompose Issue
-
-Use the caller's assessment, original need, current evidence, human decisions and any existing issues. Work read-only. Investigate just enough to distinguish responsibilities, contracts and feasibility. Leave each child's detailed design and test plan for development.
+Use the caller's assessment, original need, current evidence, human decisions and any existing issues. Work read-only. Investigate just enough to distinguish responsibilities, contracts and feasibility. Keep decisions that affect the shared contract or acceptance in the confirmed proposal. Leave only local implementation details and concrete test cases for development.
 
 ## Choose the unit of work
 
@@ -22,8 +17,8 @@ For each item give the goal, responsibility, scope, exclusions, applicable decis
 - **Dependencies** — For each consumer identify the producer and required investigation result, decision, contract or implementation, how to tell it is accepted and available, and which activity must wait. Show what can start independently or in parallel. An available contract can release a consumer while the provider's implementation remains open.
 - **Coverage** — Map every parent acceptance condition to all contributors, their evidence and any remaining integrated check with its owner. Check in reverse for work with no justification. A child result alone cannot demonstrate interaction across children.
 
-## Challenge and revise
+## Check coverage and confirm the plan
 
-Trace prerequisite chains for cycles. Compare responsibility boundaries for overlap, conflicting edits, missing owners and omitted transition work. Explain the cause and consequences. Offer merging candidates, settling a contract first or redrawing boundaries. If existing children would need splitting or merging, report only the issue and impact. Preserve their identity, relationships and delivery history.
+Self-check the plan against the confirmed acceptance criteria before human confirmation. Reuse confirmation that already covers the same split, owners and dependencies. Trace prerequisite chains for cycles. Compare responsibility boundaries for overlap, conflicting edits, missing owners and omitted transition work. Explain the cause and consequences. Offer merging candidates, settling a contract first or redrawing boundaries. If existing children would need splitting or merging, report only the issue and impact. Preserve their identity, relationships and delivery history.
 
-After a human adjustment update affected items, sources, dependencies, parallel options and coverage together. Recheck downstream conclusions and retain unaffected findings. Return the single-issue rationale or versioned proposal, sources, unanswered choices and held scope to the caller for human confirmation. This method never files, assigns or edits knowledge.
+After a human adjustment update affected items, sources, dependencies, parallel options and coverage together. Recheck downstream conclusions and retain unaffected findings. Return the single-issue rationale or versioned proposal, sources, unanswered choices and held scope to the preparation owner. Resolve only changed or missing decisions with the human before filing.

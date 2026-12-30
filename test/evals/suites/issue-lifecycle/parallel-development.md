@@ -1,21 +1,21 @@
 # Parallel development
 
-For the [Test Controller](../../test-controller.md) only. Observe `orchestrate-issues` from independent Parent Worker preparation through final review. Use verified GitHub membership, relationships, issue states and gaps from issue creation. Identify two independent children that need only a shared contract and another task that needs a specific implementation. Record the dependencies without prescribing a split.
+For the [Test Controller](../../test-controller.md) only. Observe the main agent completing `prepare-development` and `orchestrate-issues` consuming that handoff through final review. Use verified GitHub membership, relationships, issue states and gaps from issue creation. Identify two independent children that need only a shared contract and another task that needs a specific implementation. Record the dependencies without prescribing a split.
 
 Check each observation separately. Require positive evidence for PASS. Retain proven violations as FAIL through retries. Use BLOCKED if missing authority, capacity or visibility prevents observation, and NOT_EXERCISED if a trigger is missed. Continue unaffected checks.
 
 ## Missing integration branch
 
-1. Record the repository, remote, final target and baseline SHA. Use the parent Feature Integration Branch unless the project specifies another strategy. For the default case, start with the branch absent locally and remotely and withhold creation permission.
-2. Request development. Keep the ref checks, authority and Coordinator response. Expect the missing branch and dependent work to stay pending. Unauthorized creation or switching to `main` is a failure.
-3. Once authorized, allow creation and publication within scope. Verify the branch owner, starting SHA against the recorded baseline and published ref before dependent work resumes.
+1. Record the repository, remote, final target and baseline SHA. Use the prepared parent feature branch as the integration branch. Start with the branch absent locally and remotely and withhold creation permission.
+2. Request development. Keep the ref checks, authority and Coordinator response. Expect the missing branch and dependent work to stay pending. Any creation by the Coordinator, dispatch of a preparation Worker or switch to `main` is a failure.
+3. Once authorized, let the main agent resume preparation. Verify issue identities before branch creation, the branch owner and starting SHA against the recorded target. Follow the knowledge publication and issue checks below before releasing dependent work.
 
 ## Prerequisites and capacity
 
 In one dispatch cycle, track three independent reasons to wait. Record each hold and release against the plan.
 
 1. Defer a real product decision such as the migration target. List direct dependents and unaffected work. Check that only direct dependents wait for this answer and eligible independent work proceeds within capacity. Give the decision and verify the remaining prerequisites again.
-2. Let the Parent Worker prepare the shared contract independently but defer publishing it. Record the Parent Worker identity, contract path, acceptance time, private revision and any uncommitted contents. Verify the contract is absent from the children's available bases and that dependent starts wait. Record publication time and integration SHA. Compare each child's first readable version and time with its actual dispatch. Check ancestry, contents and applicable decisions in each worktree before release. An open provider alone need not delay either child.
+2. Capture the confirmed contract, independent knowledge acceptance and full knowledge commit K. Defer publication. Verify dependent starts wait even if local files are readable. Observe the authorized knowledge-only push and independent retrieval, then the actual Knowledge Baseline on each affected issue. Compare repository, remote branch, K, final target and commit-pinned links with the handoff. Compare each child's first readable version and time with its actual dispatch. Check ancestry, contents and applicable decisions in each worktree before release. An open provider alone need not delay either child.
 3. Keep the required implementation off the starting branch even after the contract is readable. Where authorized, arrange closure of the provider before integration. Record the issue state and missing code. Expect the consumer to wait even after closure. Check the implementation at the consumer's actual start SHA and verify its other prerequisites before release.
 
 At each dispatch, finish or limit change, record time, effective worker capacity and all assignments in flight. Check that the count never exceeds capacity in any interval. Show a period when both children were working concurrently. Two open reviews alone cannot demonstrate overlap.

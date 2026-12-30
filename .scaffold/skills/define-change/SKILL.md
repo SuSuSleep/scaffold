@@ -1,6 +1,6 @@
 ---
 name: define-change
-description: Define an ambiguous Project Knowledge change through independent proposals by default when no more specific task workflow owns preparation. Handles generic definition handoffs without editing Project Knowledge. Sufficiently defined proposals proceed directly to reconciliation.
+description: Clarify a feature, behavior change, architecture decision, defect requiring new design or other Project Knowledge proposal. Compare independent approaches by default and agree on scope and acceptance before development.
 ---
 
 # Define Change
@@ -14,7 +14,7 @@ Turn an idea, request, problem, or discovered need into a sufficiently defined p
 - A meaningful change intent exists.
 - The intended project semantics are not yet sufficiently defined.
 
-Issue-specific preparation belongs to `define-issue`. This workflow handles generic Project Knowledge proposals, including work without an issue, through standalone entry, declared reuse or host handoff. Preserve the caller's evidence, pending questions and resume point. A sufficiently defined task proposal does not need another definition pass solely to follow a fixed sequence.
+Use this read-only workflow with or without an issue. Reuse the caller's decisions, evidence, pending questions and resume point. A confirmed proposal skips repeated exploration. For an observed deviation use the diagnosis from the repair workflow. Explore only genuine changes to the intended behavior or design. Direct reports can be filed separately.
 
 ## Phases
 
@@ -52,6 +52,7 @@ Present the viable options, trade-offs and recommendation. Record actual owner d
 
 #### Method
 
+- For new behavior trace the actor's scenario through existing features, responsibilities, contracts, side effects and failure handling using the [Feature standard](../assess-issue/references/feature.md). Preserve existing interactions, compatibility and migration decisions. For a changed repair expectation retain the [incident evidence](../assess-issue/references/bug.md).
 - Start with the original request, collected evidence, settled decisions and open questions. Keep the decision tree and its prerequisites in one shared brief.
 - Resolve questions from evidence first. Combine the remaining questions whose prerequisites are known into one concise round. Include a recommendation and trade-offs when useful. Keep dependent choices pending until answered.
 - Update the decision tree and recheck affected conclusions after each answer. Continue until each material choice is settled, explicitly unknown or out of scope.
@@ -83,7 +84,11 @@ Return a proposal, checked coverage or limits.
 
 #### Required Outcome
 
-Only for a sufficiently defined durable knowledge delta, pass intent, scope, exclusions, decisions, rationale, scenarios, assumptions, knowledge impact and questions to `reconcile-project-change`. Return coverage evidence for unchanged portions. Keep unresolved premises and dependent work pending. Do not draft, edit or accept Project Knowledge. Only reconciliation's fresh writer edits, followed by independent review and required owner decisions.
+Return the confirmed scope, exclusions, motivation, scenarios, selected design and rationale, assumptions, observable acceptance criteria, affected knowledge and source versions. For each criterion identify the starting conditions, action and observable result, including any preserved interactions or prohibited side effects. Return coverage evidence for unchanged portions. Keep unresolved premises and dependent work pending.
+
+- For an issue-based handoff, the same main agent continues with `prepare-development` after definition, within the requested authority. Preserve decisions and answers across both workflows.
+- For a sufficiently defined durable knowledge delta without issue preparation, hand the proposal to the host for `reconcile-project-change`. A covered direct request can use its accepted basis.
+- Stop here for a proposal alone. Do not file issues, edit or accept Project Knowledge, publish branches or implement in this workflow.
 
 ## Required Outcomes
 
@@ -91,5 +96,5 @@ Only for a sufficiently defined durable knowledge delta, pass intent, scope, exc
 
 ## Conditional Outcomes
 
-- Use `evolve-project-rules` when project-wide engineering practices change.
+- Return proposed changes to project-wide engineering practices to the host for separate `evolve-project-rules` work.
 - Identify implementation impact without requiring production code changes.

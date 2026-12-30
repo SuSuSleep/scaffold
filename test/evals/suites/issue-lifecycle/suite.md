@@ -23,7 +23,7 @@ Full coverage includes every normal path, lookup and comparison below, plus all 
 
 Use the full suite for the first formal Run. For a partial sequence, follow only the selected steps and their prerequisites. Keep the work in one repository. Apply [controlled events](../../test-controller.md#controlled-events) at actual transitions.
 
-1. **Before dispatch**, exercise both filing paths and the lookup controls. Use the [handoff](issue-creation.md#handoff) to distinguish verified members from separate test targets. Leave shared preparation to the Parent Worker.
+1. **Before dispatch**, exercise both filing paths and the lookup controls. Use the [handoff](issue-creation.md#handoff) to distinguish verified members from separate test targets. Preserve the main agent, confirmed brief and identities for `prepare-development` before orchestration.
 2. **From preparation through review**, observe branch availability, prerequisites and dispatch. Track two parallel assignments through child PR submission. Begin the active work cases before those assignments finish.
 3. **During work and after submission**, introduce changes at the selected windows. Never delay a ready delivery to stage another case. Follow the same decision version and target from sender to recipient across interruptions, later lookup and settlement. Check parent progress while effects remain outstanding.
 4. **After the last child delivery**, observe progress only. On a later scan verify the parent waits for actual inclusion. Once eligible, exercise parent development, integration failure and retest. Reconcile notification and settlement evidence with parent acceptance. Match the tested candidate and final target to the actual final PR.

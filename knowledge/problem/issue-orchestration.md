@@ -2,7 +2,7 @@
 
 ## Intent
 
-A maintainer can queue independent changes or a decomposed feature for unattended preparation. Each issue needs a reviewable result, and a large feature needs evidence that the parts work together. Maintainers retain material decisions, product acceptance and final merge authority.
+A maintainer can queue independent changes or a decomposed feature for coordinated development. Each issue needs a reviewable result, and a large feature needs evidence that the parts work together. Maintainers retain material decisions, product acceptance and final merge authority.
 
 Related-to: [Issue Retrieval](issue-retrieval.md), whose read-only request scope remains unchanged.
 
@@ -20,13 +20,13 @@ Prevent competing assignments and duplicate initial delivery. An authorized reas
 
 ### Prepare each change independently
 
-Prepare each supported queued change in a separate working context without mixing another issue's changes or disturbing the maintainer's local changes. Apply the repository's active guidance and existing change lifecycle, including independent knowledge review where required. An issue description does not itself establish accepted Project Knowledge.
+Develop each eligible queued change in a separate working context without mixing another issue's changes or disturbing the maintainer's local changes. Apply the repository's active guidance and existing change lifecycle, including independent knowledge review where required. An issue description does not itself establish accepted Project Knowledge.
 
 <a id="verify-the-delivered-revision"></a>
 
 ### Verify the delivered revision
 
-Require successful unit and integration checks on the actual commit before publishing a prepared change. Any change to the contents or delivery commit requires normal verification and reporting again, including documentation changes. Missing prerequisites, unavailable coverage, incomplete worker reports, failed checks, and absent implementation changes cannot be represented as a verified implementation.
+Require successful unit and integration checks on the actual commit before publishing an implementation. Any change to the contents or delivery commit requires normal verification and reporting again, including documentation changes. Missing prerequisites, unavailable coverage, incomplete worker reports, failed checks, and absent implementation changes cannot be represented as a verified implementation. The earlier publication of [accepted knowledge during preparation](task-specific-change-workflows.md#provide-a-reusable-feature-preparation-result) establishes a starting point only. It requires its own authority and verification.
 
 <a id="deliver-reviewable-results-with-tracker-evidence"></a>
 
@@ -40,7 +40,9 @@ Obtain a [confirmed report on the originating issue](task-specific-change-workfl
 
 Only new or changed behavior and repair of deviations from existing expectations qualify for coordinated implementation. Resolve unclear intent before dispatch. Refuse unsupported work even if queued and fully specified. Explain the reason and any outstanding effects to the caller. Preserve unrelated work and resolve only claims made for that assignment within authority.
 
-Shared preparation ends at handoff. Judge prerequisites by the result each child actually needs. A pure investigation in the [confirmed plan](issue-creation.md#give-maintainers-control-over-feature-decomposition) supplies preparation evidence. Require its owner, checkable conclusion and accessible source version before dependent work proceeds. Do not dispatch the investigation as implementation or require a commit or review request for its evidence. Assign eligible implementation children independently within capacity using the agreed target and accessible, accepted basis for each. Preserve [membership, dependencies and references](issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references) separately.
+Before dispatch, verify that each assignment has a usable basis and an isolated workspace. For prepared work check the actual remote branch, agreed target, Knowledge Baseline and applicable sources against each other. A queue entry, readiness claim or local-only copy cannot supply missing preparation. Leave the affected work pending with the specific gap and owner. Coordination must not create missing preparation or assign it to an implementation worker. Restoration of accepted behavior can use its verified existing basis.
+
+Judge prerequisites by the result each child actually needs. A pure investigation in the [confirmed plan](issue-creation.md#give-maintainers-control-over-feature-decomposition) supplies preparation evidence. Require its owner, checkable conclusion and accessible source version before dependent work proceeds. Do not dispatch the investigation as implementation or require a commit or review request for its evidence. Assign eligible implementation children independently within capacity using the agreed target and accessible, accepted basis for each. Preserve [membership, dependencies and references](issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references) separately.
 
 Child delivery updates progress only. Revisit all authorized parents every scheduling round, independently of reassessment. Confirm membership and required preparation evidence. For each required implementation delivery, confirm completion with no pending writes, current passing evidence and confirmed issue report, correct review request and confirmed delivery record. Verify that the approved integration revision actually contains the required contributions. Once eligible and within capacity, start parent feature work once for that round and target without another request or marker.
 
@@ -118,7 +120,7 @@ For:
 
 Given:
 
-- a prepared change and established unit and integration check boundaries and commands.
+- an implementation ready for checks and established unit and integration check boundaries and commands.
 
 When:
 
@@ -126,7 +128,7 @@ When:
 
 Then:
 
-- publication proceeds only after both checks pass for the change being delivered.
+- publication of the implementation proceeds only after both checks pass for the change being delivered.
 - incomplete or failed checks prevent a success claim and dependent publication.
 - an empty candidate remains undelivered. A different commit, including one changing only documentation, needs fresh verification and a confirmed report. A withdrawn pass or unread correction history holds affected delivery.
 
@@ -144,11 +146,11 @@ Given:
 
 When:
 
-- branch publication, review-request creation, and issue reporting are attempted.
+- implementation publication, review-request creation, and issue reporting are attempted.
 
 Then:
 
-- For standalone, child and parent features and repairs, the originating issue receives the verified technical account before branch publication. Failure, blockage, withdrawn evidence, incomplete confirmation, a revision mismatch or missing authority holds submission.
+- For standalone, child and parent features and repairs, the originating issue receives the verified technical account before publishing the implementation. Failure, blockage, withdrawn evidence, incomplete confirmation, a revision mismatch or missing authority holds submission.
 - After review submission, confirmed delivery details identify the commit, branch, PR/MR and relevant decisions. A missing update can be completed without repeating submission.
 - any failure identifies which effects already completed without claiming full delivery.
 - no automatic merge, issue closure, release, or deployment occurs.
@@ -213,7 +215,28 @@ When:
 Then:
 
 - the two children can proceed in isolation toward the agreed integration target while the third waits, regardless of prerequisite issue state.
-- Parent preparation stops at handoff. An inaccessible version, ambiguous target or conflicting membership holds only dependent starts and is reported without rerouting or interrupting others.
+- The two use separate branches targeting their parent's prepared integration branch. An inaccessible version, ambiguous target or conflicting membership holds only dependent starts and is reported without rerouting or interrupting others.
+
+<a id="dispatch-uses-the-verified-preparation"></a>
+
+### Dispatch uses the verified preparation
+
+For:
+
+- [Dispatch only work with usable prerequisites](#dispatch-only-work-with-usable-prerequisites)
+
+Given:
+
+- queued feature issues claim readiness, but one has a missing remote branch and another references knowledge unavailable in its assigned workspace.
+
+When:
+
+- the coordinator checks eligibility and later receives evidence that preparation is complete.
+
+Then:
+
+- The affected starts wait with an identified owner and missing prerequisite. No one is assigned to recreate preparation during coordination. Independent eligible work can proceed.
+- Once verified, a standalone feature continues on its prepared branch. A child uses its own branch with the parent's accepted basis and targets the parent's branch. A subsequent baseline change triggers impact assessment and reassessment for affected work.
 
 <a id="a-waiting-parent-becomes-eligible-once"></a>
 

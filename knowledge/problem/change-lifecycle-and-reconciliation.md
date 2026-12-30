@@ -6,7 +6,7 @@ Scaffold must establish an acceptance-first lifecycle for meaningful changes and
 
 Interaction context:
 
-- A meaningful change is defined, reviewed for acceptance, and routed to downstream work.
+- The owner can request a proposal, prepare agreed work and obtain independent knowledge acceptance before implementation.
 - A proposed Project Knowledge delta is reconciled against its accepted Git baseline through distinct writer/reviewer iterations, with consolidated user clarification after independent work is completed and dependent work is held for actual answers.
 
 ## Actors and Goals
@@ -21,7 +21,7 @@ Interaction context:
 
 ### Accepted-change lifecycle
 
-The Harness must support a lifecycle in which a meaningful change is defined and reviewed for acceptance before downstream work, while allowing project-specific methods to satisfy the lifecycle outcomes.
+The Harness must support a lifecycle in which a meaningful change is defined and reviewed for acceptance before dependent implementation. Projects can choose methods that meet these outcomes. Authorized issue filing and preparation can precede knowledge acceptance. Neither establishes it.
 
 Already accepted behavior and design may supply the basis for implementation of a sufficiently specified feature or a bounded restoration of implementation conformance. Review must establish that this accepted baseline covers the selected behavior, design and scope and that no material new meaning is introduced; it must not infer new acceptance from code or tests. A goal or requirement alone is insufficient when material design decisions remain unsettled. A new requirement or knowledge document is not required solely to restate unchanged accepted intent. Any conflicting expectation or material durable change follows independent knowledge reconciliation before dependent implementation.
 
@@ -35,7 +35,9 @@ Relationships:
 
 ### Independent proposals for ambiguous changes
 
-When a generic change needs definition, the owner must receive independent perspectives by default through one conversation. The owner may request a single agent. The comparison must explain meaningful trade-offs and recommend a direction while leaving material choices to the owner.
+When a feature, architecture change, repair involving new intent or other change needs definition, the owner must receive independent perspectives by default through one conversation. The owner may request a single agent. The comparison must explain meaningful trade-offs and recommend a direction while leaving material choices to the owner.
+
+The proposal must identify evidence, scope, affected behavior and design, knowledge impact, observable acceptance conditions and remaining decisions. Reuse settled choices and recheck only affected conclusions. A proposal request alone must leave project files, issues and branches unchanged.
 
 Satisfied-by: [Accepted-change lifecycle management](../solution/change-lifecycle-and-methods.md#accepted-change-lifecycle-management).
 
@@ -57,7 +59,7 @@ Relationships:
 
 ### Independently reconciled Project Knowledge
 
-The Harness must support Git-backed, iterative reconciliation of a Project Knowledge change. A fresh writer execution may update candidate knowledge, and a distinct fresh reviewer execution must inspect the resulting repository state before reconciliation can complete. When authoritative evidence cannot resolve a conflict or material ambiguity, the Harness must collect the needed user decisions and complete all remaining independent analysis, candidate updates, and review within the requested scope before presenting a consolidated question list. Each question must identify the evidence, viable selectable alternatives and effects, affected candidate knowledge, and work blocked by its answer. An unanswered question must not be treated as an assumed answer or used to extend dependent reasoning, edits, or follow-up questions. When no independent work remains, clarification is due; the Harness must not indefinitely postpone it. Candidate knowledge becomes accepted automatically after a clean independent review.
+The Harness must support Git-backed, iterative reconciliation of a Project Knowledge change. A fresh writer execution may update candidate knowledge, and a distinct fresh reviewer execution must inspect the resulting repository state before reconciliation can complete. Review must check fidelity to the confirmed decisions and consistency with applicable knowledge. A preference for another design cannot overturn a settled choice. When authoritative evidence cannot resolve a conflict or material ambiguity, the Harness must collect the needed user decisions and complete all remaining independent analysis, candidate updates, and review within the requested scope before presenting a consolidated question list. Each question must identify the evidence, viable selectable alternatives and effects, affected candidate knowledge, and work blocked by its answer. An unanswered question must not be treated as an assumed answer or used to extend dependent reasoning, edits, or follow-up questions. When no independent work remains, clarification is due; the Harness must not indefinitely postpone it. Candidate knowledge becomes accepted automatically after a clean independent review.
 
 This applies to [confirmed foundational Project Context](scaffold-product.md#confirmed-foundational-project-context) and durable knowledge changes during project migration. Report infrastructure, human decisions, Git baseline, independent review and acceptance separately. A missing baseline holds the knowledge change without an automatic initial commit.
 
@@ -87,7 +89,7 @@ When:
 
 Then:
 
-- review establishes acceptance before its selected downstream Workflow begins;
+- review establishes acceptance before dependent implementation. An applicable confirmed proposal proceeds without repeating design.
 - when unambiguous accepted behavior and design already cover a specified feature implementation or restoration-only repair, its accepted sources and checked scope supply that basis without manufacturing a knowledge delta; and
 - a disputed expectation, unsettled material design choice or material knowledge change cannot use baseline reuse as a bypass for independent reconciliation.
 
@@ -101,7 +103,7 @@ For:
 
 Given:
 
-- a generic change needs definition, independent work is available and the owner has left the number of agents unspecified.
+- a feature, architecture change or repair involving new intent needs definition, independent work is available and the owner has left the number of agents unspecified.
 
 When:
 
@@ -111,7 +113,7 @@ Then:
 
 - independent proposals inform one conversation. After checking available evidence, the agent presents each unresolved material choice once, grouped with other choices whose prerequisites are settled.
 - every proposal reflects confirmed answers, including answers to questions it did not raise. Unanswered choices and their consequences remain pending.
-- the owner receives a recommendation with the relevant alternatives and trade-offs. Agreement is reported without inventing differences or treating consensus as approval.
+- the owner receives a recommendation with the relevant alternatives and trade-offs. Agreement is reported without inventing differences or treating consensus as approval. The proposal traces its scope, design, knowledge impact and observable acceptance conditions to the evidence and actual answers. Definition makes no changes to project files, branches or the tracker.
 
 <a id="proposal-coverage-is-explicit"></a>
 
@@ -127,7 +129,7 @@ Given:
 
 When:
 
-- the agent defines an ambiguous generic change.
+- the agent defines an ambiguous change.
 
 Then:
 

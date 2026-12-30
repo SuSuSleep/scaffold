@@ -8,8 +8,8 @@ import { diffProject, initProject, inspectProject } from '../src/project.js';
 
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
 const { version } = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
-const publicEntries = ['prepare-feature-development', 'propagate-issue-change'];
-const methods = ['decompose-issue', 'analyze-issue-impact', 'report-acceptance-results', 'explore-change-proposals'];
+const publicEntries = ['prepare-development', 'propagate-issue-change'];
+const methods = ['assess-issue', 'analyze-issue-impact', 'report-acceptance-results', 'explore-change-proposals'];
 const hosts = ['.agents', '.claude'];
 const pilot = path.join(packageRoot, 'test/fixtures/composition');
 const templates = [
@@ -108,20 +108,56 @@ test('a local pilot can compose internal methods with public retrieval without e
 });
 
 function checkPreparation(root) {
-  const preparation = read(root, 'skills/prepare-feature-development/SKILL.md');
+  const preparation = read(root, 'skills/prepare-development/SKILL.md');
   const required = preparation.split('### Required Skills')[1].split('### Suggested Skills')[0];
-  const suggested = preparation.split('### Suggested Skills')[1].split('\n### ')[0];
   assert.match(required, /`assess-issue` first/);
-  assert.match(suggested, /\bmay use `collect-context`/i);
-  for (const method of ['analyze-change-impact', 'analyze-knowledge-impact']) {
+  const suggested = preparation.split('### Suggested Skills')[1].split('## Phase')[0];
+  for (const method of ['collect-context', 'analyze-change-impact', 'analyze-knowledge-impact']) {
     assert.ok(suggested.includes('`' + method + '`'));
   }
+  const phases = [...preparation.matchAll(/^## Phase — (.+)$/gm)].map(match => match[1]);
+  assert.deepEqual(phases, [
+    'Confirm scope and plan', 'Establish issue identity',
+    'Establish and publish the accepted basis', 'Return the handoff',
+  ]);
+  for (const method of ['assess-issue', 'create-issue', 'reconcile-project-change']) {
+    assert.ok(required.includes('`' + method + '`'));
+  }
+  for (const name of ['decomposition', 'remote-branch', 'knowledge-baseline']) {
+    const file = 'references/' + name + '.md';
+    assert.ok(preparation.includes('](' + file + ')'));
+    const location = 'skills/prepare-development/' + file;
+    assert.equal(read(root, location), read(packageRoot, location));
+  }
+  const baseline = read(root, 'skills/prepare-development/references/knowledge-baseline.md');
+  assert.match(baseline, /Ready for Development/);
+  assert.match(baseline, /read back/i);
+  assert.match(baseline, /queue/i);
+  for (const template of ['feature-request', 'feature-tracking', 'feature-work-item', 'bug-report']) {
+    const body = read(root, 'templates/issue/' + template + '.md');
+    assert.match(body, /^## Knowledge Baseline/m);
+    for (const field of ['Repository', 'Branch', 'Commit', 'Target']) {
+      assert.ok(body.includes(field), template + ' needs ' + field);
+    }
+  }
+  for (const name of ['define-issue', 'prepare-feature-development', 'decompose-issue']) {
+    assert.equal(fs.existsSync(path.join(root, '.scaffold/skills', name)), false);
+    discovery(root, [], [name]);
+  }
+  for (const type of ['bug', 'feature']) {
+    assert.ok(read(root, 'skills/assess-issue/references/' + type + '.md').includes('Ready for Reporting'));
+  }
+  const dispatch = read(root, 'skills/orchestrate-issues/references/dispatch.md');
+  assert.ok(dispatch.includes('prepare-development/references/knowledge-baseline.md'));
+  assert.doesNotMatch(dispatch, /assign the Parent Worker|prepare the integration branch/i);
+  assert.match(read(root, 'skills/fix-bug/SKILL.md'), /diagnosis.only/i);
 }
 
 function checkBodyEdits(root) {
   const procedure = 'skills/create-issue/references/issue-body.md';
   for (const caller of [
     'create-issue/SKILL.md',
+    'prepare-development/references/knowledge-baseline.md',
     'report-acceptance-results/references/contract.md',
     'orchestrate-issues/references/propagation.md',
     'propagate-issue-change/references/delivery.md',
@@ -139,10 +175,10 @@ function checkBodyEdits(root) {
 }
 
 function checkPreparationEvidence(root) {
-  for (const caller of ['decompose-issue', 'create-issue']) {
-    assert.match(read(root, 'skills/' + caller + '/SKILL.md'), /preparation evidence.*implementation deliver/i);
+  for (const file of ['prepare-development/references/decomposition.md', 'create-issue/SKILL.md']) {
+    assert.match(read(root, 'skills/' + file), /preparation evidence.*implementation deliver/i);
   }
-  const preparation = read(root, 'skills/prepare-feature-development/SKILL.md');
+  const preparation = read(root, 'skills/prepare-development/SKILL.md');
   assert.match(preparation, /pure investigation.*owner.*conclusion.*source and version/i);
   const dispatch = read(root, 'skills/orchestrate-issues/references/dispatch.md');
   const [selection, revisit] = dispatch.split('## Revisit waiting parents');
@@ -173,7 +209,7 @@ function checkIndependentProposals(root) {
   assert.match(phase, /single-agent/i);
   const required = phase.split('#### Required Skills')[1].split('#### Method')[0];
   assert.ok(required.includes('](../' + name + '/SKILL.md)'));
-  assert.ok(!read(root, 'skills/define-issue/SKILL.md').includes(name));
+  assert.ok(!read(root, 'skills/prepare-development/SKILL.md').includes(name));
   const method = read(root, 'skills/' + name + '/SKILL.md');
   assert.match(method, /two independent.*read-only/i);
   assert.match(method, /only the main agent.*user/i);
@@ -186,7 +222,8 @@ function checkIndependentProposals(root) {
 function checkDefinitionGates(root) {
   const handoff = read(root, 'skills/define-change/SKILL.md').split('### Phase — Prepare Reconciliation Handoff')[1]
     .split('## Required Outcomes')[0];
-  assert.match(handoff, /only for a sufficiently defined durable .*delta.*`reconcile-project-change`/i);
+  assert.match(handoff, /`prepare-development`/);
+  assert.match(handoff, /sufficiently defined durable .*delta.*`reconcile-project-change`/i);
   assert.match(handoff, /coverage evidence/i);
   assert.match(handoff, /pending/i);
   const filing = read(root, 'skills/create-issue/SKILL.md')
@@ -219,14 +256,15 @@ function checkNotificationGate(root) {
 function checkWorkerRoles(root) {
   for (const [caller, expected] of [
     ['implement-change', ['implement-with-tdd', 'verify-change']],
-    ['develop-feature', ['prepare-feature-development', 'implement-change', 'verify-change', 'report-acceptance-results']],
-    ['fix-bug', ['implement-change', 'verify-change', 'report-acceptance-results']],
-    ['orchestrate-issues', ['fetch-issues', 'prepare-feature-development', 'develop-feature', 'fix-bug', 'propagate-issue-change']],
+    ['develop-feature', ['implement-change', 'report-acceptance-results']],
+    ['fix-bug', ['assess-issue', 'implement-change', 'report-acceptance-results']],
+    ['orchestrate-issues', ['fetch-issues', 'develop-feature', 'fix-bug', 'propagate-issue-change']],
   ]) {
     const skill = read(root, 'skills/' + caller + '/SKILL.md');
     const required = skill.split(/^#{2,4} Required Skills$/m).slice(1)
       .map(section => section.split(/^#/m)[0]).join('\n');
     const calls = [...required.matchAll(/^- `([\w-]+)`/gm)].map(match => match[1]);
+    assert.ok(!calls.includes('prepare-development'), caller + ' must consume existing preparation');
     for (const name of expected) {
       assert.ok(calls.includes(name), caller + ' must declare ' + name);
     }
@@ -245,6 +283,7 @@ function checkWorkerRoles(root) {
     } else if (caller === 'implement-change') {
       assert.ok(!calls.includes('report-acceptance-results'));
     } else {
+      assert.ok(!calls.includes('verify-change'), 'technical checks belong to implement-change');
       const reporting = required.split('\n').find(line => line.startsWith('- `report-acceptance-results`'));
       assert.match(reporting, /same Worker session/, caller + ' must keep reporting with the verifying Worker');
     }
@@ -255,14 +294,14 @@ function checkProposalAcceptance(root) {
   assert.equal(fs.existsSync(path.join(root, '.scaffold/skills/committee-review')), false);
   for (const file of [
     'agent-guide.md', 'rules/collaboration/cross-issue-change-propagation.md',
-    'skills/define-issue/SKILL.md', 'skills/create-issue/SKILL.md', 'skills/develop-feature/SKILL.md',
-    'skills/prepare-feature-development/SKILL.md', 'skills/orchestrate-issues/SKILL.md',
+    'skills/define-change/SKILL.md', 'skills/create-issue/SKILL.md', 'skills/develop-feature/SKILL.md',
+    'skills/prepare-development/SKILL.md', 'skills/orchestrate-issues/SKILL.md',
     'skills/develop-feature/references/parent.md', 'skills/orchestrate-issues/references/dispatch.md',
     'skills/orchestrate-issues/references/recovery.md', 'templates/issue-comment/work-handoff.md',
   ]) {
     assert.doesNotMatch(read(root, file), /committee|seat results|independent chair|required votes/i, file);
   }
-  const plan = read(root, 'skills/define-issue/SKILL.md').split('## Phase — Plan and confirm the work')[1];
+  const plan = read(root, 'skills/prepare-development/references/decomposition.md');
   assert.match(plan, /self-check.*acceptance criteria.*human confirmation/i);
   const feature = read(root, 'skills/develop-feature/SKILL.md');
   assert.match(feature, /confirmed proposal.*acceptance criteria/i);
@@ -334,9 +373,9 @@ for (const [scope, check] of [
   ['investigation evidence versus implementation delivery', checkPreparationEvidence],
   ['knowledge reconciliation and late edits', checkKnowledgeHandoffs],
   ['definition and filing gates', checkDefinitionGates],
-  ['independent proposals during generic change definition', checkIndependentProposals],
+  ['independent proposals during change definition', checkIndependentProposals],
   ['notification approval across roles', checkNotificationGate],
-  ['optional preparation methods', checkPreparation],
+  ['preparation and remote knowledge handoff', checkPreparation],
 ]) {
   test('source guidance for ' + scope, () => check(packageRoot));
   test('init delivers guidance for ' + scope, async (t) => {
@@ -352,8 +391,14 @@ test('partial adoption preserves an initialized project’s local handoff, disco
   const directory = project(t);
   const older = path.join(previous, '.scaffold');
   fs.cpSync(path.join(packageRoot, '.scaffold'), older, { recursive: true });
-  const preparation = 'skills/prepare-feature-development';
-  fs.rmSync(path.join(older, preparation), { recursive: true });
+  const preparation = 'skills/prepare-development';
+  const retired = ['define-issue', 'prepare-feature-development'];
+  fs.renameSync(path.join(older, preparation), path.join(older, 'skills', retired[1]));
+  const oldDefinition = path.join(older, 'skills', retired[0]);
+  fs.mkdirSync(path.join(oldDefinition, 'agents'), { recursive: true });
+  fs.writeFileSync(path.join(oldDefinition, 'SKILL.md'), '# Local issue definition\n');
+  fs.writeFileSync(path.join(oldDefinition, 'agents/openai.yaml'), 'interface: {}\n');
+  fs.renameSync(path.join(older, 'skills/assess-issue/references'), path.join(oldDefinition, 'references'));
   fs.writeFileSync(path.join(older, 'agent-guide.md'), '# Local guide\nUse separate Host handoffs.\n');
   const local = path.join(directory, '.scaffold');
   fs.cpSync(pilot, path.join(local, 'skills'), { recursive: true });
@@ -362,12 +407,12 @@ test('partial adoption preserves an initialized project’s local handoff, disco
   const handoff = 'Return through the original Host for acceptance.\n';
   fs.writeFileSync(path.join(local, custom), handoff);
   const guide = read(directory, 'agent-guide.md');
-  const entries = ['develop-feature', 'summarize-related-issues'];
+  const entries = ['develop-feature', 'summarize-related-issues', ...retired];
   const candidate = { directory, packageRoot, version };
   const before = diffProject(directory, packageRoot);
   assert.ok(before.lines.includes('added: ' + preparation + '/SKILL.md'));
   assert.ok(inspectProject(candidate).lines.includes('Update Review Status: required'));
-  discovery(directory, entries, ['prepare-feature-development', 'inspect-related-issues']);
+  discovery(directory, entries, ['prepare-development', 'inspect-related-issues']);
 
   // The owner selects one workflow, leaving the old guide and developer intact.
   fs.cpSync(path.join(packageRoot, '.scaffold', preparation), path.join(local, preparation), { recursive: true });
@@ -381,9 +426,11 @@ test('partial adoption preserves an initialized project’s local handoff, disco
   assert.ok(after.lines.includes('changed: ' + custom));
   assert.ok(after.lines.includes('Agent Skill Links: complete'));
   assert.ok(!after.lines.some((line) => line.includes(preparation)));
-  discovery(directory, [...entries, 'prepare-feature-development'], ['inspect-related-issues']);
+  discovery(directory, [...entries, 'prepare-development'], ['inspect-related-issues']);
+  assert.equal(read(directory, 'skills/define-issue/SKILL.md'), '# Local issue definition\n');
+  assert.ok(after.lines.includes('added: skills/assess-issue/references/feature.md'));
   const status = inspectProject(candidate);
-  assert.ok(status.lines.includes('Workflow Skill: prepare-feature-development'));
+  assert.ok(status.lines.includes('Workflow Skill: prepare-development'));
   assert.ok(status.lines.includes('Update Review Status: required'));
   assert.ok(status.lines.includes('Project Harness Version: 0.4.1'));
   assert.equal(read(directory, custom), handoff);

@@ -1,4 +1,4 @@
 interface:
   display_name: "Orchestrate Issues"
-  short_description: "Coordinate issue work through agents and project workflows"
-  default_prompt: "Use $orchestrate-issues to coordinate explicitly queued issues through isolated Codex workers, project workflows, tests, review branches and issue updates within my authorized scope."
+  short_description: "Dispatch prepared work and coordinate delivery"
+  default_prompt: "Use $orchestrate-issues to check baselines and coordinate eligible queued work through isolated Workers and verified delivery within my authorized scope."

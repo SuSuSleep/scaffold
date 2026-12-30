@@ -38,6 +38,18 @@ I see why cancellation is unavailable and the order stays shipped. -->
 
 [List undecided behavior and who can clarify it, if known. Mark any proposed solution as a suggestion.]
 
+## Knowledge Baseline
+
+<!-- Omit this section until preparation verifies the remote branch. Keep only applicable source links, pinned to the full commit. -->
+
+- Repository — <host and project>
+- Branch — <remote feature branch>
+- Commit — <full accepted knowledge SHA>
+- Target — <final target repository and branch>
+- Problem — <permalink>
+- Solution — <permalink>
+- Governance — <permalink>
+
 ## References (optional)
 
 [Link related issues, examples or mockups.]

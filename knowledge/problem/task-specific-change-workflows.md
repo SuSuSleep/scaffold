@@ -22,7 +22,7 @@ Explain material gaps and which work depends on them. Continue independent inves
 
 Before selecting a repair, establish the expected behavior and its authoritative basis, the observed deviation, relevant conditions, and evidence supporting the causal explanation and affected scope. Distinguish symptoms, competing explanations, confirmed causes, and remaining uncertainty. An issue label, a plausible code location, or a changed test expectation cannot establish a defect or its cause by itself.
 
-Use a reproduction or sufficiently supported alternative evidence. When investigation cannot establish the expected behavior or support a safe repair decision, retain the evidence and the next bounded investigation or owner decision rather than claiming diagnosis or completion. Do not require an unsupported universal root cause or expose production to unauthorized experiments.
+Use a reproduction or sufficiently supported alternative evidence. When investigation cannot establish the expected behavior or support a safe repair decision, retain the evidence and the next bounded investigation or owner decision rather than claiming diagnosis or completion. Do not require an unsupported universal root cause or expose production to unauthorized experiments. A diagnosis-only request ends with the findings, limits and next steps. It entails no implementation or publication.
 
 <a id="establish-feature-behavior-and-existing-function-interactions"></a>
 
@@ -66,9 +66,13 @@ Give maintainers a consistent view of criterion completion, verification, delive
 
 ### Provide a reusable feature preparation result
 
-Support standalone preparation and reuse the same completion standard during development. Identify the decisions confirmed by people, applicable accepted sources, accessible revision, prerequisites, acceptance observations and outstanding blockers for each scope. Keep implementation authority separate. Preparing a feature alone does not authorize product implementation, dispatch, branch creation or publication.
+Turn a confirmed proposal into a reusable plan for development. Identify the decisions confirmed by people, applicable accepted sources, accessible revision, prerequisites, acceptance observations and outstanding blockers for each scope. Preserve current evidence and choices. A direct request for local work can use an accepted basis without filing an issue or publishing a branch.
 
-For a divided feature, prepare shared contracts, compatibility, migration and joint acceptance once. Identify each child's usable portion and remaining dependencies. Local preparation checks that basis and covers the child's own design and verification. Return conflicting shared choices to the maintainer. Hold only affected work while preserving current evidence for the rest.
+For formal preparation, confirm the plan with the maintainer. Within the authority for each step, create or reuse the agreed issues first, then establish a shared development branch from the verified target. Make the independently accepted knowledge available there and record a verifiable Knowledge Baseline on each relevant issue. Participants must be able to retrieve the exact applicable sources. If the accepted version already covers the design, reuse it without creating an empty revision.
+
+For a divided feature, prepare shared contracts, compatibility, migration and joint acceptance once. All children share the parent's baseline and integration branch. Identify each child's usable portion and remaining dependencies. A changed baseline requires reassessment of affected conclusions. Return disputed decisions to the maintainer.
+
+Report Ready for Development only for scope with verified preparation and usable prerequisites. Identify missing permissions, stale or unavailable sources and uncertain effects. Preserve completed work and verify prior effects before retrying. Preparation alone never queues, dispatches or implements work, submits it for review or grants delivery authority.
 
 Related-to: [Give maintainers control over feature decomposition](issue-creation.md#give-maintainers-control-over-feature-decomposition) and [Independently reconciled Project Knowledge](change-lifecycle-and-reconciliation.md#independently-reconciled-project-knowledge).
 
@@ -116,7 +120,7 @@ Then:
 
 - the observed conditions and reproduction or alternative evidence are retained;
 - discriminating checks support or reject explanations, with scope and uncertainty stated; and
-- the proposed repair follows the supported causal explanation rather than only its visible symptom.
+- the proposed repair follows the supported causal explanation. A diagnosis-only request returns the evidence and limits without starting the repair, issuing a report on the tracker or publishing a branch.
 
 <a id="unsupported-diagnosis-stays-open-for-investigation"></a>
 
@@ -284,11 +288,33 @@ Given:
 
 When:
 
-- the developer requests preparation alone or starts full development.
+- the developer requests a local assessment, authorized formal preparation or direct delivery.
 
 Then:
 
-- Both routes identify equivalent scope, applicable sources and revision, interactions, acceptance and gaps. Valid decisions survive reuse. Preparation alone returns the result without implementation, scheduling, branch creation, push or publication.
+- Each route identifies equivalent scope, applicable sources and revision, interactions, acceptance and gaps. Valid decisions survive reuse. Local assessment requires no publication. Direct delivery can use the accepted basis without creating an issue or repeating preparation.
+- Formal preparation verifies the issue, development branch and retrievable baseline before declaring readiness. The existing accepted revision suffices without an empty commit. No queue action, dispatch, implementation or review submission follows from preparation alone.
+
+<a id="partial-preparation-resumes-without-duplicating-work"></a>
+
+### Partial preparation resumes without duplicating work
+
+For:
+
+- [Provide a reusable feature preparation result](#provide-a-reusable-feature-preparation-result)
+
+Given:
+
+- a confirmed plan needs a change to accepted knowledge and an authorized issue creation, branch publication or baseline update has an uncertain outcome.
+
+When:
+
+- preparation resumes with limited access and later obtains the missing evidence or permission.
+
+Then:
+
+- Each affected issue stays pending while any required effect is uncertain or its baseline is inaccessible, stale or inconsistent. The maintainer sees the confirmed effects, outstanding check and owner.
+- The agent preserves matching issues, branches and accepted revisions. Only missing authorized effects resume. Readers can verify each ready issue against the published knowledge without an implementation delivery.
 
 <a id="each-child-can-identify-its-usable-starting-point"></a>
 
@@ -304,11 +330,11 @@ Given:
 
 When:
 
-- the parent is prepared and the contract subsequently becomes available at the agreed integration revision.
+- the parent is prepared and the contract subsequently becomes available at the agreed integration revision with verified issue references.
 
 Then:
 
-- The first handoff identifies both availability gaps. Another workspace can then obtain the same contract. The independent child can prepare its local work while the other retains the migration blocker. A later shared change reopens only affected conclusions, with disputed choices returned to the maintainer.
+- The first handoff identifies both availability gaps. Both children can then obtain the same contract at the same accepted revision. The independent child can proceed while the other retains the migration blocker. A later shared change reopens only affected conclusions, with disputed choices returned to the maintainer.
 
 <a id="changed-meaning-must-pass-independent-acceptance"></a>
 
@@ -328,7 +354,7 @@ When:
 
 Then:
 
-- The design remains pending for dependent work until authorized independent reconciliation accepts it. Unrelated accepted scope remains reusable. Acceptance alone grants no implementation authority.
+- The design remains pending for dependent work until authorized independent reconciliation accepts it. Review checks that the recorded knowledge faithfully represents the confirmed design and addresses actual conflicts. An alternative preference alone does not reopen it. Unrelated accepted scope remains reusable. Acceptance alone grants no implementation authority.
 
 <a id="feature-delivery-requires-evidence-beyond-preparation"></a>
 

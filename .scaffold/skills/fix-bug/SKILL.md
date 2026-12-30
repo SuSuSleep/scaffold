@@ -1,6 +1,6 @@
 ---
 name: fix-bug
-description: Investigate and correct a reported deviation from intended software behavior through reproduction, causal diagnosis, repair decisions, implementation, and regression verification. Use for defect reports; requests for new or changed behavior belong to develop-feature.
+description: Diagnose a suspected defect, including diagnosis-only requests, or implement and verify an authorized repair. Route new or changed expectations to define-change.
 ---
 
 # Fix Bug
@@ -15,6 +15,8 @@ Start with an issue or direct report and the authorized investigation/change sco
 
 Retain a lightweight task brief throughout the work. Diagnostic history belongs in task evidence unless it meets the active knowledge-update threshold. Investigation does not authorize production experiments, destructive data changes, unrelated cleanup, publication, or tracker writes beyond the caller's scope.
 
+For diagnosis-only work, stop after assessment. Report evidence, cause or uncertainty, recovery criteria and the next missing observation to the caller. Do not edit files, start preparation, implement, publish a formal report or change tracker state.
+
 For formal issue work, read the entire [reporting contract](../report-acceptance-results/references/contract.md) before starting, including recovery and cross-issue handling. Retain the original assignment, criteria, decisions, scope, permissions, evidence and return point throughout this session. Keep new requirements for the next round. Knowledge reconciliation remains independent.
 
 ## Phase — Assess the Defect Definition
@@ -26,8 +28,8 @@ The issue or direct report, prior diagnosis and discussion, current revision, re
 ### Method
 
 - Apply `assess-issue` first. Return mixed work or a request for changed behavior to the host with evidence. Compare the current scope and revision with the original incident, accepted expectation and any earlier diagnostics.
-- Use the [Bug standard](../define-issue/references/bug.md) to check the reproduction or alternative evidence, controls, competing causal explanations, affected paths, repair rationale and recovery criteria. A changed validation path can invalidate the diagnosis even if the symptom still matches.
-- Reuse supported findings. For gaps, use `collect-context` and the standard's diagnostic method within the authorized environment. Use `analyze-change-impact` only after identifying a repair proposal. For substantial definition work, yield the gaps to the host for a separate `define-issue` task and resume with its findings. No remote issue is required.
+- Use the [Bug standard](../assess-issue/references/bug.md) to check the reproduction or alternative evidence, controls, competing causal explanations, affected paths, repair rationale and recovery criteria. A changed validation path can invalidate the diagnosis even if the symptom still matches.
+- Reuse supported findings. For gaps, use `collect-context` and the standard's diagnostic method within the authorized environment. Use `analyze-change-impact` only after identifying a repair proposal. Return material new design choices to the host for `define-change`. Preserve current diagnostic findings. No remote issue is required.
 - Reuse current knowledge impact findings. For a supported repair with missing or stale findings, apply `analyze-knowledge-impact` to distinguish restoration from changed intent or verification expectations.
 - Pursue independent observations while holding disputed repair choices. If evidence cannot distinguish material causes, return a bounded next check or missing prerequisite and resume point. Reassess affected parts as evidence changes.
 
@@ -37,7 +39,7 @@ A defect brief with observed deviation, expectation and provenance, diagnostic e
 
 ### Gate
 
-Proceed to establish the accepted basis for parts meeting **Ready for Implementation**. A reportable symptom alone cannot justify a repair. Diagnostic checks do not waive applicable test-first requirements.
+For authorized repairs proceed to establish the accepted basis for parts meeting **Ready for Implementation**. A reportable symptom alone cannot justify a repair. Diagnostic checks do not waive applicable test-first requirements.
 
 ### Required Skills
 
@@ -54,6 +56,7 @@ The defect brief, selected repair, accepted-behavior provenance, knowledge-impac
 
 ### Method
 
+- For a formally prepared repair, compare the [Knowledge Baseline](../prepare-development/references/knowledge-baseline.md#verify-independent-retrieval) and actual working contents with accepted decisions. Reuse confirmed evidence. Return a stale or missing handoff to the preparation owner. A bounded restoration can rely directly on an applicable accepted basis.
 - Prepare a handoff containing the original failure, reproduction/evidence, causal reasoning, scope, alternatives, required behavior, affected boundaries, acceptance criteria, proposed knowledge delta if any, and pending questions.
 - When restoring unambiguous accepted behavior/design without changing durable meaning, identify that accepted baseline and show why the repair stays within it. An applicability check of accepted knowledge does not accept new knowledge. Keep ordinary diagnostic history temporary.
 - When intent is disputed, insufficiently defined, or materially changed, yield the corresponding proposal/questions to the host. The host selects definition or independent reconciliation as a separate task and returns its outcome. Do not write or accept candidate knowledge within this workflow.
@@ -76,13 +79,12 @@ The implementation-ready brief and accepted basis.
 ### Required Skills
 
 - `implement-change` in this Worker session and workspace. Do not launch another implementation agent or host task.
-- `verify-change` for the actual repair commit, original trigger and regression boundaries.
 
 ### Method
 
 - Map the diagnosis, recovery observations and affected boundaries to cases. Fill gaps before editing. Apply `implement-change` to the accepted scope, self-check, commit within authority and verify the actual commit. Resume this Workflow for the repair judgment.
 - On return, inspect the actual changes and revision. Check that the repair addresses the supported mechanism instead of hiding an error or changing the expectation merely to pass a test.
-- Verify the original trigger and the selected controls/adjacent cases. Inspect actual unit and integration results, failing-before/passing-after evidence where required, and the affected error/retry/state outcomes. Test names or a worker's success claim are not evidence of the observed defect's correction.
+- Use the technical evidence for the original trigger and selected controls. Return only missing or invalidated checks to `implement-change`. Inspect actual unit and integration results, failing-before/passing-after evidence where required, and the affected error/retry/state outcomes. Test names or a worker's success claim are not evidence of the observed defect's correction.
 - If the original failure persists or new evidence contradicts the diagnosis, return to the affected investigation/decision phase with the new observations. Bound correction attempts. Route discoveries changing durable meaning through the host's reconciliation task before dependent work.
 
 ### Output

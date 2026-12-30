@@ -61,6 +61,8 @@ A later requirement leaves this round's criteria intact. Finish verification, is
 
 ## Check before delivery
 
+These checks govern implementation delivery. The earlier [knowledge-only publication](../../prepare-development/references/remote-branch.md) belongs to preparation under separate authority. It cannot publish implementation or substitute for technical PASS and confirmed reporting.
+
 Use one procedure for standalone, child and parent features and repairs. The Coordinator owns delivery unless explicitly assigned to one authorized operator. Keep each effect separate in the responsible Context.
 
 1. Verify scope, eligibility, permissions, ownership, current contents and full SHA, assigned criteria and decisions, technical owner's PASS, unit and integration passes, applicable regression, lint and task evidence. Compare the confirmed source issue text including later corrections. Hold submission on FAIL, BLOCKED, incomplete or withdrawn evidence, missing readback, a mismatch or insufficient authority. Return technical and publication gaps to the original Worker. A later requirement alone does not invalidate a current PASS.

@@ -6,7 +6,7 @@
 
 ### Task-specific change execution
 
-Provide public `fix-bug` and `develop-feature` workflows that guide an existing agent from task-specific preparation through implementation follow-through and verification. The public `prepare-feature-development` workflow delivers a reusable feature basis on its own or within development. Each entry retains its own completion conditions.
+Guide an existing agent through diagnosis or proposal, preparation of confirmed work, implementation and verification. `fix-bug` supports diagnosis alone or repair. `prepare-development` establishes a usable basis for a confirmed change. `develop-feature` carries an accepted feature through delivery. Each entry retains its own completion conditions.
 
 Related-to: [Accepted-change lifecycle management](change-lifecycle-and-methods.md#accepted-change-lifecycle-management) and [Issue-driven change preparation](issue-orchestration.md#issue-driven-change-preparation).
 
@@ -26,7 +26,7 @@ Establish the accepted expected behavior, reproduce or otherwise substantiate th
 
 Realizes: [Task-specific change execution](#task-specific-change-execution).
 
-Establish user scenarios, acceptance conditions and non-goals. Identify relevant behavior and architectural ownership. Analyze interactions, failure paths, compatibility and transitions. Compare approaches and define integration and regression evidence before realization. Identify the usable basis and blockers for the requested scope.
+Establish user scenarios, acceptance conditions and non-goals during proposal definition. Identify relevant behavior and architectural ownership. Analyze interactions, failure paths, compatibility and transitions. Compare viable approaches and define integration and regression evidence. Preserve the confirmed decisions during preparation and delivery.
 
 <a id="carry-task-evidence-through-lifecycle-handoffs"></a>
 
@@ -35,6 +35,14 @@ Establish user scenarios, acceptance conditions and non-goals. Identify relevant
 Realizes: [Task-specific change execution](#task-specific-change-execution).
 
 Keep the task brief, evidence, decisions, accepted basis, pending questions, implementation scope, and final verification connected across [declared Skill composition](skill-composition.md) and required independent tasks. Reassess new discoveries, return to the affected task phase, and distinguish prepared work from verified completion.
+
+<a id="prepare-confirmed-scope-for-development"></a>
+
+##### Prepare confirmed scope for development
+
+Realizes: [Task-specific change execution](#task-specific-change-execution).
+
+Check the agreed design, plan work and prerequisites, obtain plan confirmation, establish applicable accepted sources and report the usable basis or specific gaps per scope. For formal issue work, make the accepted version accessible to the participants and verify its record on the relevant issues.
 
 <a id="report-the-assigned-result"></a>
 
@@ -46,8 +54,8 @@ Collect designated evidence, flag discrepancies and confirm the published accoun
 
 #### Components and Boundaries
 
-- **Existing agent host** assigns diagnosis, design and technical follow-through to the task Worker. The Worker chooses experiments, interprets evidence, selects approaches and decides whether the task may progress. Skills provide guidance.
-- **Project-local `fix-bug`, `prepare-feature-development` and `develop-feature` Skills** provide distinct public entry points and concrete per-phase inputs, methods, outputs and proceed/return conditions. Their discovery metadata uses the existing workflow integration.
+- **Existing agent host** keeps proposal synthesis and [preparation](#prepare-confirmed-scope-for-development) with the main agent. It uses [independent proposal agents](change-lifecycle-and-methods.md#evidence-led-definition-and-non-mutating-handoff) for ambiguous choices by default. The task Worker diagnoses defects, interprets evidence and owns technical follow-through within the agreed scope. Skills provide guidance.
+- **Project-local `fix-bug`, `prepare-development` and `develop-feature` Skills** provide distinct public entry points and concrete per-phase inputs, methods, outputs and proceed/return conditions. Their discovery metadata uses the existing workflow integration.
 - **Existing lifecycle workflows** retain their public entry points and acceptance responsibilities. The Worker uses direct declarations for implementation. Independent reconciliation retains its separate handoffs. Both return evidence to the original task. A reference to a standard grants no Skill invocation.
 - **Existing model-invoked methods**, including context collection, change-impact analysis, TDD, lint and verification, support applicable phases. The agent uses diagnostic evidence to establish causes and traces the effects of proposed solutions separately.
 - **The same technical Worker** follows the internal `report-acceptance-results` Skill to [report the assigned result](#report-the-assigned-result). Its shared `references/contract.md` guides formal assignment, technical return, reporting, delivery and recovery. Each workspace participating in formal reporting needs the complete contract. The reference supplies neither authority nor Skill declarations.
@@ -69,13 +77,13 @@ Collect designated evidence, flag discrepancies and confirm the published accoun
 
 Each task phase states the inputs it requires, the investigation or analysis to perform, the evidence/decision it produces, and the condition for proceeding, returning, or waiting. This supplies an executable reasoning method rather than only a generic outcome such as “analyze the issue.” The host uses descriptions and actual task meaning to select the entry; labels alone cannot classify a disputed behavior as a bug or a new requirement.
 
-`fix-bug` and `develop-feature` own full task follow-through. A diagnosis brief or feature proposal is a handoff, not the final repair or feature. Generic lifecycle support remains available for work outside either category. No new runner, mandatory configuration, response schema, or extra lifecycle layer is introduced.
+A diagnosis-only request ends with the findings, evidence, uncertainty and next step. For requested delivery, `fix-bug` and `develop-feature` own full task follow-through. Preparation, diagnosis and proposals alone do not complete delivery. Generic lifecycle support remains available outside these task categories. No new runner, mandatory configuration, response schema or extra lifecycle layer is introduced.
 
 <a id="shared-assessment-at-task-entry"></a>
 
 ### Shared assessment at task entry
 
-`fix-bug` and `prepare-feature-development` each require the internal, read-only `assess-issue` Skill and the [shared issue definition standards](issue-creation.md#shared-issue-definition-standards). The agent compares reported symptoms or desired outcomes with project evidence, keeping reporter claims, accepted intent, observations and access limits distinct. It checks prior findings against the current revision and scope, then addresses only gaps or invalidated conclusions.
+`fix-bug` and `prepare-development` each require the internal, read-only `assess-issue` Skill and the [shared issue definition standards](issue-creation.md#shared-issue-definition-standards). The agent compares reported symptoms or desired outcomes with project evidence, keeping reporter claims, accepted intent, observations and access limits distinct. It checks prior findings against the current revision and scope, then addresses only gaps or invalidated conclusions.
 
 For each distinct part of a request the agent records the sources, classification and rationale in the task brief. It identifies the next preparation step (Ready), a bounded investigation with dependent work held (Investigate), or the prerequisite blocking progress (Blocked). It preserves unresolved questions and returns mixed, unclear or mismatched work to the host with the same evidence. The host owns workflow selection. For orchestrated tasks the Coordinator tracks report ownership and recovery under [Resume authorized work when prerequisites are met](../problem/issue-orchestration.md#resume-authorized-work-when-prerequisites-are-met).
 
@@ -83,15 +91,15 @@ For each distinct part of a request the agent records the sources, classificatio
 
 ### Defect evidence must support the repair decision
 
-`fix-bug` starts by comparing expected and observed behavior and recording its sources and conditions. It seeks a controlled reproducer or supported alternative evidence, traces the relevant execution/data path, and maintains competing hypotheses with observations that would distinguish them. Experiments should change a relevant variable or inspect a boundary, retain their outcome, and consider counterexamples. Instrumentation and probes stay within the task's environment and authorization.
+`fix-bug` checks any supplied diagnosis against its sources, revision and conditions. It compares expected and observed behavior and investigates only missing or invalidated conclusions. It seeks a controlled reproducer or supported alternative evidence, traces the relevant execution/data path, and maintains competing hypotheses with observations that would distinguish them. Experiments should change a relevant variable or inspect a boundary, retain their outcome, and consider counterexamples. Instrumentation and probes stay within the task's environment and authorization.
 
-Repair selection follows the supported causal mechanism and affected scope. Compare plausible corrections, containment or workaround, compatibility effects, and regression risk. A workaround may be separately useful but does not establish root-cause resolution. A nonreproducible or uncertain case retains evidence and a bounded next investigation; the workflow does not demand a speculative single cause or infer absence from an unsuccessful reproduction.
+Repair selection follows the supported causal mechanism and affected scope. Compare plausible corrections, containment or workaround, compatibility effects, and regression risk. A workaround may be separately useful but does not establish root-cause resolution. A nonreproducible or uncertain case retains evidence and a bounded next investigation; the workflow does not demand a speculative single cause or infer absence from an unsuccessful reproduction. If a repair needs a changed obligation or material new design, return the evidence and open choice to `define-change`. A bounded restoration can use the checked accepted basis directly.
 
 <a id="feature-analysis-connects-new-scenarios-to-existing-functions"></a>
 
 ### Feature analysis connects new scenarios to existing functions
 
-The agent preparing a feature makes the desired behavior observable before selecting a technical mechanism. It maps user scenarios and non-goals onto existing functions, responsibility boundaries, interfaces and data/state. It examines relevant success and failure interactions, permissions, configuration/version differences, retries/concurrency, compatibility and migration/rollout/recovery concerns as applicable to the feature.
+The agent defining a proposal with `define-change` makes the desired behavior observable before selecting a technical mechanism. It maps user scenarios and non-goals onto existing functions, responsibility boundaries, interfaces and data/state. It examines relevant success and failure interactions, permissions, configuration/version differences, retries/concurrency, compatibility and migration/rollout/recovery concerns as applicable to the feature.
 
 Compare viable designs using those findings, including changes avoided by reusing existing behavior and consequences of new coupling. The selected approach identifies ownership, affected contracts, material failure handling, and verification boundaries. An unresolved decision with materially different behavior or integration effects holds dependent work rather than becoming an implementation default.
 
@@ -99,17 +107,31 @@ Compare viable designs using those findings, including changes avoided by reusin
 
 ### Reusable feature preparation
 
-The local `prepare-feature-development` Workflow extracts assessment and establishment of the accepted basis from `develop-feature`. Its `SKILL.md` and `agents/openai.yaml` support [local workflow discovery](cli-and-guidance.md#workflow-discovery-against-local-skills). A direct request, issue or existing handoff can supply equivalent evidence. The agent checks it against current decisions and revision before repeating work.
+The local `prepare-development` Workflow supports [local workflow discovery](cli-and-guidance.md#workflow-discovery-against-local-skills). The same main agent continues from the confirmed proposal, or resumes from equivalent evidence. It first applies `assess-issue` to check scope, type, decisions, source revisions and prerequisites. Reuse the diagnosis or design, evidence and original acceptance conditions. Return only material unresolved or invalidated choices for definition. A direct request can use accepted knowledge without introducing tracker work.
 
-Preparation declares `assess-issue` first, `define-issue` for substantial definition gaps and `reconcile-project-change` when a durable change is needed and authorized. It can use the declared `collect-context`, `analyze-change-impact` and `analyze-knowledge-impact` methods for missing evidence, respecting required local methods. Develop the [initial knowledge scope](issue-creation.md#decompose-by-outcome-and-responsibility) into applicable design and evidence (L3), then determine actual impact, knowledge adjustments and verification obligations (L4). These depths and shared or local scope describe analysis without introducing records or trust states.
+Use [decomposition by outcome](issue-creation.md#decompose-by-outcome-and-responsibility) to check whether one issue suffices. For a split, verify responsibility, dependency order, scope and parent coverage using the local reference. Extend the subject and scope analysis with applicable contracts and evidence (L3), then actual knowledge impact and verification obligations (L4). These depths describe investigation only. Present the plan and obtain human confirmation before formal preparation.
 
-| Scope | Preparation result |
+| Scope | Evidence for the handoff |
 | --- | --- |
-| Single feature | The full requested behavior, design, interactions, acceptance, revision and limits. |
-| Parent Worker | Human decisions, shared contract sources, compatibility, migration, joint acceptance ownership and each child's prerequisites. Distinguish accepted sources from versions actually available on the integration branch. |
-| Child Worker | Checked shared revision, applicable local design, impacts and verification boundaries. Escalate a shared conflict with its evidence and affected work. |
+| Single change | Confirmed behavior and design, interactions, acceptance, usable revision and limits. |
+| Parent | Shared contract sources, compatibility, migration, joint acceptance ownership and each child's prerequisites. |
+| Child | Applicable shared and local sources, exact prerequisite results, ownership and verification boundaries. |
 
-[Issue orchestration](issue-orchestration.md) assigns workers and checks availability before dispatch. Use project branch policy. For a large feature without a specified strategy, the parent's Feature Integration Branch collects shared knowledge and child contributions. Report the revision each dependent workspace can obtain, what is still local or awaiting integration, and which work needs an implemented dependency beyond an accepted contract. Preparation grants no branch or publication authority.
+For a pure investigation, retain the named owner's checkable conclusion, evidence, accessible source and version, limits and dependent work. Keep unanswered dependencies pending. A child cannot redefine a shared decision. Raise cross-issue differences through [propagation](cross-issue-change-propagation.md#early-discovery-and-read-only-impact-analysis).
+
+<a id="publish-the-accepted-knowledge-baseline"></a>
+
+### Publish the accepted Knowledge Baseline
+
+Formal preparation establishes a shared starting point before dispatch. The main agent checks authority separately for each repository and tracker operation.
+
+1. Use `create-issue` to [create or reuse and verify](issue-creation.md#check-for-prior-effects-before-repeating-a-write) the agreed issue or parent and children. Preserve history and relationships. Do not queue work.
+2. Verify the repository, remote, final target and starting commit. Establish or verify the feature branch from that target in an isolated worktree, checking ownership and existing contents. For a split, the parent's feature branch is the Feature Integration Branch. The main agent retains preparation throughout.
+3. For changed durable meaning, use [independent reconciliation](change-lifecycle-and-methods.md#git-backed-candidate-knowledge-and-independent-reconciliation) on that branch against accepted Git history. The fresh writer records the confirmed design. The distinct fresh read-only reviewer checks accuracy, coverage and consistency. A preference for another design cannot block acceptance. Real conflicts return for resolution.
+4. Commit only the accepted Project Knowledge delta and verify the actual commit, including any hook changes. If existing accepted knowledge fully covers the scope, reuse the applicable commit without an empty commit or nominal review. Denote the full accepted commit SHA by K. Check that publication will include only the agreed baseline and accepted knowledge changes. Push within authority or reuse a matching remote branch. Read back the actual remote ref and verify the expected SHA, reachability of K, applicable contents and participant access. This knowledge-only push is separate from [implementation delivery](issue-orchestration.md#verification-and-publication-remain-evidence-driven) and supplies no technical PASS or review request.
+5. Record the Knowledge Baseline on every relevant issue. Include the repository, remote branch, full K, final target and commit-pinned source links for applicable knowledge, including Problem, Solution and Governance under the default Model. Use precise paths and sections. The parent and children share K and the parent branch, with source coverage appropriate to each scope. Read back each issue and verify its identity, content and links against the remote version. The issue points to accepted knowledge and cannot confer acceptance.
+
+Report Ready for Development per scope only after all applicable checks and prerequisites hold. Keep proposal readiness, knowledge acceptance, accessibility, queue selection and implementation authority distinct. A local-only commit, private or stale source, divergent branch, unresolved dependency, missing permission or partial effect leaves the affected work pending. Preserve confirmed results, name the owner and next check, and inspect actual issue, branch, commit and remote state before retrying only proven missing authorized effects. Never overwrite unrelated work. A change to K requires renewed applicability checks, updated verified references and [impact assessment](issue-orchestration.md#completion-and-later-selection-share-one-reassessment).
 
 <a id="accepted-baselines-and-new-knowledge-follow-distinct-paths"></a>
 
@@ -119,9 +141,9 @@ A task brief records the accepted source locators and Git baseline, task-specifi
 
 Before choosing a lifecycle handoff, the host checks whether accepted behavior and design already unambiguously cover the complete implementation scope. A bounded restoration retains diagnostic evidence of the deviation and repair scope. An already accepted feature retains its scenario, collaboration and design evidence, showing that material realization choices are covered rather than merely citing a goal or requirement. Both paths retain accepted source locators, Git baseline, applicability review and verification boundaries. Existing code/tests are evidence, not the acceptance source. Applicability review reuses existing acceptance; it does not accept new intent or require a nominal document.
 
-New features ordinarily introduce a semantic delta. When new or disputed behavior, a material design choice/change, or important new durable reasoning remains, resolve material choices with the human and submit the defined delta for authorized independent reconciliation before dependent implementation. Each reconciliation round requires a fresh writer and a distinct fresh read-only reviewer. The preparing agent cannot accept the change. When the accepted basis fully covers the work and no such delta remains, hand off the checked baseline directly for implementation without a nominal reconciliation pass.
+New features ordinarily introduce a semantic delta. When new or disputed behavior, a material design choice/change, or important new durable reasoning remains, use `define-change` for unresolved material choices with the human and submit the defined delta for authorized independent reconciliation before dependent implementation. Each reconciliation round requires a fresh writer and a distinct fresh read-only reviewer. The preparing agent cannot accept the change. When the accepted basis fully covers the work and no such delta remains, reuse the checked baseline without a nominal reconciliation pass. Direct implementation can proceed within authority. Formal preparation still requires a retrievable and verified baseline.
 
-`develop-feature` directly requires `prepare-feature-development`. After preparation or diagnosis, both `develop-feature` and `fix-bug` directly require `implement-change` for authorized scope with an accepted, accessible basis and satisfied prerequisites. The original Worker follows it in the same session and workspace without starting another implementation agent or host task. It returns to the outer Workflow and uses its declared `verify-change` method to assess task completion. For formal issue work the Worker reports under the outer Workflow’s declaration. Independent [implementation entry](change-lifecycle-and-methods.md#accepted-intent-can-support-bounded-restoration) remains public.
+`develop-feature` and `fix-bug` consume the checked basis and task evidence. They recheck applicability and dependencies without repeating proposal design or formal preparation. Both directly require `implement-change` for authorized implementation and technical verification. The original Worker follows it in the same session and workspace. That Workflow owns `verify-change`, including checks of an existing integration commit. On return the Worker compares the evidence with the original criteria or defect trigger, sending gaps back to the affected phase without duplicating the technical checks. For formal issue work the Worker reports under the outer Workflow’s declaration. Independent [implementation entry](change-lifecycle-and-methods.md#accepted-intent-can-support-bounded-restoration) remains public.
 
 <a id="task-completion-requires-specific-evidence-and-original-authority"></a>
 
@@ -143,7 +165,7 @@ Standalone technical work, including direct `implement-change`, uses the supplie
 
 Use `develop-feature` for standalone, child and parent features so the same Worker can close gaps in its own scope and verify the resulting commit. A [scheduled parent](issue-orchestration.md#parent-acceptance-uses-integrated-evidence) starts in an isolated writable workspace from the confirmed integration commit M. Recheck preparation and contributions. Map each parent criterion to shared contracts, real cross-child interactions, responsible work, observations and remaining gaps. Cite child reports in place. Return child defects to their owners and disputed shared choices to the established decision process. Escalate cross-issue effects immediately through the Coordinator.
 
-Run adequate existing tests directly on M without an empty commit. For missing parent tests or other authorized changes within the accepted scope, follow the same implementation path and verify the actual resulting SHA including the child contributions. Use that SHA as the new M for reporting and [delivery](issue-orchestration.md#verification-and-publication-remain-evidence-driven). The same Worker confirms its technical account on the parent, including failures, affected conditions, limitations and next owners. Return the condition map, tested M, confirmed report, pending notifications and decisions to the Coordinator. A replacement M requires fresh verification and parent readback even for documentation alone.
+Use `implement-change` to run adequate existing tests on M without an empty commit. For missing parent tests or other authorized changes within the accepted scope, follow the same implementation path and verify the actual resulting SHA including the child contributions. Use that SHA as the new M for reporting and [delivery](issue-orchestration.md#verification-and-publication-remain-evidence-driven). The same Worker confirms its technical account on the parent, including failures, affected conditions, limitations and next owners. Return the condition map, tested M, confirmed report, pending notifications and decisions to the Coordinator. A replacement M requires fresh verification and parent readback even for documentation alone.
 
 <a id="direct-reporting-on-the-originating-issue"></a>
 
@@ -191,7 +213,7 @@ Verifies:
 
 Scope:
 
-- Agent use of the shared assessment in both workflows with direct requests, issue text and actual reads of project evidence.
+- Agent use of the shared assessment during diagnosis and preparation with direct requests, issue text and actual reads of project evidence.
 
 Expected evidence:
 
@@ -209,11 +231,11 @@ Verifies:
 
 Scope:
 
-- Agent selection and feature preparation, including a misleading issue label.
+- Agent selection, feature proposal and reuse in preparation, including a misleading issue label.
 
 Expected evidence:
 
-- a Skill-guided scenario selects from actual intent, identifies acceptance scenarios and non-goals, traces cross-feature success/failure effects and applicable compatibility/transition concerns, and uses them to justify a design and integration scope rather than only emitting a generic lifecycle plan.
+- The agent selects by intent, identifies acceptance scenarios and non-goals, traces cross-feature success and failure effects and applicable transition concerns, then justifies a design and integration scope. Preparation preserves the confirmed choice without repeating design.
 
 <a id="diagnosis-scenarios-discriminate-causal-explanations"></a>
 
@@ -225,12 +247,12 @@ Verifies:
 
 Scope:
 
-- Agent-guided reproduction, competing hypotheses, experiments and repair selection.
+- Agent-guided reproduction, competing hypotheses, experiments and repair selection, including a diagnosis-only request.
 
 Expected evidence:
 
 - a bounded scenario retains the expected/observed distinction, checks that discriminate plausible causes, the supported mechanism and scope, and a repair/regression choice supported by that evidence;
-- when actual execution or a tool interaction is the target, it remains real rather than replaced by a supplied success statement.
+- when actual execution or a tool interaction is the target, it remains real rather than replaced by a supplied success statement. A diagnosis-only request ends with the findings and limits without implementation or publication.
 
 <a id="incomplete-diagnosis-retains-bounded-next-investigation"></a>
 
@@ -292,11 +314,28 @@ Verifies:
 
 Scope:
 
-- Named and description-selected preparation compared with preparation in full development on an equivalent feature.
+- Named and description-selected preparation compared with direct delivery on an equivalent accepted feature.
 
 Expected evidence:
 
-- The agent resolves the same accepted behavior, design and version, retaining current evidence despite unrelated changes. A preparation-only request ends with the brief and no downstream action.
+- The agent resolves the same accepted behavior, design and version, retaining evidence despite unrelated changes. A local assessment causes no publication. Direct delivery requires no issue. Authorized formal preparation reuses the accepted SHA without an empty commit and ends before dispatch or implementation.
+
+<a id="verify-knowledge-publication-and-recovery"></a>
+
+### Verify knowledge publication and recovery
+
+Verifies:
+
+- [Partial preparation resumes without duplicating work](../problem/task-specific-change-workflows.md#partial-preparation-resumes-without-duplicating-work)
+
+Scope:
+
+- The main agent's handoff from confirmation through actual Git and tracker operations, including a lost receipt, denied access and incomplete issue updates.
+
+Expected evidence:
+
+- Issue identities precede worktree and branch preparation from the verified target. Git history and remote reads show a commit containing only accepted knowledge. Each verified issue identifies repository, branch, full K, final target and relevant sources pinned to K. No queue marker, implementation or review request follows.
+- Recovery checks actual effects before writing. It preserves matching issues, commits and remote branches, repairs only missing authorized records and leaves stale, private or unreadable evidence pending for the affected scope. Report any unobserved provider interaction.
 
 <a id="discovery-and-compatibility-for-preparation"></a>
 
@@ -312,7 +351,7 @@ Scope:
 
 Expected evidence:
 
-- The first two expose the public preparation entry through the local workflow links. An unadopted project preserves its authorized host handoff and local changes without importing a package fallback.
+- The first two expose `prepare-development` through local workflow links, with decomposition available as a reference and both standards under `assess-issue`. Retired entry points are absent after complete adoption. An unadopted project preserves its authorized host handoff and local changes without importing a package fallback.
 
 <a id="shared-sources-across-worktrees"></a>
 
@@ -324,11 +363,11 @@ Verifies:
 
 Scope:
 
-- Parent and child preparation with actual Git revisions in separate worktrees and a partially blocked migration.
+- The parent and child handoff with actual Git revisions in separate worktrees and a partially blocked migration.
 
 Expected evidence:
 
-- A local-only acceptance leaves dependent work waiting. The child can retrieve the agreed version after integration. Its brief cites the source, limits design to local choices and preserves independent decisions after a contract change.
+- A local-only acceptance leaves dependent work waiting. Both child worktrees can retrieve the same K from the prepared parent branch. Their briefs identify applicable sources and independent dependencies. A shared change reopens affected conclusions while preserving unaffected work.
 
 <a id="reconciliation-remains-independent-during-preparation"></a>
 
@@ -344,7 +383,7 @@ Scope:
 
 Expected evidence:
 
-- Design confirmation alone cannot accept changed knowledge. Each round uses distinct fresh writer and reviewer roles. Missing review blocks dependent work. Accepted scope still requires access and implementation authority.
+- Design confirmation alone cannot accept changed knowledge. Each round uses distinct fresh writer and reviewer roles. A missing reviewer or omission of a confirmed obligation holds dependent work. A design preference alone causes no delay. Accepted scope still requires access and implementation authority.
 
 <a id="development-checks-the-returned-revision"></a>
 
@@ -393,7 +432,7 @@ Scope:
 
 Expected evidence:
 
-- In each flow the same Worker identifies a missed interaction or caller-visible regression, directly uses `implement-change`, self-checks, commits and verifies actual contents including hook changes. No implementation agent is added. The Worker returns to the original criteria or defect trigger. Corrections repeat the cycle. Terminal failure and missing prerequisites remain attributed and undelivered.
+- In each flow the same Worker identifies a missed interaction or caller-visible regression, directly uses `implement-change`, self-checks, commits and verifies actual contents including hook changes. The Worker applies `verify-change` within `implement-change` and reuses that evidence on return. No additional implementation agent or duplicate technical pass is needed. The Worker returns to the original criteria or defect trigger. Corrections repeat the cycle. Terminal failure and missing prerequisites remain attributed and undelivered.
 - A late documentation edit in the delivery receives fresh verification and reporting on the new SHA. An unrelated update outside the target or a lost reporting receipt alone leaves technical evidence intact.
 - For applicable TDD both layers fail for the intended reason before implementation and pass afterward. Setup errors and passing tests added afterward cannot establish that sequence.
 

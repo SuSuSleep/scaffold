@@ -41,6 +41,18 @@ I see a quantity error and the charge history stays empty. -->
 - **Evidence** — [Redacted logs, screenshot, minimal sample, timestamp with time zone or related issue.]
 - **Workaround** — [What helps, and what remains affected?]
 
+## Knowledge Baseline
+
+<!-- Omit this section until preparation verifies the remote branch. Keep only applicable source links, pinned to the full commit. -->
+
+- Repository — <host and project>
+- Branch — <remote feature branch>
+- Commit — <full accepted knowledge SHA>
+- Target — <final target repository and branch>
+- Problem — <permalink>
+- Solution — <permalink>
+- Governance — <permalink>
+
 ## References (optional)
 
 [Link the expected behavior, related issues or supporting evidence.]

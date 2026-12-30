@@ -20,7 +20,6 @@ The bundled workflow inventory is below. Projects may add, replace, or retire lo
 - [adopt-harness-update](skills/adopt-harness-update/SKILL.md)
 - [create-issue](skills/create-issue/SKILL.md)
 - [define-change](skills/define-change/SKILL.md)
-- [define-issue](skills/define-issue/SKILL.md)
 - [develop-feature](skills/develop-feature/SKILL.md)
 - [evolve-project-artifact](skills/evolve-project-artifact/SKILL.md)
 - [evolve-project-rules](skills/evolve-project-rules/SKILL.md)
@@ -33,7 +32,7 @@ The bundled workflow inventory is below. Projects may add, replace, or retire lo
 - [migrate-project](skills/migrate-project/SKILL.md)
 - [migrate-references](skills/migrate-references/SKILL.md)
 - [orchestrate-issues](skills/orchestrate-issues/SKILL.md)
-- [prepare-feature-development](skills/prepare-feature-development/SKILL.md)
+- [prepare-development](skills/prepare-development/SKILL.md)
 - [propagate-issue-change](skills/propagate-issue-change/SKILL.md)
 - [publish-release](skills/publish-release/SKILL.md)
 - [reconcile-project-change](skills/reconcile-project-change/SKILL.md)
@@ -73,11 +72,13 @@ The authority and applicability conventions in this guide apply to every Workflo
 
 The caller defines `collect-context`'s search content. For a workflow Phase, derive the target and completion criteria from its Goal and Required Outcome, and the relevant knowledge categories and Project Rule identities or categories from its Relevant Knowledge and Relevant Rules where provided. Resolve these categories by active-Model meaning rather than hard-coded project knowledge paths. For work without a Phase, use the current request's decision or outcome. Supply the applicable authority and scope constraints from this guide and project guidance; the Skill owns the reusable search method, not these Scaffold policies or a fixed source inventory.
 
-Use `define-issue` to analyze a bug or feature before filing or to fill gaps in an existing issue. Pass the definition to `create-issue` when drafting or filing is requested. Direct reports remain valid. The shared Bug and Feature references guide `assess-issue`, `fix-bug` and `develop-feature`. Recheck prior findings against the current task and revision, then investigate only missing or invalidated conclusions. Reporting readiness, implementation readiness, knowledge acceptance and authorization are distinct.
+Use `define-change` for proposals about features, changed behavior, design or other Project Knowledge. It defaults to independent multi-agent proposals unless the user requests a single agent. The main agent consolidates questions and shares answers. Keep confirmed decisions and acceptance criteria. Skip repeated design for a settled proposal.
 
-Use `prepare-feature-development` for preparation alone or through `develop-feature` for delivery. Explicitly requested issue coordination belongs to `orchestrate-issues`. Use `propagate-issue-change` for an impact assessment or authorized notification under the cross-issue Rule.
+For issue-based development the same main agent continues with `prepare-development`. Confirm the unit of work, create or reuse issues, reconcile any knowledge delta and publish a verified remote feature branch. Record its Knowledge Baseline in the issues. Keep reporting readiness, design readiness, knowledge acceptance, development readiness and queue authority separate.
 
-Use `define-change` when generic Project Knowledge definition is needed beyond the applicable task workflow. It defaults to independent multi-agent proposals unless the user requests a single agent. A sufficiently defined proposal can proceed directly to reconciliation without repeating definition. Work fully covered by unambiguous accepted behavior/design, including a specified feature or bounded restoration, can reuse that basis after checking its sources, applicability and scope. This does not accept new knowledge or require a nominal document. A goal or requirement alone does not settle a material new design.
+Use `orchestrate-issues` for explicit coordination. It verifies the prepared basis and dispatches eligible work to `develop-feature` or `fix-bug` in isolated worktrees. Use `propagate-issue-change` for impact assessment or authorized notification under the cross-issue Rule.
+
+Direct reports and scoped tracker edits use `create-issue`. Diagnosis alone uses `fix-bug`. Already specified features and bounded restorations can proceed directly after checking accepted behavior, design, scope and revision. Reuse the [Bug](skills/assess-issue/references/bug.md) and [Feature](skills/assess-issue/references/feature.md) standards. No issue or nominal document is required for direct work.
 
 Route proposed Project Knowledge changes through `reconcile-project-change`. Only its fresh `update-knowledge` writer and distinct read-only `review-change` reviewer may perform those roles. Use a Git baseline. Leave unanswered dependencies pending, consolidate questions after independent work, and wait for actual replies. A clean independent review automatically accepts the candidate. Show the changes. Use `implement-change` only for authorized implementation covered by accepted knowledge. Never bypass reconciliation for disputed intent or material durable changes.
 

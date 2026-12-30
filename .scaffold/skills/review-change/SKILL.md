@@ -9,6 +9,8 @@ description: Independently and read-only review a candidate Project Knowledge ch
 
 Independently and read-only determine whether candidate Project Knowledge is semantically correct, internally consistent, and compliant with active representation rules.
 
+Check fidelity to confirmed decisions and acceptance criteria. Ground each finding in the candidate, applicable knowledge, Model, Schema or Rules and show the material conflict or missing decision. Implementation preferences and speculative future constraints cannot introduce requirements or veto an agreed design.
+
 ## Entry Conditions
 
 - A proposed Project Knowledge delta and candidate state exist within `reconcile-project-change`.

@@ -6,7 +6,7 @@
 
 ### Issue drafting and filing
 
-The existing agent host can define work with `define-issue` and pass a single report or confirmed decomposition to `create-issue` for drafting or authorized GitHub or GitLab operations. Direct drafting and direct defect or feature work remain available.
+The existing agent host uses `create-issue` to draft direct reports and confirmed plans or carry out authorized GitHub or GitLab operations. Reporting can precede diagnosis or design. [Development preparation](task-specific-change-workflows.md#reusable-feature-preparation) reuses this filing path for confirmed work.
 
 #### Responsibilities
 
@@ -16,7 +16,7 @@ The existing agent host can define work with `define-issue` and pass a single re
 
 Realizes: [Issue drafting and filing](#issue-drafting-and-filing).
 
-Interpret the request, resolve gaps from evidence and targeted questions, and develop a proposal when work may be divided, and present the agreed scope faithfully to its audience.
+Interpret the report, resolve material gaps from evidence and targeted questions, and present the agreed scope faithfully to its audience. Preserve the decisions and boundaries supplied by the planning owner.
 
 <a id="control-and-verify-filing"></a>
 
@@ -28,14 +28,14 @@ Establish scope, target and capabilities, evaluate prior matches, and account fo
 
 #### Components and Boundaries
 
-- The existing agent host owns both responsibilities. The public `define-issue` Skill guides analysis. The public `create-issue` Skill supplies drafting instructions and provider references. Both declare the internal [shared assessment at task entry](task-specific-change-workflows.md#shared-assessment-at-task-entry). The host preserves the distinction between analysis and presentation across handoffs. A request for deeper analysis returns to definition with the gap and original scope. Neither handoff implies a recursive call or a write.
+- The existing agent host owns both responsibilities. The public `create-issue` Skill supplies drafting instructions and provider references. The host applies the internal [shared assessment at task entry](task-specific-change-workflows.md#shared-assessment-at-task-entry). Route diagnosis to `fix-bug`, ambiguous changes to [`define-change`](change-lifecycle-and-methods.md#evidence-led-definition-and-non-mutating-handoff) and planning after confirmation to `prepare-development`. Preserve evidence and scope across handoffs. A draft alone starts none of that work.
 - Connected tools or authenticated same-host CLIs and APIs perform exact searches, issue and comment writes, relationship and marker operations, and readback. The host checks each required capability separately. Provider references preserve host and native issue identity using the same conventions as [cross-platform issue retrieval](issue-retrieval.md#cross-platform-issue-retrieval).
 
 ## Satisfies
 
 - [Issue drafting and filing](#issue-drafting-and-filing) satisfies [Distinguish reportable issues from defined changes](../problem/issue-creation.md#distinguish-reportable-issues-from-defined-changes).
 - [Issue drafting and filing](#issue-drafting-and-filing) satisfies [Prepare a faithful issue draft](../problem/issue-creation.md#prepare-a-faithful-issue-draft), [Respect the requested filing scope](../problem/issue-creation.md#respect-the-requested-filing-scope) and [Account for existing issues and filing results](../problem/issue-creation.md#account-for-existing-issues-and-filing-results).
-- [Issue drafting and filing](#issue-drafting-and-filing) satisfies [Give maintainers control over feature decomposition](../problem/issue-creation.md#give-maintainers-control-over-feature-decomposition) and [Keep issue membership distinct from dependencies and references](../problem/issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references).
+- [Task-specific change execution](task-specific-change-workflows.md#task-specific-change-execution) satisfies [Give maintainers control over feature decomposition](../problem/issue-creation.md#give-maintainers-control-over-feature-decomposition). [Issue drafting and filing](#issue-drafting-and-filing) preserves the confirmed plan and satisfies [Keep issue membership distinct from dependencies and references](../problem/issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references).
 
 ## Design and Decisions
 
@@ -43,11 +43,11 @@ Establish scope, target and capabilities, evaluate prior matches, and account fo
 
 ### Shared issue definition standards
 
-The [Bug](../../.scaffold/skills/define-issue/references/bug.md) and [Feature](../../.scaffold/skills/define-issue/references/feature.md) references supply the analysis methods and completion standards used throughout issue preparation and task assessment. This keeps the criteria consistent even when reports use different templates.
+The [Bug](../../.scaffold/skills/assess-issue/references/bug.md) and [Feature](../../.scaffold/skills/assess-issue/references/feature.md) references belong to the internal `assess-issue` Skill. They supply the analysis methods and completion standards used throughout issue preparation and task assessment. This keeps the criteria consistent even when reports use different templates.
 
 For each part, the agent checks project evidence, separates observations from hypotheses, and identifies decisions in dependency order. Bug analysis tests competing causes against reproduction or diagnostic evidence. Feature analysis traces existing collaborations and compares viable approaches. The brief carries sources and revision, scope, rationale, effects, open questions, observable outcomes and knowledge impact. The host passes shareable findings to drafting and retains the evidence needed to recheck later work.
 
-The agent assesses Ready for Reporting and Ready for Implementation separately from the next preparation action. A reportable bug can still need investigation. A fully defined change can still require independent reconciliation. Definition produces no tracker writes or knowledge acceptance.
+The agent assesses Ready for Reporting and Ready for Implementation separately from the next preparation action. A reportable bug can still need investigation. A complete proposal can still need knowledge acceptance and preparation. Only [verified preparation](task-specific-change-workflows.md#reusable-feature-preparation) establishes Ready for Development for formal work. None of these conclusions grants filing, queue or implementation authority.
 
 After identifying observable acceptance conditions, the agent carries the [knowledge impact analysis](change-lifecycle-and-methods.md#knowledge-impact-before-candidate-edits) into the implementation proposal. A report alone can preserve unresolved knowledge impact without waiting for a full proposal.
 
@@ -55,11 +55,11 @@ After identifying observable acceptance conditions, the agent carries the [knowl
 
 ### Decompose by outcome and responsibility
 
-`define-issue` declares `assess-issue` and requires the internal `decompose-issue` when a split needs analysis. The agent judges size by independent outcomes, locality of knowledge and evidence of acceptance. Several implementation layers can serve one outcome. Include shared capabilities, migration and investigation where they have distinct results. Identify each item as preparation evidence or an implementation delivery. For a pure investigation, specify the question, owner, evidence needed for a checkable conclusion, limits and dependent work.
+After proposal confirmation the main agent following `prepare-development` applies `assess-issue` and uses its own [decomposition reference](../../.scaffold/skills/prepare-development/references/decomposition.md) when a split needs analysis. The agent judges size by independent outcomes, locality of knowledge and evidence of acceptance. Several implementation layers can serve one outcome. Include shared capabilities, migration and investigation where they have distinct results. Identify each item as preparation evidence or an implementation delivery. For a pure investigation, specify the question, owner, evidence needed for a checkable conclusion, limits and dependent work.
 
-Confirm scope and material design with the human before settling the split. Establish feasibility, ownership, contracts and dependencies only as far as needed for that choice. Locate subjects and sources under the active Model (L1), then distinguish shared and local scope, reads and expected edits, existing, proposed and unresolved meaning (L2). Describe shared knowledge once. Map each parent observation to all responsible items or to integrated acceptance. Distinguish prerequisites such as an available contract from completion of its provider. Resolve overlap and cycles in the proposal with the maintainer. Revisit affected boundaries and coverage after changes. Report the impact of splitting or merging existing children without restructuring them. [Feature preparation](task-specific-change-workflows.md#reusable-feature-preparation) owns deeper design.
+Check feasibility, ownership, contracts and dependencies against the confirmed design. Locate subjects and sources under the active Model (L1), then distinguish shared and local scope, reads and expected edits, existing, proposed and unresolved meaning (L2). Describe shared knowledge once. Map each parent observation to all responsible items or to integrated acceptance. Distinguish prerequisites such as an available contract from completion of its provider. Resolve overlap and cycles in the proposal with the maintainer. Revisit affected boundaries and coverage after changes. Report the impact of splitting or merging existing children without restructuring them. Return newly exposed material design gaps for definition without reopening settled decisions.
 
-Before requesting confirmation, the agent following `define-issue` checks the complete plan against the agreed outcomes. Check granularity, overlapping responsibilities, dependency cycles, knowledge scope and coverage of every parent condition. Correct omissions and recheck affected dependencies. Present the plan and unresolved choices directly to the maintainer without adding speculative requirements or another review step.
+Before requesting confirmation, the agent following `prepare-development` checks the complete plan against the agreed outcomes. Check granularity, overlapping responsibilities, dependency cycles, knowledge scope and coverage of every parent condition. Correct omissions and recheck affected dependencies. Present the plan and unresolved choices directly to the maintainer without adding speculative requirements or another review step. After human confirmation the same agent can pass the plan to `create-issue` within the actual filing authority.
 
 <a id="separate-report-quality-from-permission-to-file"></a>
 
@@ -67,9 +67,11 @@ Before requesting confirmation, the agent following `define-issue` checks the co
 
 The agent applies `assess-issue`. Both providers use the same project-local prompts under `.scaffold/templates/`. For direct reports, `issue/bug-report.md` and `issue/feature-request.md` replace `issue/bug.md` and `issue/feature.md`. Adoption guidance maps prior names and references and preserves custom content through deliberate migration. A useful report may document an unanswered implementation question. Assessment readiness neither authorizes filing nor determines whether a problem is worth reporting.
 
-For a plan, `issue/feature-tracking.md` and `issue/feature-work-item.md` keep each body current. Work Items lists children, Parent points back, Dependencies states exact prerequisites, and References collects relevant supplementary links without reading tiers. Append topic-specific details as comments using `issue-comment/work-handoff.md` (also for reassessment results) or `issue-comment/change-notification.md`. Identify the prior source and precise superseded portion. Link shareable plan evidence with its source and version only where relevant. Preserve applicable evidence after checking equivalence. Return substantive changes to responsibilities, prerequisites or acceptance to definition.
+For a plan, `issue/feature-tracking.md` and `issue/feature-work-item.md` keep each body current. Work Items lists children, Parent points back, Dependencies states exact prerequisites, and References collects relevant supplementary links without reading tiers. Append topic-specific details as comments using `issue-comment/work-handoff.md` (also for reassessment results) or `issue-comment/change-notification.md`. Identify the prior source and precise superseded portion. Link shareable plan evidence with its source and version only where relevant. Preserve applicable evidence after checking equivalence. Return a changed plan to preparation for confirmation. A change to the agreed design or acceptance criteria requires renewed definition of that part.
 
 The agent removes empty sections, sensitive details and template examples, checks the intended destination and visibility, and reuses explicit authorization within its scope. If a material filing prerequisite remains unresolved, the agent returns the draft and the missing prerequisite.
+
+During formal preparation, establish the issue identities and relationships before recording the [Knowledge Baseline](task-specific-change-workflows.md#publish-the-accepted-knowledge-baseline). Only record verified information. Preserve unrelated edits, distinguish each issue update from its original filing and confirm the actual text. A direct report does not need a baseline. Neither filing nor recording preparation adds a queue marker.
 
 <a id="two-level-issue-relationships"></a>
 
@@ -170,7 +172,7 @@ Verifies:
 
 Scope:
 
-- Agent-guided definition with single and multiple outcomes, a custom Model and changed boundaries.
+- Planning by the main agent after design confirmation, with single and multiple outcomes, a custom Model and changed boundaries.
 
 Expected evidence:
 
@@ -186,7 +188,7 @@ Verifies:
 
 Scope:
 
-- Agent use of `define-issue` with a missed migration and an optional platform suggestion.
+- Agent use of `prepare-development` and its decomposition reference with a missed migration and an optional platform suggestion.
 
 Expected evidence:
 
@@ -202,11 +204,11 @@ Verifies:
 
 Scope:
 
-- Actual `define-issue` output consumed by `create-issue` for both platforms. Template samples alone cannot demonstrate this interaction.
+- Actual `prepare-development` planning output consumed by `create-issue` for both platforms. Template samples alone cannot demonstrate this interaction.
 
 Expected evidence:
 
-- The comparison preserves shared acceptance, open design, decisions, knowledge scope and references in the parent, children and relevant handoff comments. Reformatting retains valid evidence. Changed responsibility returns to definition. Neither preview writes.
+- The comparison preserves shared acceptance, open design, decisions, knowledge scope and references in the parent, children and relevant handoff comments. Reformatting retains valid evidence. Changed responsibility returns to the planning owner. Neither preview writes.
 
 <a id="template-discovery-across-adoption"></a>
 

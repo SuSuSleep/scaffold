@@ -1,6 +1,6 @@
 ---
 name: orchestrate-issues
-description: Coordinate authorized GitHub or GitLab issue work, recurring queues, recovery, feature preparation, isolated development, reassessment and delivery for human review. Read-only retrieval belongs to fetch-issues.
+description: Coordinate authorized GitHub or GitLab issue work, recurring queues, recovery, prepared knowledge baselines, isolated development, reassessment and delivery for human review. Read-only retrieval belongs to fetch-issues.
 ---
 
 # Orchestrate Issues
@@ -14,7 +14,6 @@ One host Coordinator owns scheduling, recovery and delivery decisions. Workers o
 These declarations apply across all phases, including resumed work, under the conditions below.
 
 - `fetch-issues` — For discovery and needed detail, relationship, ownership or notification reads, pass target, combined filters, sort, bounds, fields and prior coverage. Check identity, currency, ordering and coverage. Fetch only missing or stale ranges. Retain inspected pages, access gaps and unknown remainder. One empty page cannot establish an empty queue.
-- `prepare-feature-development` — During selection and dispatch delegate missing shared preparation to a separate Parent Worker. Obtain accepted accessible versions, decisions and per-child prerequisites. Preparation alone ends at handoff.
 - `develop-feature` — At dispatch and reassessment assign standalone, child and eligible parent features.
 - `fix-bug` — At dispatch and reassessment assign diagnosis and repair of deviations from intended behavior.
 - `propagate-issue-change` — Immediately arrange analysis of possible cross-issue effects during any phase. Follow [propagation ownership](references/propagation.md) for human confirmation, authorized sends and verified or pending obligations.
@@ -35,8 +34,8 @@ Start each eligible assignment once within scope and capacity.
 
 1. On every scheduling pass combine the explicit development queue, [authorized parents](references/dispatch.md#revisit-waiting-parents) and authorized reassessment candidates. Use lightweight fields only. Default to `needs-reassessment` or the project equivalent. Preserve underlying status. Deduplicate by provider, host, full project including subgroups and native number or IID, retaining all sources.
 2. Check assignments, ownership, workspaces and prior effects. Leave live work alone. Recover interrupted work. Open alone never qualifies. A marker or maintainer direction can select idle delivered work outside the original queue for reassessment. Prioritize eligible assessments blocking review, downstream work or acceptance, then preserve established order.
-3. Apply [intent and claim limits](references/dispatch.md#select-an-implementation-worker) before claiming where possible. Recheck eligibility and ownership before claim and launch. Prefer atomic claims and verify actual ownership. Notes, labels and comments cannot guarantee exclusivity. Skip competing or uncertain claims and continue independent work.
-4. For selected idle reassessment compare before assigning. Otherwise read relevant discussion at initial handoff and include effective changes once. Apply [dispatch checks](references/dispatch.md) including [every prerequisite in the child's own worktree](references/dispatch.md#verify-one-child-before-dispatch) **before dispatch**. Never launch a Worker to wait. Give each implementation a separate Worker, branch and worktree. Hold dependent work if isolation or required independent knowledge review is unavailable.
+3. Apply [intent and claim limits](references/dispatch.md#select-an-implementation-worker) before claiming where possible. Verify the [prepared basis](references/dispatch.md#identify-the-base), eligibility and ownership before claim and launch. Return gaps to the preparation owner. Prefer atomic claims and verify actual ownership. Notes, labels and comments cannot guarantee exclusivity. Skip competing or uncertain claims and continue independent work.
+4. For selected idle reassessment compare before assigning. Otherwise read relevant discussion at initial handoff and include effective changes once. Apply [dispatch checks](references/dispatch.md) including [every prerequisite in the assigned worktree](references/dispatch.md#verify-one-child-before-dispatch) **before dispatch**. Never launch a Worker to wait. Give each implementation a separate Worker, branch and worktree. Hold dependent work if isolation or required independent knowledge review is unavailable.
 
 ## Phase — Submit for review
 

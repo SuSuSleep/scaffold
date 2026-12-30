@@ -1,6 +1,6 @@
 ---
 name: develop-feature
-description: Develop new or changed software behavior through scenario definition, existing-feature collaboration analysis, design decisions, knowledge acceptance, implementation, and acceptance verification. Use for feature requests; deviations from existing intended behavior belong to fix-bug.
+description: Implement and verify an agreed standalone, child or integrated parent feature against accepted behavior, design and acceptance criteria. Use define-change for unresolved design and fix-bug for deviations.
 ---
 
 # Develop Feature
@@ -15,25 +15,21 @@ Start with an issue or direct request, repository context, available project kno
 
 For standalone, child and parent features, use the confirmed proposal's acceptance criteria or the agreed outcomes of a direct request. Hypothetical scenarios, implementation preferences and unsolicited enhancements cannot add criteria or block delivery. Tie each gap to a criterion, an observed regression or a required project check. Show what failed or which evidence is missing.
 
-Identify standalone, child or parent scope. For parent development read [parent responsibilities](references/parent.md) before preparation and use them throughout. Reuse sufficient tests on the verified integration commit and proceed directly to verification when no edits are needed. Add missing parent tests through the realization phase.
+Identify standalone, child or parent scope. For parent development read [parent responsibilities](references/parent.md) before checking the basis and use them throughout. Use the realization phase for verification of an existing integration commit even if no edits are needed. Add missing parent tests through the realization phase.
 
 For formal issue work, read the entire [reporting contract](../report-acceptance-results/references/contract.md) before starting, including recovery and cross-issue handling. Retain the original assignment, criteria, decisions, scope, permissions, evidence and return point throughout this session. Keep new requirements for the next round.
 
-## Phase — Prepare the feature
+## Phase — Check the accepted basis
 
-### Required Skills
+Check the [Feature standard](../assess-issue/references/feature.md) using current proposal evidence. For prepared assignments compare the [Knowledge Baseline](../prepare-development/references/knowledge-baseline.md#verify-independent-retrieval), actual files in this worktree and latest applicable decisions. Distinguish the accepted knowledge commit from the working revision. Reuse verified retrieval and prior findings where current. Direct work can rely on unambiguous accepted behavior and design without an issue.
 
-- `prepare-feature-development` for the applicable standalone, parent or child scope. Return the request, earlier findings, decisions, current baseline, knowledge impact and verification boundaries for assessment. Use existing evidence where valid.
-
-### Required Outcome
-
-Identify accepted behavior and design, the obtainable revision, prerequisites, permission and checks for each slice. Hold work that lacks a decision, independent acceptance, accessible source or implementation authority. Keep independent work moving. Return shared conflicts to the parent. Preparation alone, including preparation of a tracking Issue, ends at handoff.
+Identify the accepted sources, preserved interactions, available revision, local prerequisites, permission and checks for each slice. Return a missing or invalidated basis to the host for preparation or reconciliation. Return shared conflicts to the parent owner. Keep unaffected work moving. Do not repeat design exploration, create a missing feature branch or change the agreed scope.
 
 ## Phase — Realize the Feature
 
 ### Required Skills
 
-- `implement-change` for each eligible implementation scope in this Worker session and workspace. Do not launch another implementation agent or host task.
+- `implement-change` for each eligible implementation or verification scope in this Worker session and workspace. Do not launch another implementation agent or host task.
 
 ### Inputs
 
@@ -41,9 +37,9 @@ The accepted basis, bounded implementation slices, current collaboration decisio
 
 ### Method
 
-- Apply the required `implement-change` Workflow to authorized, accepted and available slices, including concrete behavior, interfaces/owners, dependency order, observable criteria, preserved invariants, and unresolved excluded work. Map each criterion and preserved interaction to tests and fill gaps before editing. In this same session self-check, commit within authority and verify the actual commit. Resume this Workflow for the feature judgment.
+- Apply the required `implement-change` Workflow to authorized, accepted and available slices, including concrete behavior, interfaces/owners, dependency order, observable criteria, preserved invariants, and unresolved excluded work. Map each criterion and preserved interaction to tests and fill gaps before editing. With sufficient existing tests and no edits, verify the actual integration revision through that same Workflow. In this same session self-check, commit within authority and verify the actual commit. Resume this Workflow for the feature judgment using the returned evidence.
 - Require each slice to preserve its prerequisite contracts and return actual change/revision, unit/integration, and failure-path evidence. Do not use partial slice success to claim feature completion.
-- If implementation reveals a different contract, owner, failure outcome, migration need, or materially changed design, return to the earliest affected analysis phase and independent reconciliation before dependent realization. Do not silently implement a new expectation discovered while coding.
+- If implementation reveals a different contract, owner, failure outcome, migration need, or materially changed design, hold the affected work and return the discovery to the host for decisions, reconciliation and any needed baseline update before resuming. Do not silently implement a new expectation discovered while coding.
 
 ### Output
 
@@ -61,7 +57,7 @@ The actual changed contents/revision, accepted scenarios, implementation evidenc
 
 ### Method
 
-- Inspect the result against each material acceptance observation and preserved invariant. Use the results of your commit verification and run any missing project-required checks, with integration evidence for changed collaborations and relevant failure effects.
+- Inspect the result against each material acceptance observation and preserved invariant. Reuse commit verification results. Return only missing or invalidated checks to the realization phase, with integration evidence for changed collaborations and relevant failure effects.
 - Verify applicable old-client/data/default/configuration and feature-combination behavior, not only the isolated new function. Check transition and recovery scenarios required by the accepted plan without performing an unauthorized production migration or rollout.
 - Bind observations to the delivered contents/revision; account for later changes, hooks, generated source, and differing environments. Passing tests for an earlier candidate do not verify a changed one.
 - Distinguish a failed implementation from an invalidated requirement/design or an unavailable environment. Return defects to the appropriate implementation or analysis phase with evidence. Bound retries and retain unresolved questions.
@@ -72,10 +68,6 @@ The actual changed contents/revision, accepted scenarios, implementation evidenc
 ### Output and Completion Gate
 
 Map the accepted scenarios and preserved interactions to results for the delivered revision. Declare the feature verified only when required behavior, collaboration and applicable transition checks are demonstrated. Otherwise return the incomplete evidence and next step. Implementation, publication and live rollout remain separately observed outcomes.
-
-### Required Skills
-
-- `verify-change` against the delivered revision and affected interactions. Use the result to check the original feature criteria above.
 
 ## Phase — Return the verified result
 

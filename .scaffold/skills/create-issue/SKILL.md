@@ -13,7 +13,7 @@ Help the reporter describe one coherent problem or desired outcome in terms anot
 
 ### Inputs
 
-The caller's request, any definition from `define-issue`, source material, prior answers, project context and any target, audience, metadata or review instructions. A direct report needs no prior workflow run.
+The caller's request, any existing proposal, diagnosis or confirmed plan, source material, prior answers, project context and any target, audience, metadata or review instructions. A direct report needs no prior workflow run.
 
 ### Method
 
@@ -41,7 +41,7 @@ The source material, scope, applicable project evidence and prior assessment, if
 
 ### Output and gate
 
-Require at least **Ready for Reporting** to file. **Ready for Implementation** also meets this threshold. Check authorization and duplicates separately. Keep partial drafts, uncertainties and questions. Return deeper analysis to the host for a separate `define-issue` task.
+Require at least **Ready for Reporting** to file. **Ready for Implementation** also meets this threshold. Check authorization and duplicates separately. Keep partial drafts, uncertainties and questions. Return design or diagnostic gaps to the host. A scoped edit to an existing issue uses its supplied operation and current body without reassessing an unchanged report.
 
 For an isolated relationship, comment, marker or verification operation, identify the exact change and applicable existing issue instead of requiring a new report.
 
@@ -68,6 +68,8 @@ The assessment, reporter's language and examples, project writing conventions an
 - Use the caller's language unless the destination requires another. Remove template instructions, placeholders, sample text and empty sections. Redact credentials, personal information, private paths and inaccessible internal material. Preserve relevant evidence using shareable links or concise sanitized excerpts. Avoid unintended mentions, automation commands and other tracker actions.
 - Compare the draft with the original request and answers. Check that no requirement was lost, no suggestion became a decision, and no unperformed verification appears complete. Apply the assessment to changed meaning only. Keep the internal task brief separate from the public body.
 
+For a direct report or initial filing omit the optional Knowledge Baseline section. For an authorized update from preparation, use its [verified fields](../prepare-development/references/knowledge-baseline.md#record-and-read-back-the-issue) and the shared body procedure below. Edit only that section, preserve unrelated changes and return actual readback. Filing grants no branch publication or queue authority.
+
 ### Render a decomposition on either provider
 
 Use the project-local templates below. Preserve the same meaning in any required local format. Body holds the current definition. Use one shareable comment draft per supplementary topic.
@@ -79,7 +81,7 @@ Use the project-local templates below. Preserve the same meaning in any required
 
 Keep supplementary links together under References only where relevant. No reading tiers. A reference creates neither membership nor a prerequisite. One target can independently serve several roles. Use verified full URLs across projects and hosts. Keep uncreated targets as plain work or topic codes, including in examples. Avoid issue-number syntax that could link unrelated work.
 
-Compare every item, prerequisite, decision, knowledge boundary and acceptance contribution with the supplied plan. Reuse applicable analysis and plan evidence after checking equivalence. Return changed meaning and invalidated conclusions to definition. Never silently reassign responsibility or treat a formatting change as new approval.
+Compare every item, prerequisite, decision, knowledge boundary and acceptance contribution with the supplied plan. Reuse applicable analysis and plan evidence after checking equivalence. Return changed ownership, dependencies or split to preparation and changed intent to definition. Never silently reassign responsibility or treat a formatting change as new approval.
 
 #### Number new child titles
 

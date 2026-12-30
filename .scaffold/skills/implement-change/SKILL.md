@@ -22,6 +22,8 @@ For human-facing development results follow the [conversation format](../report-
 
 Standalone technical work returns through the original channel, even with an issue link. Keep the tested revision, originals, limits, progress and responsible owner there. Resume from that handoff and workspace after interruption. Recheck counterevidence there without creating an issue or requiring platform readback.
 
+Own technical verification in this session. Include the caller's feature criteria, repair trigger and controls, or integrated parent checks as applicable. Reuse evidence valid for the same commit, scope and environment. Fill missing or invalidated checks once. Return the results for the Worker's task judgment and formal reporting.
+
 ## Phases
 
 ### Phase — Establish Context
@@ -100,7 +102,7 @@ Affected failure paths follow the established handling responsibilities and call
 
 Use `lint-code` in its repair stage for affected code with resolved selections. Inspect automatic fixes, repair remaining lint diagnostics within scope, and preserve accepted behavior without weakening the selected rules. Reassess languages and selections when implementation adds files or crosses package boundaries.
 
-Complete foreseeable mechanical knowledge synchronization, including affected evidence and links, before the final self-check and commit. Self-check the intended changes after repairs. When checks pass, commit within authority and compare actual contents with the workspace, including hooks and generated files. Verify an existing new commit directly without creating an empty one. Without a commit return the base, differences, incomplete work and unverified scope. Do not claim PASS.
+Complete foreseeable mechanical knowledge synchronization, including affected evidence and links, before the final self-check and commit. Self-check the intended changes after repairs. When checks pass, commit within authority and compare actual contents with the workspace, including hooks and generated files. When the existing commit already contains the candidate and sufficient tests, including an integrated parent, verify it directly without edits or an empty commit. Without a commit return the base, differences, incomplete work and unverified scope. Do not claim PASS.
 
 #### Relevant Knowledge
 

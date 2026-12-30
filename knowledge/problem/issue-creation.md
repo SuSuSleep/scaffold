@@ -12,7 +12,7 @@ Help a reporter turn a symptom or a desired outcome into a useful issue without 
 
 Explain what the evidence supports for each distinct part of an issue. A clear defect report can precede diagnosis and a clear feature request can precede design. Identify missing facts or decisions and what depends on them. Reuse applicable analysis across definition, drafting and later work, revisiting conclusions affected by new evidence.
 
-An implementation handoff additionally requires a supported [defect diagnosis](task-specific-change-workflows.md#establish-evidence-for-defect-repair) or [feature interaction analysis](task-specific-change-workflows.md#establish-feature-behavior-and-existing-function-interactions), a justified approach, material effects, observable acceptance conditions and identified knowledge impact. Definition alone grants no authority to file, queue or implement work.
+A proposal ready for implementation planning additionally requires a supported [defect diagnosis](task-specific-change-workflows.md#establish-evidence-for-defect-repair) or [feature interaction analysis](task-specific-change-workflows.md#establish-feature-behavior-and-existing-function-interactions), a justified approach, material effects, observable acceptance conditions and identified knowledge impact. Even a complete proposal can still require [development preparation](task-specific-change-workflows.md#provide-a-reusable-feature-preparation-result) and independent knowledge acceptance. Definition alone grants no authority to file, queue or implement work.
 
 <a id="prepare-a-faithful-issue-draft"></a>
 
@@ -40,7 +40,7 @@ Avoid unintended duplicates. Distinguish an existing match, a verified new issue
 
 ### Give maintainers control over feature decomposition
 
-Explain when one issue suffices and when independently acceptable outcomes warrant separate work. Confirm boundaries and material design with the maintainer. Distinguish preparation evidence from implementation deliveries in the plan. Show the proposed responsibilities, dependencies, possible parallel work, knowledge scope and coverage of every parent acceptance condition.
+Starting from the confirmed scope and design, explain when one issue suffices and when independently acceptable outcomes warrant separate work. Reopen material choices with the maintainer only when evidence or a changed decision invalidates them. Distinguish preparation evidence from implementation deliveries in the plan. Show the proposed responsibilities, dependencies, possible parallel work, knowledge scope and coverage of every parent acceptance condition.
 
 Check the complete plan against the agreed outcomes before seeking the maintainer's confirmation. Correct omissions and recheck affected work. Keep speculative concerns and optional additions outside the acceptance conditions. Only the maintainer can confirm the plan. Confirmation alone grants no authority to file, assign or change knowledge.
 
@@ -74,7 +74,7 @@ When:
 
 Then:
 
-- Both can be reported with their uncertainties visible. Only the part meeting the stronger definition standard can proceed to assessment of its implementation basis.
+- Both can be reported with their uncertainties visible. Only the part meeting the stronger definition standard can proceed to assessment of its implementation basis. Neither part gains development readiness from its report or proposal alone.
 - The handoff preserves supported decisions and explains the remaining gap and next action for the other part.
 
 <a id="the-report-preserves-evidence-and-open-questions"></a>
@@ -180,7 +180,7 @@ When:
 Then:
 
 - The revised plan covers the migration, its owner and affected dependencies. The optional platform neither changes the plan nor delays presentation.
-- The maintainer receives the plan and any outstanding decisions. Confirmation remains pending until the maintainer responds. No filing, dispatch or knowledge edits follow from the check.
+- The maintainer receives the plan and any outstanding decisions. A confirmed design does not settle the split. Plan confirmation remains pending until the maintainer responds. No filing, dispatch or knowledge edits follow from the check.
 
 <a id="a-shared-outcome-survives-drafting"></a>
 

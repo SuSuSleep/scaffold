@@ -1,6 +1,6 @@
 ---
 name: explore-change-proposals
-description: Help the main agent coordinate independent, read-only proposals during generic change definition. Consolidate questions, distribute confirmed answers and compare options for the owner.
+description: Help the main agent coordinate independent, read-only proposals during change definition. Consolidate questions, distribute confirmed answers and compare options for the owner.
 ---
 
 # Explore Change Proposals

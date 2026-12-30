@@ -10,6 +10,8 @@ Finish current verification and issue readback, then [submit for review and conf
 
 ## Reuse and repair
 
+Recheck the [prepared basis](dispatch.md#identify-the-base) and [assigned worktree](dispatch.md#verify-one-child-before-dispatch) before dispatch. For a changed Knowledge Baseline, follow the cross-issue Rule, compare the replacement knowledge commit and affected decisions, tests and criteria even if the implementation SHA is unchanged. Return inconsistent pins to the preparation owner. Preserve unaffected evidence.
+
 Check ownership and inspect the existing worktree, branch, original verification revision, PR/MR identity and endpoints before reuse. Compare actual changes against the advanced integration branch. Preserve valid decisions, code and historical evidence for their original scope. Combine an advanced delivery commit and new effective requirements in one follow-up Worker. Never ask the previous Worker for a concurrent recheck. Resume at the earliest affected phase. Use the applicable delegated entry declared in the Workflow. Feature development rechecks preparation, accepted and available sources, tests and criterion coverage. Defects retain their repair path.
 
 Explain a finding of no impact on unchanged work. Every changed target, even a documentation edit, requires fresh verification and reporting. Return shared design or responsibility conflicts to the parent for human direction, retaining existing delivery. Escalate new cross-issue differences immediately through the Coordinator.
