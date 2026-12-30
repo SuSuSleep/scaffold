@@ -9,7 +9,7 @@ import { diffProject, initProject, inspectProject } from '../src/project.js';
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
 const { version } = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
 const publicEntries = ['prepare-feature-development', 'propagate-issue-change'];
-const methods = ['decompose-issue', 'analyze-issue-impact', 'report-acceptance-results'];
+const methods = ['decompose-issue', 'analyze-issue-impact', 'report-acceptance-results', 'explore-change-proposals'];
 const hosts = ['.agents', '.claude'];
 const pilot = path.join(packageRoot, 'test/fixtures/composition');
 const templates = [
@@ -165,6 +165,24 @@ function checkKnowledgeHandoffs(root) {
   assert.match(late, /lost receipt.*no technical rerun/);
 }
 
+function checkIndependentProposals(root) {
+  const name = 'explore-change-proposals';
+  const workflow = read(root, 'skills/define-change/SKILL.md');
+  const phase = workflow.split('### Phase — Build a Shared Change Picture')[1].split('### Phase —')[0];
+  assert.match(phase, /multi-agent.*by default/i);
+  assert.match(phase, /single-agent/i);
+  const required = phase.split('#### Required Skills')[1].split('#### Method')[0];
+  assert.ok(required.includes('](../' + name + '/SKILL.md)'));
+  assert.ok(!read(root, 'skills/define-issue/SKILL.md').includes(name));
+  const method = read(root, 'skills/' + name + '/SKILL.md');
+  assert.match(method, /two independent.*read-only/i);
+  assert.match(method, /only the main agent.*user/i);
+  assert.match(method, /group equivalent questions/i);
+  assert.match(method, /every proposal agent/i);
+  assert.match(method, /never share.*proposals/i);
+  assert.match(method, /delegation are unavailable.*disclose/i);
+}
+
 function checkDefinitionGates(root) {
   const handoff = read(root, 'skills/define-change/SKILL.md').split('### Phase — Prepare Reconciliation Handoff')[1]
     .split('## Required Outcomes')[0];
@@ -316,6 +334,7 @@ for (const [scope, check] of [
   ['investigation evidence versus implementation delivery', checkPreparationEvidence],
   ['knowledge reconciliation and late edits', checkKnowledgeHandoffs],
   ['definition and filing gates', checkDefinitionGates],
+  ['independent proposals during generic change definition', checkIndependentProposals],
   ['notification approval across roles', checkNotificationGate],
   ['optional preparation methods', checkPreparation],
 ]) {

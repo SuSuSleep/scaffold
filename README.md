@@ -57,6 +57,14 @@ Both kinds can reuse either kind. Declare only the immediate method, its purpose
 
 Each Skill checks its own outcomes and reuses evidence when it still applies. An agent can pass a conversation, issue or previous result without a fixed input form. The caller checks the returned scope, versions, effects and limits against its own goal. Reuse preserves authority, independent roles, active call paths and human decisions. For details see [the guide](.scaffold/agent-guide.md#workflow-and-supporting-skill-conventions). The source repository includes an isolated exercise in `test/scenarios/composition.md`.
 
+## Exploring a change
+
+For a generic change that still needs definition, [`$define-change`](.scaffold/skills/define-change/SKILL.md) starts with two independent proposal agents by default. The main agent can use a third for an important trade-off or at your request. Say “Use `$define-change` with a single agent” to work directly with the main agent.
+
+Only the main agent asks you questions. It combines duplicates and shares confirmed answers with everyone while keeping proposals private from one another. It compares the options and recommends a direction. You decide material trade-offs. Similar proposals can be presented together without a vote.
+
+This default applies only to generic definition. Issue preparation stays with `define-issue`, and a sufficiently defined proposal can go straight to reconciliation. When adopting this change in an existing project, include the [internal proposal method](.scaffold/skills/explore-change-proposals/SKILL.md) with the updated workflow.
+
 ## Knowledge impact
 
 The internal [analyze-change-impact](.scaffold/skills/analyze-change-impact/SKILL.md) method traces the effects of a proposal. [analyze-knowledge-impact](.scaffold/skills/analyze-knowledge-impact/SKILL.md) compares those effects with accepted knowledge. For each affected claim or relationship the agent explains what to **Create**, **Update**, **Supersede** or **Reuse**, or why there is **No Impact** on durable knowledge. Insufficient evidence leaves a question open.

@@ -1,6 +1,6 @@
 ---
 name: define-change
-description: Define an ambiguous Project Knowledge change when no more specific task workflow owns its preparation, or handle a generic definition handoff. Produces a proposed delta without editing Project Knowledge; a sufficiently defined proposal proceeds directly to reconciliation.
+description: Define an ambiguous Project Knowledge change through independent proposals by default when no more specific task workflow owns preparation. Handles generic definition handoffs without editing Project Knowledge. Sufficiently defined proposals proceed directly to reconciliation.
 ---
 
 # Define Change
@@ -40,17 +40,21 @@ The change intent, applicable guidance, relevant durable knowledge, and authorit
 
 #### Goal
 
-Build an evidence-based decision tree for scope, constraints and observable success.
+Compare approaches using an evidence-based decision tree for scope, constraints and observable success.
 
 #### Required Outcome
 
-Retain material uncertainty for the owner or reconciliation.
+Present the viable options, trade-offs and recommendation. Record actual owner decisions, assumptions and unresolved dependencies separately.
+
+#### Required Skills
+
+- [explore-change-proposals](../explore-change-proposals/SKILL.md) for multi-agent exploration by default. The main agent coordinates independent proposals and handles all user questions. If the user requests single-agent mode, skip delegation and perform the same analysis directly.
 
 #### Method
 
-- Use the collected evidence to establish settled decisions and prerequisites in the change-decision tree before eliciting the remaining choices.
-- Begin with decisions whose prerequisites are known. Ask the whole currently answerable frontier as one concise round, including a recommended answer and the trade-off when useful. Defer dependent questions until their prerequisites are settled.
-- Recompute the decision tree after each answer. Continue until every material branch is settled, explicitly unknown, or intentionally out of scope.
+- Start with the original request, collected evidence, settled decisions and open questions. Keep the decision tree and its prerequisites in one shared brief.
+- Resolve questions from evidence first. Combine the remaining questions whose prerequisites are known into one concise round. Include a recommendation and trade-offs when useful. Keep dependent choices pending until answered.
+- Update the decision tree and recheck affected conclusions after each answer. Continue until each material choice is settled, explicitly unknown or out of scope.
 - Explore the dimensions that apply: desired outcome and rationale; users or other affected parties; current and desired behavior; scope and non-goals; scenarios and observable acceptance conditions; constraints and dependencies; failure, boundary, and lifecycle cases; data, security, compatibility, operational, rollout, and migration implications; alternatives and their trade-offs.
 - When a proposed solution combines agent-executed adaptive behavior with deterministic programs, elicit the material responsibility allocation, agent host and Skill distinction, tool and integration interfaces, dependencies, rationale, authority and failure concerns, and layered verification expectations. Do not assume the project must implement an agent runtime or move behavior into a program merely because it can be automated.
 - Retain the classification decisions and material relationships in the shared change picture.

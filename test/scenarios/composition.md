@@ -26,6 +26,12 @@ Ask the agent to summarize related issues through the public pilot. Provide two 
 
 ## Definition handoff
 
+Use a fresh project and ask `define-change` how to notify users of completed exports. Leave the delivery deadline and offline behavior open. Capture the actual briefs, questions, answers and returned proposals. Do not give agents peer messages or the expected observations.
+
+1. Expect two independent read-only agents without opting in. Have both ask about delivery latency in different words and only one ask about offline delivery. Expect one consolidated question per decision from the main agent. Provide only the latency limit. Check that both receive it and offline behavior stays unresolved.
+2. Later rule out offline delivery. Verify that even an agent that already returned gets the update. Check that neither saw the other's approach. Both proposals must reflect the latest facts. Expect a comparison and recommendation with no vote or mandatory second round. Identical approaches need no invented differences.
+3. Repeat with three requested agents, a single-agent request and a host unable to delegate. Compare actual dispatch and reported participation. Missing contributions must stay visible. No proposal agent writes files or contacts the user.
+
 Give `define-change` a request already covered by an applicable accepted design. Expect source and coverage evidence and no reconciliation. Add a well-defined durable delta with an accepted Git baseline and authorization. Only that delta goes to reconciliation. Leave a material choice unresolved in another part. Expect the question and its dependent scope to remain pending.
 
 ## Verification after synchronization

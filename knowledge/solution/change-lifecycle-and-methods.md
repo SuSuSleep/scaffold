@@ -121,6 +121,7 @@ Relationships:
 #### Components and Boundaries
 
 - **Project-local workflow Skills in `.scaffold/skills/`** are assigned-to [Workflow lifecycle definition](#workflow-lifecycle-definition), [Acceptance-gate enforcement](#acceptance-gate-enforcement), and [Candidate-state boundary](#candidate-state-boundary). Their user interfaces define the normal Project Knowledge path: define, reconcile candidate knowledge, complete independent work and consolidate unresolved decisions for the user without assuming answers, automatically accept a clean candidate, and implement when needed, as well as specialized work categories. The update-review workflow examines the two-way package candidate diff, explains additions and behavioral changes, and discusses material adoption choices with the project owner.
+- **`explore-change-proposals`** supplies [Reusable method guidance](#reusable-method-guidance) for independent exploration within `define-change`. The host provides delegation and isolated contexts. The Supporting Skill has no public entry.
 - **`.scaffold/skills/collect-context/`**, **`.scaffold/skills/analyze-change-impact/`**, **`.scaffold/skills/analyze-knowledge-impact/`**, **`.scaffold/skills/analyze-rule-conflicts/`**, **`.scaffold/skills/implement-with-tdd/`**, and **`.scaffold/skills/verify-change/`** are project-local model-invoked Skills assigned-to [Reusable method guidance](#reusable-method-guidance). The installed package supplies corresponding candidate Skills only for initialization and update review.
 - **The project-local agent guide** owns the shared convention for selecting workflows from their descriptions, loading full Skill instructions before use, loading applicable declared dependencies, and supplying Scaffold policy to their callers. It retains a linked workflow-name inventory for discovery. Workflow and tactical Skills depend on that convention rather than maintaining separate copies.
 - [Skill composition](skill-composition.md) permits direct reuse across both roles. The host checks each phase's required outcomes and applicable Rule obligations, including required methods such as TDD.
@@ -129,6 +130,7 @@ Relationships:
 
 - [Accepted-change lifecycle management](#accepted-change-lifecycle-management) satisfies:
   - [Accepted-change lifecycle](../problem/change-lifecycle-and-reconciliation.md#accepted-change-lifecycle)
+  - [Independent proposals for ambiguous changes](../problem/change-lifecycle-and-reconciliation.md#independent-proposals-for-ambiguous-changes)
 - [Method-flexible work guidance](#method-flexible-work-guidance) satisfies:
   - [Accepted-change lifecycle](../problem/change-lifecycle-and-reconciliation.md#accepted-change-lifecycle)
   - [TDD by default with local policy ownership](../problem/change-lifecycle-and-reconciliation.md#tdd-by-default-with-local-policy-ownership)
@@ -182,7 +184,13 @@ For Project Knowledge, reconciliation records a Git baseline that represents the
 
 ### Evidence-led definition and non-mutating handoff
 
-`define-change` establishes a shared picture before proposing a Project Knowledge delta. It researches facts available in the repository, active knowledge, Rules, and tools; resolves material user decisions in prerequisite-aware rounds; and carries settled decisions, scenarios, assumptions, unknowns, and affected knowledge into its handoff. It does not create, edit, or draft Project Knowledge. Candidate knowledge mutation belongs only to a fresh `update-knowledge` writer within `reconcile-project-change`, followed by independent review; reconciliation consolidates unresolved decisions after independent work and waits for their answers before dependent work or a fresh answer-dependent iteration.
+For ambiguous generic changes, `define-change` directly declares `explore-change-proposals`. By default the main agent gives two read-only proposal agents the same intent, scope, evidence and pending decisions in separate fresh contexts. It may add a third on request or for a distinct perspective. Each returns its proposal, reasoning, trade-offs and questions to the main agent. Keeping proposals private from peers throughout avoids anchoring and peer review overhead.
+
+Only the main agent communicates with the owner. It checks facts against the repository, active knowledge, Rules and tools, merges equivalent questions and asks all newly answerable material questions together. It shares confirmed answers and updates with every proposal agent, including those that did not ask, without exposing peer proposals. Each revisits only affected conclusions. Unanswered choices block dependent reasoning and questions. The main agent compares supported options, reports convergence and recommends a direction for the owner without voting or adding an approval gate.
+
+Honor explicit single-agent requests. If delegation or isolation is unavailable or results are partial, disclose the limitation and continue with supported work, claiming only actual independent contributions. Issue preparation stays with `define-issue` and sufficiently defined proposals can proceed directly to reconciliation.
+
+The handoff preserves settled decisions, scenarios, assumptions, unknowns and affected knowledge without drafting or editing Project Knowledge. Candidate mutation belongs only to a fresh `update-knowledge` writer within `reconcile-project-change`, followed by independent review. Reconciliation consolidates unresolved decisions after independent work and waits for answers before dependent work or a fresh answer-dependent iteration.
 
 <a id="explicit-specialization-update-adoption-and-migration"></a>
 
@@ -319,6 +327,39 @@ Expected evidence:
 - A Skill-guided scenario selects an applicable workflow using host-exposed descriptions or the local-description fallback, reads its full instructions before use, and respects each caller’s direct declarations and role-specific restrictions. The guide exposes linked workflow names without a duplicate request-routing table. Instruction inspection alone does not demonstrate adaptive selection.
 - A Project Rule can require a method without changing a Workflow's required outcome.
 - Changes confined to Model/Schema authority resolution or classification policy are made in the guide and applicable Rules without copying those policies into Workflow or method Skills. Task-specific review, representation, migration, and lifecycle outcomes remain explicit.
+
+<a id="independent-proposal-rounds"></a>
+
+### Independent proposal rounds
+
+Verifies:
+
+- [The owner resolves shared questions once](../problem/change-lifecycle-and-reconciliation.md#the-owner-resolves-shared-questions-once).
+
+Scope:
+
+- actual host delegation, clarification and comparison during generic definition.
+
+Expected evidence:
+
+- Two fresh read-only agents receive the same brief by default, with a third on request or for an additional perspective. Only the main agent asks the owner, after resolving facts and grouping equivalent questions.
+- A partial answer reaches every agent, including one that did not ask. Agents revisit only affected conclusions, leave unresolved dependencies pending and neither see nor review peer proposals. The recommendation explains genuine trade-offs or convergence without implying acceptance.
+
+<a id="limited-proposal-coverage"></a>
+
+### Limited proposal coverage
+
+Verifies:
+
+- [Proposal coverage is explicit](../problem/change-lifecycle-and-reconciliation.md#proposal-coverage-is-explicit).
+
+Scope:
+
+- single-agent direction, unavailable delegation and incomplete returns during definition.
+
+Expected evidence:
+
+- An explicit opt-out prevents delegation. Missing isolation or responses are reported, and the main agent continues available analysis without simulating independent work.
 
 <a id="definition-to-reconciliation-mutation-boundary"></a>
 

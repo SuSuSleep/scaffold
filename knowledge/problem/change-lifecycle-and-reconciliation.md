@@ -11,7 +11,7 @@ Interaction context:
 
 ## Actors and Goals
 
-- **Project owner**: resolve a reviewer-reported conflict or material ambiguity when authoritative evidence cannot do so.
+- **Project owner**: choose among viable changes and resolve conflicts or material ambiguities when authoritative evidence cannot do so.
 - **Developer or coding agent**: define and route meaningful changes through the appropriate downstream work.
 - **Fresh writer and reviewer subagents**: update and independently inspect candidate Project Knowledge without either role accepting it.
 
@@ -30,6 +30,14 @@ Relationships:
 - Satisfied-by: [Accepted-change lifecycle management](../solution/change-lifecycle-and-methods.md#accepted-change-lifecycle-management).
 - Satisfied-by: [Method-flexible work guidance](../solution/change-lifecycle-and-methods.md#method-flexible-work-guidance).
 - Related-to: [Initial product scope boundaries](../governance/product-operating-boundaries.md#initial-product-scope-boundaries).
+
+<a id="independent-proposals-for-ambiguous-changes"></a>
+
+### Independent proposals for ambiguous changes
+
+When a generic change needs definition, the owner must receive independent perspectives by default through one conversation. The owner may request a single agent. The comparison must explain meaningful trade-offs and recommend a direction while leaving material choices to the owner.
+
+Satisfied-by: [Accepted-change lifecycle management](../solution/change-lifecycle-and-methods.md#accepted-change-lifecycle-management).
 
 <a id="tdd-by-default-with-local-policy-ownership"></a>
 
@@ -82,6 +90,48 @@ Then:
 - review establishes acceptance before its selected downstream Workflow begins;
 - when unambiguous accepted behavior and design already cover a specified feature implementation or restoration-only repair, its accepted sources and checked scope supply that basis without manufacturing a knowledge delta; and
 - a disputed expectation, unsettled material design choice or material knowledge change cannot use baseline reuse as a bypass for independent reconciliation.
+
+<a id="the-owner-resolves-shared-questions-once"></a>
+
+### The owner resolves shared questions once
+
+For:
+
+- [Independent proposals for ambiguous changes](#independent-proposals-for-ambiguous-changes)
+
+Given:
+
+- a generic change needs definition, independent work is available and the owner has left the number of agents unspecified.
+
+When:
+
+- the owner requests a proposal and answers only some of the questions raised.
+
+Then:
+
+- independent proposals inform one conversation. After checking available evidence, the agent presents each unresolved material choice once, grouped with other choices whose prerequisites are settled.
+- every proposal reflects confirmed answers, including answers to questions it did not raise. Unanswered choices and their consequences remain pending.
+- the owner receives a recommendation with the relevant alternatives and trade-offs. Agreement is reported without inventing differences or treating consensus as approval.
+
+<a id="proposal-coverage-is-explicit"></a>
+
+### Proposal coverage is explicit
+
+For:
+
+- [Independent proposals for ambiguous changes](#independent-proposals-for-ambiguous-changes)
+
+Given:
+
+- the owner requests one agent or independent work is unavailable or incomplete.
+
+When:
+
+- the agent defines an ambiguous generic change.
+
+Then:
+
+- a request for one agent is honored. If independent work falls short, the agent discloses missing contributions and continues supported work without claiming additional independent perspectives.
 
 <a id="new-adoption-receives-the-tdd-baseline"></a>
 
