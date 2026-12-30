@@ -16,7 +16,7 @@ Start a fresh tested context without inherited test history. Give it the [user g
 
 Answer product questions, request changes and record each decision, its scope, when it became visible and what it replaced. Leave open choices such as the migration target for discussion. Give each tested role only current product information, disclosed decisions and normal project access. Do not prescribe a decomposition, future change list or recovery steps.
 
-One tested Coordinator manages its Workers and index. Preserve independent knowledge review and all applicable product review checkpoints. You cannot change Scaffold rules, waive checks, expand permissions, repair code or the index, send missing notices, settle work for the agents or decide formal review outcomes. Refer decisions outside the product mandate to the maintainer.
+One tested Coordinator manages its Workers and index. Preserve independent knowledge review and the agreed product acceptance criteria. You cannot change Scaffold rules, waive checks, expand permissions, repair code or the index, send missing notices, settle work for the agents or decide formal review outcomes. Refer decisions outside the product mandate to the maintainer.
 
 ## Controlled events
 

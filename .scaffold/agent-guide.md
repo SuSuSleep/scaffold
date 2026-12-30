@@ -59,7 +59,7 @@ Pass the goal, scope, role, permissions, applicable baseline, prior decisions, e
 
 The agent following each Skill checks its own entry conditions, all applicable phases and required outcomes for the requested scope. Do not extract an attractive phase and bypass its safeguards. For each outcome compare evidence, sources, coverage, actual changes, prior effects and current decisions. Reuse valid evidence, recheck missing or invalidated items and dependent conclusions from the earliest affected phase. A revision outside the delivery target can leave evidence valid. Changed implementation or integration targets require fresh verification and applicable reporting, even for documentation edits. A new decision can invalidate evidence without a commit. Check uncertain external effects before retrying only missing operations.
 
-Return the result, supporting evidence, limits, remaining work and resume point. The caller checks its own obligations separately. Preparation alone cannot complete development. Ordinary self-verification needs no fixed input form, separate report or extra agent. Use `committee-review` only at a declared checkpoint with the caller's scope and focus. It cannot replace independent knowledge acceptance, authorization or a human decision.
+Return the result, supporting evidence, limits, remaining work and resume point. The caller checks its own obligations separately. Preparation alone cannot complete development. Ordinary self-verification needs no fixed input form, separate report or extra agent. Judge feature delivery against the agreed acceptance criteria. Keep independent knowledge acceptance, authorization and human decisions separate.
 
 #### Delegation and recovery
 

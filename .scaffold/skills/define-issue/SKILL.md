@@ -73,26 +73,21 @@ For a proposed change, apply `analyze-knowledge-impact` to the supported approac
 
 ## Phase — Plan and confirm the work
 
-For a feature, apply `decompose-issue` whenever the caller wants a split evaluated or assessment suggests independent work. Otherwise state why one issue suffices. Discuss scope and material design with the maintainer first. Preserve unresolved choices and independent findings. Self-check while iterating. Never request a review per child or per conversation turn.
+For a feature, apply `decompose-issue` whenever the caller wants a split evaluated or assessment suggests independent work. Otherwise state why one issue suffices. Discuss scope and material design with the maintainer first. Preserve unresolved choices and independent findings.
 
-This Workflow provisionally enables one Committee Review checkpoint when the review capability is verified and a complete decomposition is ready for formal human confirmation. Supply the same original request, proposal revision, evidence, constraints, human decisions, dependencies, coverage and prior review sources for the complete plan.
+Self-check the complete plan against the proposed acceptance criteria before presenting it for human confirmation. Trace each parent outcome to its contributors and integrated checks. Flag missing owners or dependencies with their effect on those outcomes. Keep speculative extensions separate from the plan.
 
-- **Scope** — The parent, proposed children classified as preparation evidence or implementation deliveries, shared contracts and their acceptance map.
-- **Focus** — Missing outcomes, responsibility overlap, granularity, dependency cycles, knowledge ownership and gaps in parent acceptance including migration.
-- Apply `committee-review` under its own execution and recovery rules. Recheck corrections with all three seats across the affected work and dependents, expanding to full review if reach is unclear. Preserve unresolved conflicts, versions, alternatives and effects for human decision. Missing required instructions block that step. Disclose unverified capability or incomplete execution, retain known blockers and continue only where other conditions allow.
-
-**Outcome** — Present the complete plan for human confirmation when prerequisites allow. Record the proposal revision, review scope, focus, seat results, verdict if available, evidence and remaining limits separately from the maintainer's actual decision. Keep them in the proposal or conversation. Upon a boundary change update affected analysis and recheck the revised proposal before confirmation. Confirmed work, held work and questions remain distinct. Review cannot grant confirmation, knowledge acceptance, filing or dispatch.
+**Outcome** — Record the proposal revision, coverage, remaining gaps and the maintainer's actual decision. When boundaries change, recheck affected work and dependencies before confirmation. Distinguish confirmed work, held work and open questions. Confirmation alone cannot accept Project Knowledge, file issues or dispatch work.
 
 ### Required Skills
 
 - decompose-issue — when evaluating a possible split.
-- committee-review — at the enabled checkpoint before submitting a complete decomposition for human confirmation.
 
 ## Phase — Assess and hand off
 
 Reapply `assess-issue` to the resulting brief, using the same type reference. For each part, state the highest supported level (**Ready for Reporting**, **Ready for Implementation** or neither), the evidence or missing prerequisite, and the independent next action. A decomposition alone does not establish implementation readiness. The implementation level means the proposal can go through the acceptance process. It never substitutes for accepted Project Knowledge.
 
-Return a concise definition in the caller's language. Carry the intent, scope and exclusions, sources and revision, type-specific findings, decisions and rationale, impact, acceptance observations, remaining questions and resume point. Include the single-issue rationale or full decomposition, coverage, review evidence and human confirmation status. Separate shareable findings from sensitive or temporary investigation details.
+Return a concise definition in the caller's language. Carry the intent, scope and exclusions, sources and revision, type-specific findings, decisions and rationale, impact, acceptance observations, remaining questions and resume point. Include the single-issue rationale or full decomposition, coverage and human confirmation status. Separate shareable findings from sensitive or temporary investigation details.
 
 - If drafting or filing was requested, the host passes the shareable definition and original authorization to a separate `create-issue` task. Otherwise return the definition without opening an issue.
 - For a returning development task, pass back the brief and changed conclusions. Preserve independent acceptance of material changes and the check for a sufficient existing baseline. A definition alone does not complete development.

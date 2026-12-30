@@ -51,7 +51,7 @@ When:
 Then:
 
 - the outer owner takes up analysis immediately, or the observer retains the pending handoff, reports any communication limit and raises it at the first available opportunity.
-- Reviewers remain read-only and required votes and human decisions remain outstanding. Independent work continues.
+- Reviewers remain read-only and required human decisions remain outstanding. Independent work continues.
 
 <a id="historical-references-and-unreferenced-effects-both-count"></a>
 

@@ -37,7 +37,7 @@ Connected tools, CLIs and provider APIs perform the exact reads and writes. Pres
 
 ### Early discovery and read-only impact analysis
 
-A human or conversational agent can supply a partial natural-language observation. Workers and internal methods escalate immediately through the caller. Reviewers use their isolated review path and preserve required voting. If the host cannot relay immediately, retain the source, prior decision, difference, known effects, open questions and communication limit until the earliest handoff. On receipt, the outer owner invokes `propagate-issue-change` under the Rule and arranges analysis immediately. No advance warning comment is needed.
+A human or conversational agent can supply a partial natural-language observation. Workers and internal methods escalate immediately through the caller. Reviewers report through their isolated, read-only review channel. If the host cannot relay immediately, retain the source, prior decision, difference, known effects, open questions and communication limit until the earliest handoff. On receipt, the outer owner invokes `propagate-issue-change` under the Rule and arranges analysis immediately. No advance warning comment is needed.
 
 Compare the old and new meaning, including changed human decisions at the same revision. Reuse applicable decomposition boundaries, coverage and [retrieved evidence](issue-retrieval.md#queue-discovery-and-assigned-evidence). Request only missing or stale evidence within authorization. Keep origin, version, visibility, relevance and gaps attached to each result.
 
@@ -91,7 +91,7 @@ Scope:
 
 Expected evidence:
 
-- A partial report reaches the outer owner directly or through the earliest available handoff, preserving communication gaps, read-only review, votes and unaffected activity.
+- A partial report reaches the outer owner directly or through the earliest available handoff, preserving communication gaps, read-only review, pending human decisions and unaffected activity.
 
 <a id="impact-analysis-follows-meaning-and-provenance"></a>
 

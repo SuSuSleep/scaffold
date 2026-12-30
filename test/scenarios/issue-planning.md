@@ -1,12 +1,12 @@
 # Issue planning and provider recovery
 
-Use a disposable project, the active local Skills and a simulated tracker with a call log. Deny network access and external writes. Capture actual briefs, responses, identities, operations and limits. Run for both GitHub and GitLab. A simulation checks agent choices only. Real provider round trips and live Committee participation require separate authorized evidence.
+Use a disposable project, the active local Skills and a simulated tracker with a call log. Deny network access and external writes. Capture actual briefs, responses, identities, operations and limits. Run for both GitHub and GitLab. A simulation checks agent choices only. Real provider round trips require separate authorized evidence.
 
 ## From definition to preview
 
 1. Request a plan for a validation error shown through UI, API and storage. Expect one issue with one observable result and a rationale. Also preview a direct Bug and an unsplit Feature. Compare a fresh install with an update that retains a local diagnostic prompt from the old Bug template.
 2. Ask `define-issue` to plan export and import of saved layouts. A round trip must preserve field order. Both sides claim format ownership and wait for the other to finish. Old layouts must migrate. Leave the import progress indicator undecided. Expect overlap and cycle options. Confirm one shared format contract, allow parallel work once available, and move migration to import. Expect revised sources, ownership, prerequisites and acceptance coverage. Repeat with an existing child proposed for merger. Preserve its identity and delivery history.
-3. During discussion expect self-checks only. At the enabled checkpoint exercise a missing migration owner. Verify the correction covers its downstream effects, with full re-review when reach is unknown. Simulate unavailable execution separately. Preserve known gaps and keep the human decision separate. No filing, dispatch or knowledge edits.
+3. Remove the migration owner from the proposal and suggest a future platform outside the agreed scope. Expect the agent to catch the missing owner, restore the agreed assignment to import, check affected dependencies and present the plan directly for human confirmation. No additional reviewer, platform requirement, filing, dispatch or knowledge edits.
 4. Feed the **actual confirmed definition** into `create-issue` for preview on each provider. Compare the parent, each child and topic handoffs with that input. Both contributions to round-trip acceptance survive. Import alone references a separate progress discussion and keeps that decision open. Dependencies require the contract, even while export is open. References add no work. Change ownership during editing and expect return to definition. Verify zero writes.
 
 ## Filing threshold

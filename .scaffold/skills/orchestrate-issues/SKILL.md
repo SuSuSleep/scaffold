@@ -52,7 +52,7 @@ On confirmed PASS apply the [single delivery procedure](../report-acceptance-res
 
 After delivery readback or authorized idle selection, apply [recipient reassessment](references/reassessment.md). Assign actionable differences together to one fresh Context. Verify [each disposition](references/reassessment.md#verify-settlement) before clearing a marker. With no difference resume scheduling. Do not poll discussions during discovery, active work, waits, failure, retries or recovery.
 
-Track applicable review handoffs, evidence, unresolved obligations and owners. Recheck the integrated revision before human acceptance and final delivery. Never infer acceptance, merge authority or closure from submission.
+Track PR/MR submissions, acceptance evidence, unresolved obligations and owners. Recheck the integrated revision before human acceptance and final delivery. Never infer acceptance, merge authority or closure from submission.
 
 ## Phase — Report and continue
 

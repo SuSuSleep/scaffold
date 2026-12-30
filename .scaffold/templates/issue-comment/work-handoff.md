@@ -1,4 +1,4 @@
-<!-- Append one shareable topic per comment. Also use for review evidence or reassessment results. Replace prompts, remove instructions and omit irrelevant sections. -->
+<!-- Append one shareable topic per comment. Also use for reassessment results. Replace prompts, remove instructions and omit irrelevant sections. -->
 
 ## Work handoff — [topic and revision]
 
@@ -7,8 +7,6 @@
 ## Evidence and decisions
 
 [Analysis, contract or result, rationale, verified scope and limits. Separate human decisions from proposals and open questions.]
-
-<!-- For review evidence, preserve scope, focus, version, seat results, decision and gaps separately from human confirmation. -->
 
 ## Reassessment results
 

@@ -41,7 +41,7 @@ Check required coverage, revision identity, technical judgment and confirmed iss
 - **Coordinating agent host**, initially Codex, assigns one Coordinator to own all three responsibilities above. Coordination and semantic assessment remain adaptive agent behavior.
 - **Project-local `orchestrate-issues` Skill** guides that host with coordination phases, outcomes, and provider references. Discovery metadata exposes the entry Skill through existing host integration. The Skill does not execute, poll, persist a process, or supply a clock independently.
 - **Separate worker agent hosts** execute delegated tasks in assigned worktrees. Each reads the active local Harness, follows the assigned role and declared Workflow, and returns evidence under [delegation and restart](skill-composition.md#delegation-and-restart). Required independent knowledge review retains its own participants.
-- **Task Workers** own [implementation and technical verification](task-specific-change-workflows.md#task-completion-requires-specific-evidence-and-original-authority). The parent is a [feature assignment](task-specific-change-workflows.md#parent-feature-development), including integrated checks and the review handoff. For formal issue work, each Worker [publishes and confirms its own result](task-specific-change-workflows.md#report-the-assigned-result) in the same session. A fresh review chair organizes applicable parent review. The Coordinator retains the delivery decision within authority.
+- **Task Workers** own [implementation and technical verification](task-specific-change-workflows.md#task-completion-requires-specific-evidence-and-original-authority). The parent is a [feature assignment](task-specific-change-workflows.md#parent-feature-development), including integrated checks against the confirmed proposal. For formal issue work, each Worker [publishes and confirms its own result](task-specific-change-workflows.md#report-the-assigned-result) in the same session. The Coordinator retains the delivery decision within authority.
 - **Existing host or external scheduling capability** provides actual waiting and reinvocation when available and authorized. It supplies no implicit promise of execution after a session ends.
 - **Git, sufficient connected tracker tools, authenticated CLIs, and provider APIs** perform exact reads and writes. The agent chooses and interprets operations for the actual repository and provider. This capability is delivered as local Skill guidance and discovery metadata; execution and tool interfaces remain host-provided.
 
@@ -92,7 +92,7 @@ For a pure investigation in the [confirmed plan](issue-creation.md#decompose-by-
 
 For each implementation child, verify membership and the exact required result in its own workspace. An accessible accepted contract can suffice even with its provider open. A needed implementation must actually be available even if its issue closed. Treat native blockers as equivalent only where their meaning matches the stated prerequisite. Shared reads can proceed concurrently. Coordinate or sequence conflicting writes. Conflicting membership suspends affected starts and relationship edits for human resolution while existing assignments and independent work continue.
 
-Assign each implementation Worker a separate branch and worktree from its qualifying revision. Record the agreed PR/MR target, starting revision, task scope, authority, ownership, applicable guidance, acceptance conditions, incorporated decisions and notifications, known evidence, questions and return point in the task handoff. Check any reused workspace first. Return actual changes, knowledge and review outcomes, test results, limitations and external effects.
+Assign each implementation Worker a separate branch and worktree from its qualifying revision. Record the agreed PR/MR target, starting revision, task scope, authority, ownership, applicable guidance, acceptance conditions, incorporated decisions and notifications, known evidence, questions and return point in the task handoff. Check any reused workspace first. Return actual changes, knowledge acceptance outcomes, test results, limitations and external effects.
 
 Before claiming where possible, classify [task-specific work](task-specific-change-workflows.md#concrete-phase-contracts-before-generic-lifecycle-routing) by intent. Dispatch standalone, child and parent features through `develop-feature` and deviations from existing expectations through `fix-bug`. Investigate unclear intent and hold assignment if unresolved. Refuse unsupported work through the original channel with identity, reason, effects and unfinished obligations. No branch, implementation, reporting assignment or completion claim follows. Neither accepted scope nor the public `implement-change` entry permits a bypass. Expansion requires a suitable Workflow with defined responsibilities, return and acceptance, and explicit dispatch conditions.
 
@@ -122,7 +122,7 @@ Only the Coordinator maintains this temporary index. Record Coordinator and Work
 
 Manage a live execution in place. Verify unreported results of a completed worker before handoff. Resume the original Context where possible. Confirm the previous execution stopped before replacing it if the ID is unavailable or the Context full. Reconstruct from handoffs, issue evidence, worktree, branch, tested revision, remote refs, PR/MR and actual platform effects, preserving role isolation. Unknown execution blocks replacement. Unknown effects block replay. A failed lookup does not establish absence.
 
-Retain progress, cause, questions and diagnostics, reporting blockages when permitted and recording failed reports. Resolve recoverable failures and continue the original authorized task without a resume prompt as soon as its prerequisites hold. Preserve explicit pauses and cancellations, honor limits and apply new instructions only to affected work. Missing authority, unanswered decisions and repeated corrections without progress require direction on the dependent part. No recipient comment scan accompanies waiting, failure, interrupted review or recovery. Checking a prior write or its corrections is separate from scanning for new requirements.
+Retain progress, cause, questions and diagnostics, reporting blockages when permitted and recording failed reports. Resolve recoverable failures and continue the original authorized task without a resume prompt as soon as its prerequisites hold. Preserve explicit pauses and cancellations, honor limits and apply new instructions only to affected work. Missing authority, unanswered decisions and repeated corrections without progress require direction on the dependent part. No recipient comment scan accompanies waiting, failure, interrupted submission or recovery. Checking a prior write or its corrections is separate from scanning for new requirements.
 
 Remove an entry only after completed handoff or verified transfer of responsibility. Keep the index while active tasks, untransferred blockers or pending sends remain. Delete it when this run has no outstanding responsibilities, independently of feature closure.
 
@@ -134,7 +134,7 @@ New requirements wait while the original Worker finishes verification against it
 
 After confirmed review submission, or on authorized selection of idle delivered work, the Coordinator compares that issue's relevant notifications with the assignment baseline and prior linked responses. Retain effective portions after partial supersession. Account for unread ranges and unresolved decisions without repeated dispatch. With no effective difference, verify any outstanding settlement and return to scheduling without another Worker. For outstanding actionable differences, give the entire set to one new worker with a fresh Context. If the delivery commit also changed, this same follow-up covers the current target and confirmed requirements together. Do not send the former Worker to reverify in parallel. Notifications received during this work wait for its completion.
 
-Recheck the existing branch, worktree, PR/MR endpoints, original verification version and actual changes as the integration branch advances. Reuse applicable work and revisit the earliest affected phase, including when decisions changed without a Git change. Feature work rechecks accepted and accessible sources, tests and review coverage through preparation. Defects retain their repair path. Return shared conflicts to the parent and raise new [cross-issue differences](cross-issue-change-propagation.md#early-discovery-and-read-only-impact-analysis) through the outer owner. Preserve original delivery while decisions are pending.
+Recheck the existing branch, worktree, PR/MR endpoints, original verification version and actual changes as the integration branch advances. Reuse applicable work and revisit the earliest affected phase, including when decisions changed without a Git change. Feature work rechecks accepted and accessible sources, tests and criterion coverage through preparation. Defects retain their repair path. Return shared conflicts to the parent and raise new [cross-issue differences](cross-issue-change-propagation.md#early-discovery-and-read-only-impact-analysis) through the outer owner. Preserve original delivery while decisions are pending.
 
 Apply the [same delivery checks](#verification-and-publication-remain-evidence-driven) to corrections and update the matching open request. After merge, preserve history and determine whether an open issue needs a new branch and follow-up PR/MR to the same integration target. Closed work follows [notification and follow-up handling](cross-issue-change-propagation.md#confirm-tracker-effects-in-order).
 
@@ -150,7 +150,7 @@ Revisit authorized parents on every scheduling pass, including waiting parents w
 
 For missing prerequisites or unavailable M, report the cause, affected conditions, untested scope, owner and next action. Confirm authorized progress updates, retaining any unfinished report for recovery without inventing a technical round. Link the first technical round to that history. A technical BLOCKED retains its own round. Continue independent work. Once eligible, apply normal capacity and claim checks. Compare parent identity, round and target with active, interrupted and completed assignments, including any resulting revision. Concurrent child returns, overlapping queues, rescans and restart must lead to one [parent feature assignment](task-specific-change-workflows.md#parent-feature-development). Recover interrupted work in place.
 
-Check the returned condition map, technical report, review evidence and open decisions. Missing required delivery, sender confirmation, reassessment, verification or membership evidence prevents a completion claim. Route shared choices and missing coverage through impact analysis and [decomposition](issue-creation.md#decompose-by-outcome-and-responsibility) for human direction. Keep [review submission](#verification-and-publication-remain-evidence-driven) distinct from acceptance. Recheck the integrated SHA before human acceptance and final delivery. A changed SHA requires fresh verification, confirmed parent reporting, applicable review and renewal of any version-specific human acceptance. Movement of the final destination alone leaves M intact. Verify authority separately for final delivery, merge and closure.
+Check the returned condition map and confirmed technical report against the proposal, integrated SHA and open decisions. Keep optional improvements outside the delivery decision. Missing required delivery, sender confirmation, reassessment, verification or membership evidence prevents a completion claim. Route shared choices and missing coverage through impact analysis and [decomposition](issue-creation.md#decompose-by-outcome-and-responsibility) for human direction. Keep [review submission](#verification-and-publication-remain-evidence-driven) distinct from acceptance. Recheck the integrated SHA before human acceptance and final delivery. A changed SHA requires fresh verification, confirmed parent reporting, an update to any open PR/MR and renewal of any version-specific human acceptance. Movement of the final destination alone leaves M intact. Verify authority separately for final delivery, merge and closure.
 
 ## Verification Items
 
@@ -316,7 +316,7 @@ Scope:
 
 Expected evidence:
 
-- Host, commit, issue and PR/MR records show original verification, report readback and submission with pending changes before reassessment. A settled set returns to scheduling without a new Worker. A replacement commit after submission and changed requirements reach one follow-up Worker together. The original task and review retry retain their assignments without new recipient scans. A single fresh worker handles three notices after completion, traces surviving parts and reevaluates decision changes even at a fixed revision. Later arrivals remain for the next completion.
+- Host, commit, issue and PR/MR records show original verification, report readback and submission with pending changes before reassessment. A settled set returns to scheduling without a new Worker. A replacement commit after submission and changed requirements reach one follow-up Worker together. The original assignment survives verification and PR/MR submission retries without new recipient scans. A single fresh worker handles three notices after completion, traces surviving parts and reevaluates decision changes even at a fixed revision. Later arrivals remain for the next completion.
 
 <a id="reconcile-delivery-and-settlement"></a>
 
@@ -383,22 +383,22 @@ Expected evidence:
 
 - An integration failure reaches analysis during reporting without premature notification. After confirmation a second recipient proceeds while the original sender recovers a confirmed Comment and completes its missing marker. Distinct decisions on one recipient retain separate native IDs. Conflicting text and receipts prevent replay or marking for the uncertain decision. Parent evidence stays incomplete until both deliveries, subsequent assessment and integrated checks are traceable. Keep real host and tracker interactions in scope for any end-to-end claim.
 
-<a id="apply-the-integration-review-checkpoint"></a>
+<a id="trace-the-parent-result-through-a-replacement-commit"></a>
 
-### Apply the integration review checkpoint
+### Trace the parent result through a replacement commit
 
 Verifies:
 
-- [Integration review preserves outstanding decisions](../problem/issue-orchestration.md#integration-review-preserves-outstanding-decisions)
+- [Parent acceptance follows the tested revision](../problem/issue-orchestration.md#parent-acceptance-follows-the-tested-revision)
 
 Scope:
 
-- Declared review handoff after the summary and before human acceptance.
+- Parent feature Worker and Coordinator handoff, PR/MR submission and a documentation-only replacement of the integration commit.
 
 Expected evidence:
 
-- Session identities and assignment history show the parent feature Worker following the direct `develop-feature` declaration and handing the summary to a fresh chair distinct from the Worker and Coordinator. The chair organizes three independent reviewers, tallies and returns their views. The task includes the exact version, shared behavior and unsettled changes. Two matching votes with a retrying third remain pending. Partial coverage preserves blockers. Multiple fixes count as one revised submission, further progress permits more rounds and conflicting designs retain prior evidence for the maintainer. No automatic acceptance or merge follows.
-- A replacement M before review, after review or after version-specific acceptance receives fresh checks and parent readback. After submission all three seats reconsider the new version. Prior votes remain intact and version-specific human acceptance is renewed even after documentation edits.
+- The Worker returns the agreed criteria, integrated observations and confirmed parent report for M directly to the Coordinator. The matching PR/MR proceeds without an extra assessment or support for a speculative future client. Submission confers no acceptance or merge authority.
+- Git and tracker records tie fresh checks, parent readback and the updated PR/MR to the replacement SHA. The replacement requires its own human confirmation when prior acceptance was specific to M.
 
 <a id="refuse-unsupported-implementation"></a>
 

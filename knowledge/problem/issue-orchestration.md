@@ -60,7 +60,7 @@ Let active work finish against its assignment without scanning for new requireme
 
 ### Show parent acceptance against the integrated revision
 
-Report verified membership and progress once per child. Demonstrate shared contracts and actual cross-child interactions on the integrated revision including any parent changes. Confirm the report on the parent issue. Map every parent acceptance condition to integrated evidence, gaps, responsible work and remaining human decisions. Submit the verified whole feature for review against its agreed final destination. A changed integration commit requires fresh verification and reporting, renewed review if already submitted and renewed human confirmation of any acceptance specific to the former commit. A change to the final destination branch alone leaves the integration result intact. Keep child review, merge, integration verification, human acceptance and final delivery distinct. A review can inform acceptance without supplying missing evidence or authorizing delivery.
+Report verified membership and progress once per child. Demonstrate shared contracts and actual cross-child interactions on the integrated revision including any parent changes. Confirm the report on the parent issue. Map every parent acceptance condition in the confirmed proposal to integrated evidence, gaps, responsible work and remaining human decisions. Unsupported concerns and unrequested extensions must not delay submission or change the criteria. Submit the verified whole feature for review against its agreed final destination. A changed integration commit requires fresh verification and reporting, an update to any open pull or merge request and renewed human confirmation of any acceptance specific to the former commit. A change to the final destination branch alone leaves the integration result intact. Keep child review, merge, integration verification, human acceptance and final delivery distinct.
 
 ## Acceptance Criteria
 
@@ -289,7 +289,7 @@ For:
 
 Given:
 
-- three notifications arrive during a task, the second partly replacing the first, and the task or its ongoing review is interrupted.
+- three notifications arrive during a task, the second partly replacing the first, and verification or submission of the pull or merge request is interrupted.
 
 When:
 
@@ -342,9 +342,9 @@ Then:
 - each verified child counts once, excluding mere references and prerequisites. Unknown or conflicting relationships remain visible. Existing delivery status survives alongside outstanding impact.
 - Gaps identify affected conditions and owners. Only applicable evidence for the exact integrated version supports handoff for human acceptance. Required children can remain open after verified delivery. The parent report identifies the tested integration commit. An unavailable commit leaves integration unverified. A changed commit reopens verification and reporting even after review or acceptance. No unauthorized final action follows.
 
-<a id="integration-review-preserves-outstanding-decisions"></a>
+<a id="parent-acceptance-follows-the-tested-revision"></a>
 
-### Integration review preserves outstanding decisions
+### Parent acceptance follows the tested revision
 
 For:
 
@@ -352,14 +352,13 @@ For:
 
 Given:
 
-- [Committee review](committee-review.md) applies to the integration summary and two reviewers agree while the third is interrupted.
+- the integrated revision satisfies every agreed parent criterion, all required checks and reports are complete and someone suggests support for a hypothetical future client.
 
 When:
 
-- review resumes, the remaining reviewer proves unavailable or the integration commit changes after review.
+- the agent submits the authorized change and the integration commit changes after version-specific human acceptance while the request remains open.
 
 Then:
 
-- existing votes stand and the decision remains pending during retry. Unavailable coverage and known blockers remain visible without a full pass claim.
-- A replacement integration commit receives fresh checks and a confirmed parent report before renewed review by all three seats. Original votes stay with the old commit. Acceptance specific to that commit requires new human confirmation.
-- A corrected submission counts once regardless of the number of fixes. Progress permits further rounds. Repeated ineffective fixes or incompatible designs return to the maintainer while independent work continues.
+- The suggestion adds no criterion and causes no delay. The maintainer receives the verified result through the pull or merge request and retains acceptance and merge authority.
+- Even a documentation-only replacement requires fresh checks, a confirmed parent report, an updated request and renewed human acceptance for that revision.

@@ -13,6 +13,8 @@ Turn a desired capability into a justified, accepted change that works with exis
 
 Start with an issue or direct request, repository context, available project knowledge, and authorized change scope. Resolve missing details from evidence before asking for decisions.
 
+For standalone, child and parent features, use the confirmed proposal's acceptance criteria or the agreed outcomes of a direct request. Hypothetical scenarios, implementation preferences and unsolicited enhancements cannot add criteria or block delivery. Tie each gap to a criterion, an observed regression or a required project check. Show what failed or which evidence is missing.
+
 Identify standalone, child or parent scope. For parent development read [parent responsibilities](references/parent.md) before preparation and use them throughout. Reuse sufficient tests on the verified integration commit and proceed directly to verification when no edits are needed. Add missing parent tests through the realization phase.
 
 For formal issue work, read the entire [reporting contract](../report-acceptance-results/references/contract.md) before starting, including recovery and cross-issue handling. Retain the original assignment, criteria, decisions, scope, permissions, evidence and return point throughout this session. Keep new requirements for the next round.
@@ -86,13 +88,3 @@ Map the accepted scenarios and preserved interactions to results for the deliver
 For formal work follow the [reporting contract](../report-acceptance-results/references/contract.md), including terminal failures and blocks. Return verified SHA, judgment, confirmed comment ID and link, gaps and owners. Hold delivery without evidence and readback. Report each changed target before reassessment.
 
 Use the [conversation format](../report-acceptance-results/references/contract.md#present-the-result). Standalone work stays in its original channel even with an issue link. Respect delivery and closure authority.
-
-## Phase — Arrange parent review
-
-### Required Skills
-
-- `committee-review` only for the enabled parent checkpoint before human acceptance. As parent Worker assign a fresh independent chair to organize three isolated seats under [parent review](references/parent.md#review-the-integrated-result).
-
-### Required Outcome
-
-Hand back the technical report for submission first. Resume the parent assignment for review of the confirmed integration commit. Set the Review Focus to parent criteria, shared contracts, cross-child behavior, test evidence and unsettled notices. Return execution status, verdict, individual votes, dissent, evidence, limits and next owners. Disclose unavailable capability or incomplete coverage and retain blockers. A new integration SHA requires verification and reporting again, renewed review of previously reviewed work and renewal of version-specific human acceptance. Keep human acceptance and merge separate.

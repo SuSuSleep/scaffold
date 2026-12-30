@@ -172,7 +172,7 @@ Workflow role and invocation policy are separate concerns: normal automatic sele
 
 ### Git-backed candidate knowledge and independent reconciliation
 
-Neither self-verification nor [Committee Review](committee-review.md) supplies independent knowledge acceptance. Only the reconciliation coordinator applies the clean-review result. `update-knowledge` and `review-change` stay internal to those specific assignments.
+Self-verification cannot supply independent knowledge acceptance. Only the reconciliation coordinator applies the clean-review result. `update-knowledge` and `review-change` stay internal to those specific assignments.
 
 The agent following `initialize-project` or `migrate-project` hands sufficiently defined, authorized knowledge proposals to `reconcile-project-change`, including any durable [migration crosswalk](knowledge-architecture.md#explicit-model-migration-crosswalks). First establish a Git baseline representing accepted knowledge. If unavailable, retain the proposal and identify the missing evidence without assuming an empty baseline or creating an initial commit automatically. Continue independent setup.
 

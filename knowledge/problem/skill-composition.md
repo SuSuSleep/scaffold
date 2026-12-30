@@ -130,7 +130,7 @@ When:
 
 Then:
 
-- the host identifies the missing prerequisite and leaves its dependent work pending. No prior approval, committee result or local substitute accepts a new candidate or authorizes implementation.
+- the host identifies the missing prerequisite and leaves its dependent work pending. Neither prior approval nor a local substitute accepts a new candidate or authorizes implementation.
 
 <a id="an-active-cycle-stops-locally"></a>
 

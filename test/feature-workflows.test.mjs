@@ -9,7 +9,7 @@ import { diffProject, initProject, inspectProject } from '../src/project.js';
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
 const { version } = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
 const publicEntries = ['prepare-feature-development', 'propagate-issue-change'];
-const methods = ['committee-review', 'decompose-issue', 'analyze-issue-impact', 'report-acceptance-results'];
+const methods = ['decompose-issue', 'analyze-issue-impact', 'report-acceptance-results'];
 const hosts = ['.agents', '.claude'];
 const pilot = path.join(packageRoot, 'test/fixtures/composition');
 const templates = [
@@ -78,7 +78,6 @@ test('init installs both workflows, private methods, notification rule and edita
     ...[...publicEntries, ...methods].map((name) => 'skills/' + name + '/SKILL.md'),
     ...templates.map((name) => 'templates/' + name + '.md'),
     'rules/collaboration/cross-issue-change-propagation.md',
-    'skills/committee-review/references/codex.md',
   ]) {
     assert.equal(read(directory, file), read(packageRoot, file));
   }
@@ -202,7 +201,7 @@ function checkNotificationGate(root) {
 function checkWorkerRoles(root) {
   for (const [caller, expected] of [
     ['implement-change', ['implement-with-tdd', 'verify-change']],
-    ['develop-feature', ['prepare-feature-development', 'implement-change', 'verify-change', 'report-acceptance-results', 'committee-review']],
+    ['develop-feature', ['prepare-feature-development', 'implement-change', 'verify-change', 'report-acceptance-results']],
     ['fix-bug', ['implement-change', 'verify-change', 'report-acceptance-results']],
     ['orchestrate-issues', ['fetch-issues', 'prepare-feature-development', 'develop-feature', 'fix-bug', 'propagate-issue-change']],
   ]) {
@@ -222,7 +221,7 @@ function checkWorkerRoles(root) {
       for (const name of expected) {
         assert.ok(available.includes(name), name + ' must be available on resumption');
       }
-      for (const name of ['implement-change', 'verify-change', 'report-acceptance-results', 'committee-review']) {
+      for (const name of ['implement-change', 'verify-change', 'report-acceptance-results']) {
         assert.ok(!calls.includes(name), 'Coordinator must not directly invoke ' + name);
       }
     } else if (caller === 'implement-change') {
@@ -230,9 +229,26 @@ function checkWorkerRoles(root) {
     } else {
       const reporting = required.split('\n').find(line => line.startsWith('- `report-acceptance-results`'));
       assert.match(reporting, /same Worker session/, caller + ' must keep reporting with the verifying Worker');
-      assert.equal(calls.includes('committee-review'), caller === 'develop-feature');
     }
   }
+}
+
+function checkProposalAcceptance(root) {
+  assert.equal(fs.existsSync(path.join(root, '.scaffold/skills/committee-review')), false);
+  for (const file of [
+    'agent-guide.md', 'rules/collaboration/cross-issue-change-propagation.md',
+    'skills/define-issue/SKILL.md', 'skills/create-issue/SKILL.md', 'skills/develop-feature/SKILL.md',
+    'skills/prepare-feature-development/SKILL.md', 'skills/orchestrate-issues/SKILL.md',
+    'skills/develop-feature/references/parent.md', 'skills/orchestrate-issues/references/dispatch.md',
+    'skills/orchestrate-issues/references/recovery.md', 'templates/issue-comment/work-handoff.md',
+  ]) {
+    assert.doesNotMatch(read(root, file), /committee|seat results|independent chair|required votes/i, file);
+  }
+  const plan = read(root, 'skills/define-issue/SKILL.md').split('## Phase — Plan and confirm the work')[1];
+  assert.match(plan, /self-check.*acceptance criteria.*human confirmation/i);
+  const feature = read(root, 'skills/develop-feature/SKILL.md');
+  assert.match(feature, /confirmed proposal.*acceptance criteria/i);
+  assert.match(feature, /hypothetical.*preferences.*cannot add criteria or block delivery/i);
 }
 
 function checkParentScope(root) {
@@ -241,7 +257,8 @@ function checkParentScope(root) {
   assert.ok(feature.includes('](references/parent.md)'));
   const instructions = read(root, parent);
   assert.equal(instructions, read(packageRoot, parent));
-  assert.match(instructions, /committee-review/);
+  assert.match(instructions, /parent criterion.*evidence/i);
+  assert.match(instructions, /human acceptance/i);
   assert.match(instructions, /writable/);
 
   const coordinator = read(root, 'skills/orchestrate-issues/SKILL.md');
@@ -291,6 +308,7 @@ function checkReporting(root) {
 
 for (const [scope, check] of [
   ['worker role declarations', checkWorkerRoles],
+  ['proposal acceptance without a committee', checkProposalAcceptance],
   ['parent feature scope and submission order', checkParentScope],
   ['shared reporting contract', checkReporting],
   ['development result formats', checkResultFormats],

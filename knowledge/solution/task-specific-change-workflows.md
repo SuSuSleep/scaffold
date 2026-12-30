@@ -119,7 +119,7 @@ A task brief records the accepted source locators and Git baseline, task-specifi
 
 Before choosing a lifecycle handoff, the host checks whether accepted behavior and design already unambiguously cover the complete implementation scope. A bounded restoration retains diagnostic evidence of the deviation and repair scope. An already accepted feature retains its scenario, collaboration and design evidence, showing that material realization choices are covered rather than merely citing a goal or requirement. Both paths retain accepted source locators, Git baseline, applicability review and verification boundaries. Existing code/tests are evidence, not the acceptance source. Applicability review reuses existing acceptance; it does not accept new intent or require a nominal document.
 
-New features ordinarily introduce a semantic delta. When new or disputed behavior, a material design choice/change, or important new durable reasoning remains, resolve material choices with the human and submit the defined delta for authorized independent reconciliation before dependent implementation. Each reconciliation round requires a fresh writer and a distinct fresh read-only reviewer. Neither the preparing agent, prior review nor Committee Review replaces this process. When the accepted basis fully covers the work and no such delta remains, hand off the checked baseline directly for implementation without a nominal reconciliation pass.
+New features ordinarily introduce a semantic delta. When new or disputed behavior, a material design choice/change, or important new durable reasoning remains, resolve material choices with the human and submit the defined delta for authorized independent reconciliation before dependent implementation. Each reconciliation round requires a fresh writer and a distinct fresh read-only reviewer. The preparing agent cannot accept the change. When the accepted basis fully covers the work and no such delta remains, hand off the checked baseline directly for implementation without a nominal reconciliation pass.
 
 `develop-feature` directly requires `prepare-feature-development`. After preparation or diagnosis, both `develop-feature` and `fix-bug` directly require `implement-change` for authorized scope with an accepted, accessible basis and satisfied prerequisites. The original Worker follows it in the same session and workspace without starting another implementation agent or host task. It returns to the outer Workflow and uses its declared `verify-change` method to assess task completion. For formal issue work the Worker reports under the outer Workflow’s declaration. Independent [implementation entry](change-lifecycle-and-methods.md#accepted-intent-can-support-bounded-restoration) remains public.
 
@@ -128,6 +128,8 @@ New features ordinarily introduce a semantic delta. When new or disputed behavio
 ### Task completion requires specific evidence and original authority
 
 Before implementation the Worker checks planned cases against each accepted condition, including missing interactions, material failures and regressions. It resolves unclear expectations through the original decision process. Apply local test-first, lint and verification policy. For applicable TDD retain the [unit and integration evidence](change-lifecycle-and-methods.md#default-test-first-implementation) for each increment. Missing prerequisites hold dependent implementation.
+
+For standalone, child and parent features, the Worker compares observations on the actual revision with each criterion in the confirmed proposal. Trace any gap to the affected criterion, observed regression or required check. Keep unsupported concerns, design preferences and optional extensions outside that judgment so they cannot expand the scope or delay delivery. The Worker returns the result directly without a separate assessment.
 
 Complete foreseeable mechanical knowledge updates before final self-checks and commit. After self-checks pass, the Worker commits within authority, checks the actual contents against the workspace including hook and generated changes, then verifies the commit. Require passing unit and integration results and applicable lint, regression and task checks. Reuse evidence from that verification when checking the original defect trigger or supported causal condition and controls, or each feature criterion and preserved interaction. Fix correctable failures in the same session, self-check, commit and verify again. Report FAIL for repeated failure without progress and BLOCKED for unavailable prerequisites. If no commit exists, report the actual state, basis, differences and unverified scope. Only a verified commit can receive PASS.
 
@@ -141,11 +143,7 @@ Standalone technical work, including direct `implement-change`, uses the supplie
 
 Use `develop-feature` for standalone, child and parent features so the same Worker can close gaps in its own scope and verify the resulting commit. A [scheduled parent](issue-orchestration.md#parent-acceptance-uses-integrated-evidence) starts in an isolated writable workspace from the confirmed integration commit M. Recheck preparation and contributions. Map each parent criterion to shared contracts, real cross-child interactions, responsible work, observations and remaining gaps. Cite child reports in place. Return child defects to their owners and disputed shared choices to the established decision process. Escalate cross-issue effects immediately through the Coordinator.
 
-Run adequate existing tests directly on M without an empty commit. For missing parent tests or other authorized changes within the accepted scope, follow the same implementation path and verify the actual resulting SHA including the child contributions. Use that SHA as the new M for reporting, review and [delivery](issue-orchestration.md#verification-and-publication-remain-evidence-driven). The same Worker confirms its technical account on the parent, including failures, affected conditions, limitations and next owners.
-
-For the enabled parent checkpoint, `develop-feature` directly declares [`committee-review`](committee-review.md). With verified capability, a complete summary and confirmed report, the Worker hands the original scope, M, criteria, contracts, interactions, observed coverage, pending notifications and decisions to a fresh independent chair before human acceptance. The chair organizes three isolated reviewers, tallies without voting and returns execution status, verdict, individual views, evidence and limits. The Worker handles authorized corrections and returns the result for coordination and linked reporting.
-
-Recover the original review sessions first. Retain votes during retry and wait for all three seats without starting new coding work or recipient scans. Partial or unavailable review preserves known blockers without claiming full coverage. Count each submitted correction version once and continue while progress permits. Repeated ineffective corrections or incompatible designs require human direction with evidence, alternatives and consequences. Recheck M before review. For any replacement, even documentation alone, repeat verification and parent reporting with readback. After prior submission to the committee, return the new M and differences to all three seats while retaining votes on their original version. Review confers no human acceptance or merge authority.
+Run adequate existing tests directly on M without an empty commit. For missing parent tests or other authorized changes within the accepted scope, follow the same implementation path and verify the actual resulting SHA including the child contributions. Use that SHA as the new M for reporting and [delivery](issue-orchestration.md#verification-and-publication-remain-evidence-driven). The same Worker confirms its technical account on the parent, including failures, affected conditions, limitations and next owners. Return the condition map, tested M, confirmed report, pending notifications and decisions to the Coordinator. A replacement M requires fresh verification and parent readback even for documentation alone.
 
 <a id="direct-reporting-on-the-originating-issue"></a>
 
@@ -346,7 +344,7 @@ Scope:
 
 Expected evidence:
 
-- A proposal review does not satisfy acceptance. Each round uses distinct fresh writer and reviewer roles. Missing review blocks dependent work. Accepted scope still requires access and implementation authority.
+- Design confirmation alone cannot accept changed knowledge. Each round uses distinct fresh writer and reviewer roles. Missing review blocks dependent work. Accepted scope still requires access and implementation authority.
 
 <a id="development-checks-the-returned-revision"></a>
 
@@ -364,6 +362,22 @@ Expected evidence:
 
 - The Worker returns to the original task. The agent compares each accepted scenario with observed results, retains missing checks and reopens the earliest affected decision after a changed interaction. Independent `implement-change` entry remains available with its own gates.
 - Parent worktree, test and Git evidence show existing checks exercised across children on M without an empty commit. A missing parent case produces a test on a new verified and reported SHA retaining the child changes. A child defect returns to its owner. A shared conflict holds the dependent decision.
+
+<a id="distinguish-a-failed-criterion-from-an-optional-extension"></a>
+
+### Distinguish a failed criterion from an optional extension
+
+Verifies:
+
+- [Feature acceptance stays within the confirmed proposal](../problem/task-specific-change-workflows.md#feature-acceptance-stays-within-the-confirmed-proposal)
+
+Scope:
+
+- The feature Worker's judgment against the confirmed CSV proposal, selected rows and export results for two commits.
+
+Expected evidence:
+
+- The Worker traces the first pass to the tested commit and complete row set without adding a format requirement or another review step. The second result identifies the missing row and failed criterion. A correction requires verification on the corrected commit.
 
 <a id="trace-implementation-through-the-tested-commit"></a>
 

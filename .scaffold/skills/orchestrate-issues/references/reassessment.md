@@ -6,11 +6,11 @@ Finish current verification and issue readback, then [submit for review and conf
 
 - Account for each source and precise supersession. If N2 changes only N1's length constraint, retain N1's type constraint alongside N2 and any independent N3. Compare actual assumptions even at an unchanged Git revision.
 - Preserve verified prior responses. A fully settled item needs no Worker. Check pending report or marker effects before considering further work. Retain unread ranges, disputed decisions and pending sends explicitly. Seek actual human decisions without repeatedly dispatching blocked work.
-- Assign the full actionable set once to one new Worker with a fresh Context. Keep later arrivals for that Worker's completion. Technical retries, ongoing review and original task recovery never trigger this scan or a second editor.
+- Assign the full actionable set once to one new Worker with a fresh Context. Keep later arrivals for that Worker's completion. Technical retries, interrupted submission and original task recovery never trigger this scan or a second editor.
 
 ## Reuse and repair
 
-Check ownership and inspect the existing worktree, branch, original verification revision, PR/MR identity and endpoints before reuse. Compare actual changes against the advanced integration branch. Preserve valid decisions, code and historical evidence for their original scope. Combine an advanced delivery commit and new effective requirements in one follow-up Worker. Never ask the previous Worker for a concurrent recheck. Resume at the earliest affected phase. Use the applicable delegated entry declared in the Workflow. Feature development rechecks preparation, accepted and available sources, test and review coverage. Defects retain their repair path.
+Check ownership and inspect the existing worktree, branch, original verification revision, PR/MR identity and endpoints before reuse. Compare actual changes against the advanced integration branch. Preserve valid decisions, code and historical evidence for their original scope. Combine an advanced delivery commit and new effective requirements in one follow-up Worker. Never ask the previous Worker for a concurrent recheck. Resume at the earliest affected phase. Use the applicable delegated entry declared in the Workflow. Feature development rechecks preparation, accepted and available sources, tests and criterion coverage. Defects retain their repair path.
 
 Explain a finding of no impact on unchanged work. Every changed target, even a documentation edit, requires fresh verification and reporting. Return shared design or responsibility conflicts to the parent for human direction, retaining existing delivery. Escalate new cross-issue differences immediately through the Coordinator.
 

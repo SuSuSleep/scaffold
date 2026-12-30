@@ -22,6 +22,8 @@ You may use `collect-context` to locate project evidence, `analyze-change-impact
 
 Check prior findings against the [Feature standard](../define-issue/references/feature.md), source versions and current human decisions. Distinguish a requested capability from a defect. Return mismatched work with routing evidence. Preserve settled decisions, scope exclusions and unanswered questions. Check the actor, scenario, current interactions, selected approach and trade-offs, affected owners, side effects, failure handling, compatibility, transition and observable acceptance. Return material alternatives to the human before depending on a design.
 
+Keep the confirmed acceptance criteria intact. Reopen a settled choice only when new evidence or a changed decision affects it. A hypothetical future use case or a preference for another implementation cannot hold preparation.
+
 Use the subject and source map and the shared/local, read/change boundaries from definition when available. Fill gaps progressively. At L3 inspect applicable design, contracts, evidence and responsibilities. At L4 determine actual knowledge changes, accepted coverage and verification obligations. These are depths of inquiry, not forms or approval states.
 
 | Scope | Examine | Return |
@@ -42,7 +44,7 @@ A child cannot silently redefine the shared contract. Raise a newly discovered c
 
 ### Method and required outcome
 
-1. For each slice identify accepted behavior **and** design, applicable source locators, Git baseline, scope and actual impact. Reuse sufficient accepted coverage without nominal edits. A report, goal, owner preference, earlier review of a different candidate or committee opinion cannot establish knowledge acceptance.
+1. For each slice identify accepted behavior **and** design, applicable source locators, Git baseline, scope and actual impact. Reuse sufficient accepted coverage without nominal edits. A report, goal, owner preference or earlier review of a different candidate cannot establish knowledge acceptance.
 2. For a material delta hand over the scenarios, non-goals, classification and relationships, proposed changes and rationale, evidence, test boundaries, compatibility choices and pending decisions. Record the independent outcome. If authorization or acceptance is missing, state the gap and withhold affected implementation. Revisit invalidated prerequisites after return.
 3. Distinguish accepted content from an obtainable revision. Check the exact commit and relevant files in the intended worktree or feature integration branch. For example, use `git rev-parse --verify HEAD`, verify the accepted commit is reachable with `git merge-base --is-ancestor` and inspect intervening changes to affected paths. Reachability alone cannot establish applicability. Identify local-only changes and pending integration. Do not assume a different worker can retrieve uncommitted work, or that an open prerequisite Issue blocks an already available contract.
 4. Return each ready scope with its accepted sources and revision, actual available base, dependencies, preserved behavior, acceptance checks and remaining authority requirements. List blocked scopes with reason, owner and earliest point to revisit. If an accepted interface is only in the parent worktree, mark the dependent work as waiting for integration. Keep independent slices ready.

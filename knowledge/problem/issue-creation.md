@@ -40,7 +40,9 @@ Avoid unintended duplicates. Distinguish an existing match, a verified new issue
 
 ### Give maintainers control over feature decomposition
 
-Explain when one issue suffices and when independently acceptable outcomes warrant separate work. Confirm boundaries and material design with the maintainer. Distinguish preparation evidence from implementation deliveries in the plan. Show the proposed responsibilities, dependencies, possible parallel work, knowledge scope and coverage of every parent acceptance condition. Preserve consequential questions for human decision and update affected parts when the plan changes. Analysis and review cannot confirm the plan on the maintainer's behalf or authorize filing, assignment or knowledge changes.
+Explain when one issue suffices and when independently acceptable outcomes warrant separate work. Confirm boundaries and material design with the maintainer. Distinguish preparation evidence from implementation deliveries in the plan. Show the proposed responsibilities, dependencies, possible parallel work, knowledge scope and coverage of every parent acceptance condition.
+
+Check the complete plan against the agreed outcomes before seeking the maintainer's confirmation. Correct omissions and recheck affected work. Keep speculative concerns and optional additions outside the acceptance conditions. Only the maintainer can confirm the plan. Confirmation alone grants no authority to file, assign or change knowledge.
 
 <a id="keep-issue-membership-distinct-from-dependencies-and-references"></a>
 
@@ -159,9 +161,9 @@ Then:
 - The first proposal explains why one issue suffices. The second identifies the cycle and overlap, offers consolidation, a contract decision or a different split, and keeps undecided choices open.
 - The revised work shows goals, exclusions, knowledge sources, prerequisites and acceptance for each outcome. For a pure investigation, it identifies the owner, question, evidence needed and dependent work. Every parent condition traces to contributing work or integrated acceptance. Existing children proposed for restructuring retain their identity and history.
 
-<a id="confirmation-and-review-remain-distinct"></a>
+<a id="the-maintainer-receives-a-plan-checked-against-agreed-outcomes"></a>
 
-### Confirmation and review remain distinct
+### The maintainer receives a plan checked against agreed outcomes
 
 For:
 
@@ -169,15 +171,16 @@ For:
 
 Given:
 
-- discussion progresses to a complete plan under an enabled [Committee Review](committee-review.md) and review identifies an uncovered migration.
+- a proposed split omits a required migration and the agent suggests support for an additional platform outside the agreed scope.
 
 When:
 
-- the plan is corrected and presented for confirmation.
+- the agent checks the complete proposal before requesting confirmation.
 
 Then:
 
-- Discussion has no review per turn or per child. The corrected scope, downstream effects and coverage are rechecked. Unverified findings stay visible. Review and the maintainer’s decision are distinguishable, with no filing, dispatch or knowledge edits.
+- The revised plan covers the migration, its owner and affected dependencies. The optional platform neither changes the plan nor delays presentation.
+- The maintainer receives the plan and any outstanding decisions. Confirmation remains pending until the maintainer responds. No filing, dispatch or knowledge edits follow from the check.
 
 <a id="a-shared-outcome-survives-drafting"></a>
 

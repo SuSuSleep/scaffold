@@ -59,7 +59,7 @@ After identifying observable acceptance conditions, the agent carries the [knowl
 
 Confirm scope and material design with the human before settling the split. Establish feasibility, ownership, contracts and dependencies only as far as needed for that choice. Locate subjects and sources under the active Model (L1), then distinguish shared and local scope, reads and expected edits, existing, proposed and unresolved meaning (L2). Describe shared knowledge once. Map each parent observation to all responsible items or to integrated acceptance. Distinguish prerequisites such as an available contract from completion of its provider. Resolve overlap and cycles in the proposal with the maintainer. Revisit affected boundaries and coverage after changes. Report the impact of splitting or merging existing children without restructuring them. [Feature preparation](task-specific-change-workflows.md#reusable-feature-preparation) owns deeper design.
 
-Use self-checks during discussion. The provisional [Committee Review](committee-review.md) point requires explicit activation in `define-issue` and a verified review capability. Apply `committee-review` only to a complete proposal before human confirmation. Focus on omissions, responsibility overlap, granularity, cycles, knowledge scope and parent coverage. Recheck corrections and affected dependents under the review contract, expanding to full review when scope is unclear. Keep review results, limits and human decisions separate. Preserve unresolved conflicts for the maintainer.
+Before requesting confirmation, the agent following `define-issue` checks the complete plan against the agreed outcomes. Check granularity, overlapping responsibilities, dependency cycles, knowledge scope and coverage of every parent condition. Correct omissions and recheck affected dependencies. Present the plan and unresolved choices directly to the maintainer without adding speculative requirements or another review step.
 
 <a id="separate-report-quality-from-permission-to-file"></a>
 
@@ -67,7 +67,7 @@ Use self-checks during discussion. The provisional [Committee Review](committee-
 
 The agent applies `assess-issue`. Both providers use the same project-local prompts under `.scaffold/templates/`. For direct reports, `issue/bug-report.md` and `issue/feature-request.md` replace `issue/bug.md` and `issue/feature.md`. Adoption guidance maps prior names and references and preserves custom content through deliberate migration. A useful report may document an unanswered implementation question. Assessment readiness neither authorizes filing nor determines whether a problem is worth reporting.
 
-For a plan, `issue/feature-tracking.md` and `issue/feature-work-item.md` keep each body current. Work Items lists children, Parent points back, Dependencies states exact prerequisites, and References collects relevant supplementary links without reading tiers. Append topic-specific details as comments using `issue-comment/work-handoff.md` (also for reassessment results) or `issue-comment/change-notification.md`. Identify the prior source and precise superseded portion. Link shareable review evidence with its source and version only where relevant. Preserve applicable evidence after checking equivalence. Return substantive changes to responsibilities, prerequisites or acceptance to definition.
+For a plan, `issue/feature-tracking.md` and `issue/feature-work-item.md` keep each body current. Work Items lists children, Parent points back, Dependencies states exact prerequisites, and References collects relevant supplementary links without reading tiers. Append topic-specific details as comments using `issue-comment/work-handoff.md` (also for reassessment results) or `issue-comment/change-notification.md`. Identify the prior source and precise superseded portion. Link shareable plan evidence with its source and version only where relevant. Preserve applicable evidence after checking equivalence. Return substantive changes to responsibilities, prerequisites or acceptance to definition.
 
 The agent removes empty sections, sensitive details and template examples, checks the intended destination and visibility, and reuses explicit authorization within its scope. If a material filing prerequisite remains unresolved, the agent returns the draft and the missing prerequisite.
 
@@ -176,21 +176,21 @@ Expected evidence:
 
 - The proposal explains granularity, traces shared and local scope and many-to-many coverage, and shows revised prerequisites without inventing local designs or changing existing issues. A compatibility investigation identifies its owner and the implementation that needs its conclusion.
 
-<a id="plan-review-before-confirmation"></a>
+<a id="check-plan-coverage-before-confirmation"></a>
 
-### Plan review before confirmation
+### Check plan coverage before confirmation
 
 Verifies:
 
-- [Confirmation and review remain distinct](../problem/issue-creation.md#confirmation-and-review-remain-distinct)
+- [The maintainer receives a plan checked against agreed outcomes](../problem/issue-creation.md#the-maintainer-receives-a-plan-checked-against-agreed-outcomes)
 
 Scope:
 
-- A complete decomposition at the enabled review point, including a correction with uncertain reach.
+- Agent use of `define-issue` with a missed migration and an optional platform suggestion.
 
 Expected evidence:
 
-- The review covers scope, dependencies, knowledge ownership and acceptance. An unbounded change receives full re-review. Incomplete review remains qualified and independent of human confirmation and authority.
+- The agent identifies the uncovered parent condition, adds migration ownership and rechecks affected prerequisites. It presents the corrected plan directly without requiring platform support or an extra assessment. The plan remains pending until the maintainer confirms it.
 
 <a id="definition-to-draft-handoff"></a>
 

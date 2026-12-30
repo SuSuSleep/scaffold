@@ -250,12 +250,12 @@ Verifies:
 
 Scope:
 
-- Semantic inspection of the combined candidate after both composition scenarios, the [committee scenarios](committee-review.md#two-caller-scenarios) and the [integrated issue delivery](issue-orchestration.md) candidate are available.
+- Semantic inspection of the combined candidate covering both composition scenarios, [plan coverage](issue-creation.md#check-plan-coverage-before-confirmation) and [integrated issue delivery](issue-orchestration.md).
 
 Expected evidence:
 
 - A versioned inventory covers all Workflow, Supporting and nested Skills, including additions, moves and later changes through the final revision. Each entry records why it stays, changes or remains unresolved, with affected callers, Guide, README and applicable Rule declarations checked together. Missing inputs or unchecked changes remain gaps.
-- Preparation, decomposition, impact analysis, propagation, committee review and orchestration preserve required methods and independence. Package and link checks alone cannot establish runtime behavior.
+- Preparation, decomposition, impact analysis, propagation and orchestration preserve required methods and independence. Package and link checks alone cannot establish runtime behavior.
 
 <a id="brownfield-reconstruction-preserves-confidence"></a>
 

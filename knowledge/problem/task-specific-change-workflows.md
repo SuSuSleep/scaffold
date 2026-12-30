@@ -48,7 +48,9 @@ Related-to: [Accepted-change lifecycle](change-lifecycle-and-reconciliation.md#a
 
 Preserve the task's evidence, decisions, accepted basis, scope, pending questions, and completion conditions across lifecycle handoffs. Preparation alone must not be reported as a completed repair or implemented feature.
 
-Repair completion must demonstrate the original failure or supported causal condition is addressed and relevant existing behavior remains valid. Feature completion must demonstrate the new acceptance scenarios and affected existing-function interactions. For a [parent feature](issue-orchestration.md#show-parent-acceptance-against-the-integrated-revision), cover the integrated behavior and close gaps in cross-child tests within the accepted scope. Compare planned checks with the accepted conditions before implementation and close gaps in required interactions, failure handling and regressions. Follow applicable testing and lint policy. A successful result requires self-checks followed by verification of the actual commit. Any change to the contents or delivery commit, even documentation alone, requires fresh verification and a new result. Report unavailable coverage or unresolved outcomes. A discovery invalidating the diagnosis, acceptance, or design returns work to the affected decision stage. Publication or tracker changes remain limited to the caller's actual authorization.
+Repair completion must demonstrate the original failure or supported causal condition is addressed and relevant existing behavior remains valid. Judge a feature against the acceptance criteria of the confirmed proposal. Hypothetical constraints, preferences and unrequested extensions cannot add criteria or delay delivery. Demonstrate each agreed outcome and check affected existing interactions for regressions. For a [parent feature](issue-orchestration.md#show-parent-acceptance-against-the-integrated-revision), cover the integrated behavior and close gaps in cross-child tests within the accepted scope.
+
+Compare planned checks with the accepted conditions before implementation and close gaps in required interactions, failure handling and regressions. Follow applicable testing and lint policy. A successful result requires self-checks followed by verification of the actual commit. Any change to the contents or delivery commit, even documentation alone, requires fresh verification and a new result. Report unavailable coverage or unresolved outcomes. A discovery invalidating the diagnosis, acceptance, or design returns work to the affected decision stage. Publication or tracker changes remain limited to the caller's actual authorization.
 
 <a id="return-results-within-the-original-assignment"></a>
 
@@ -318,7 +320,7 @@ For:
 
 Given:
 
-- a newly confirmed design with a favorable proposal review but no accepted change to Project Knowledge.
+- a design confirmed by the maintainer with no accepted change to Project Knowledge.
 
 When:
 
@@ -348,3 +350,24 @@ Then:
 
 - Each required behavior and affected interaction is checked against the delivered revision. A missing interaction check remains outstanding even when implementation succeeded. An invalidated decision reopens the affected work.
 - For a parent feature, adequate existing tests can demonstrate integrated behavior without a new commit. Added parent tests appear in the verified and reported revision alongside the required child contributions.
+
+<a id="feature-acceptance-stays-within-the-confirmed-proposal"></a>
+
+### Feature acceptance stays within the confirmed proposal
+
+For:
+
+- [Complete and verify the specific task](#complete-and-verify-the-specific-task)
+
+Given:
+
+- the confirmed proposal requires a CSV export of every selected row. Support for XLSX falls outside the proposal.
+
+When:
+
+- the agent checks one revision that exports every selected row and passes the required checks, and another that omits the last selected row.
+
+Then:
+
+- The first revision can proceed to authorized delivery without adding another format or waiting for an extra assessment.
+- The second fails the agreed criterion. The result identifies the missing row and affected revision, and delivery remains pending.

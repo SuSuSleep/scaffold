@@ -74,12 +74,12 @@ Use the project-local templates below. Preserve the same meaning in any required
 
 - [Feature tracking](../../templates/issue/feature-tracking.md) — One parent. List only direct children under Work Items. Label preparation evidence and implementation deliveries as confirmed in the plan. Preserve shared decisions, unresolved choices, knowledge, dependencies, parallel options and every acceptance condition with all contributors and integrated checks.
 - [Feature work item](../../templates/issue/feature-work-item.md) — One per item. Include Parent, goal, scope, exclusions, decisions, open questions, knowledge sources and expected changes. Give the exact prerequisites under Dependencies and each observable contribution to joint acceptance. For pure investigation keep the question, owner, expected evidence, limits and dependents.
-- [Work handoff](../../templates/issue-comment/work-handoff.md) — Put detailed analysis and evidence with the relevant work. Preserve shared responsibilities and open design. Reuse for reassessment results linking each notification to its disposition. For shareable review evidence include source, revision, scope, focus, seat results and limits distinct from human decisions.
+- [Work handoff](../../templates/issue-comment/work-handoff.md) — Put detailed analysis and evidence with the relevant work. Preserve shared responsibilities and open design. Reuse for reassessment results linking each notification to its disposition.
 - [Change Notification](../../templates/issue-comment/change-notification.md) — Use for a supplied change and recipient. For all updates append a new comment identifying the previous source and exactly what is superseded. Preserve prior comments.
 
 Keep supplementary links together under References only where relevant. No reading tiers. A reference creates neither membership nor a prerequisite. One target can independently serve several roles. Use verified full URLs across projects and hosts. Keep uncreated targets as plain work or topic codes, including in examples. Avoid issue-number syntax that could link unrelated work.
 
-Compare every item, prerequisite, decision, knowledge boundary and acceptance contribution with the supplied plan. Reuse applicable analysis and review evidence after checking equivalence. Return changed meaning and invalidated conclusions to definition. Never silently reassign responsibility or treat a formatting change as new approval.
+Compare every item, prerequisite, decision, knowledge boundary and acceptance contribution with the supplied plan. Reuse applicable analysis and plan evidence after checking equivalence. Return changed meaning and invalidated conclusions to definition. Never silently reassign responsibility or treat a formatting change as new approval.
 
 #### Number new child titles
 
