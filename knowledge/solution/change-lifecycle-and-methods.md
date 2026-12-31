@@ -131,9 +131,13 @@ Relationships:
 - [Accepted-change lifecycle management](#accepted-change-lifecycle-management) satisfies:
   - [Accepted-change lifecycle](../problem/change-lifecycle-and-reconciliation.md#accepted-change-lifecycle)
   - [Independent proposals for ambiguous changes](../problem/change-lifecycle-and-reconciliation.md#independent-proposals-for-ambiguous-changes)
+  - [Settle shared design before assigning work](../problem/change-lifecycle-and-reconciliation.md#settle-shared-design-before-assigning-work)
 - [Method-flexible work guidance](#method-flexible-work-guidance) satisfies:
   - [Accepted-change lifecycle](../problem/change-lifecycle-and-reconciliation.md#accepted-change-lifecycle)
   - [TDD by default with local policy ownership](../problem/change-lifecycle-and-reconciliation.md#tdd-by-default-with-local-policy-ownership)
+  - [Settle shared design before assigning work](../problem/change-lifecycle-and-reconciliation.md#settle-shared-design-before-assigning-work)
+  - [Demonstrate compliance with module boundaries](../problem/change-lifecycle-and-reconciliation.md#demonstrate-compliance-with-module-boundaries)
+  - [Account for every affected obligation](../problem/change-lifecycle-and-reconciliation.md#account-for-every-affected-obligation)
 - [Context and impact collection](#context-and-impact-collection) supports [Accepted-change lifecycle management](#accepted-change-lifecycle-management) and [Method-flexible work guidance](#method-flexible-work-guidance).
 - [Project Knowledge reconciliation](#project-knowledge-reconciliation) satisfies:
   - [Independently reconciled Project Knowledge](../problem/change-lifecycle-and-reconciliation.md#independently-reconciled-project-knowledge)
@@ -192,13 +196,27 @@ Honor explicit single-agent requests. If delegation or isolation is unavailable 
 
 Return the proposed scope, non-goals, sources and revision, current observations, design and alternatives, dependencies, material risks, acceptance scenarios, [knowledge impact](#knowledge-impact-before-candidate-edits) and pending decisions. Definition makes no knowledge, implementation, Git or tracker changes. Owner confirmation settles the proposal. For formal issue work the same main agent continues with [development preparation](task-specific-change-workflows.md#reusable-feature-preparation) within authority. Only a fresh `update-knowledge` writer within `reconcile-project-change` may change candidate knowledge before independent review.
 
+<a id="shared-contracts-and-local-design"></a>
+
+### Shared contracts and local design
+
+The main agent following `define-change` develops the selected option at module level. Concentrate on decisions where two implementations could disagree. Reuse a versioned contract when it applies, explaining any differences. For each affected boundary establish the following as applicable.
+
+- Identify the owner of behavior and data, its public entry points, allowed dependency direction, private state and prohibited access. Map each responsibility to an existing or proposed package, module or equivalent unit. Explain why an existing unit fits or consider a submodule for an independent responsibility.
+- State inputs, results, errors, call order and compatibility with older callers or stored data. Describe legal state changes, write and commit points and invariants under concurrency, retries and partial completion.
+- Trace each material failure to the handling layer, caller observation, downstream actions that must stop and recovery path.
+
+Specify a function's signature, return, error type or effect order when it changes a shared guarantee or the module description still admits incompatible implementations. This keeps the owner's decision focused on observable differences. Preserve durable responsibilities, contracts, rationale and verification expectations under the active Model and Schema. The applicable Solution Template can prompt for these details without requiring an inventory of private methods or a new record type.
+
+The Worker following `implement-change` checks the working revision and completes local module, file, execution order, test and necessary function choices in the Task Brief before production edits. A shared conflict goes to the main agent with its effects and dependent work held. Run mandatory architecture and import checks and retain results. Where automation is absent or misses dynamic dependencies, disclose the limit and inspect actual dependency paths, runtime evidence or the diff. Retain any remaining uncertainty.
+
 <a id="explicit-specialization-update-adoption-and-migration"></a>
 
 ### Explicit specialization, update adoption, and migration
 
 A substantially different work category receives an explicit additional workflow Skill rather than implicit inheritance or conditional complexity. An update-review Skill is an owner-facing adoption conversation: it analyzes what candidate artifacts add or change, what the project retains or loses by keeping local content, and whether each material difference serves the project's actual Harness needs. It asks the owner to choose `adopt`, `adapt`, `keep`, `retire`, or `defer`; it does not automatically merge. When an adopted Scaffold change requires durable semantic adaptation, migration is a deliberate project-owned workflow Skill rather than an automatic semantic rewrite.
 
-The [defect and feature task workflows](task-specific-change-workflows.md#task-specific-change-execution) reuse applicable diagnosis, design and preparation evidence. Each directly declares `implement-change` for authorized implementation. The original Worker executes it in the same session. Definition supplies observable acceptance conditions. Once the basis is accepted, `implement-change` owns concrete test design, execution and technical verification, including `implement-with-tdd` when required and `verify-change`. The Worker resumes the specialized Workflow with the brief and results to assess task acceptance and report within scope.
+The [defect and feature task workflows](task-specific-change-workflows.md#task-specific-change-execution) reuse applicable diagnosis, design and preparation evidence. Each directly declares `implement-change` for authorized implementation. The original Worker executes it in the same session. Definition supplies observable acceptance conditions. The main agent establishes [verification scenarios and ownership](task-specific-change-workflows.md#plan-scenarios-before-choosing-test-details) before plan confirmation. Once the basis is accepted and applicable prerequisites hold, the Worker follows `implement-change` for concrete test design, execution and technical verification, including `implement-with-tdd` when required and `verify-change`. The Worker resumes the specialized Workflow with the brief and results to assess task acceptance and report within scope.
 
 <a id="accepted-intent-can-support-bounded-restoration"></a>
 
@@ -206,7 +224,23 @@ The [defect and feature task workflows](task-specific-change-workflows.md#task-s
 
 As a public entry or a declared dependency, `implement-change` requires implementation authority and an applicable, available accepted basis. It may realize a newly accepted delta or implement work fully covered by an existing unambiguous accepted behavior/design baseline, including bounded restoration and a sufficiently specified previously accepted feature. Retain accepted source locators and Git baseline, task-specific evidence, applicability review, selected scope, and verification boundaries. The evidence is diagnostic for a repair and scenario/collaboration/design evidence for a feature. A goal or requirement alone is insufficient when material realization choices remain unsettled. This reuses existing acceptance; it grants no authority to redefine expected behavior from a bug label, current code, tests, or agent confidence. New or conflicting intent, a material design choice/change, or important new durable reasoning returns through independent reconciliation before dependent implementation. When the accepted basis fully covers the work and no material delta remains, do not create an empty or nominal knowledge document or reconciliation pass merely to satisfy an entry condition.
 
+For every issue implementation, including a bounded restoration, verify [formal preparation](task-specific-change-workflows.md#publish-the-accepted-knowledge-baseline) before starting. This applies to public entry, handoffs and declared reuse. A direct request that cites an issue as context uses the equivalent design and verification checks in its Task Brief without requiring tracker work or a remote preparation branch.
+
 Independent `implement-change` returns the [tested commit, technical evidence and limits](task-specific-change-workflows.md#task-completion-requires-specific-evidence-and-original-authority) through the original channel, even with an issue reference. It assigns no reporter. When composed, the task-specific workflow resumes after implementation to check the original defect condition or feature acceptance and interactions, reuse the actual unit, integration and regression evidence for the tested commit without a second technical verification pass, and return unresolved outcomes. A diagnosis or proposal is not completion. The [task handoff design](task-specific-change-workflows.md#accepted-baselines-and-new-knowledge-follow-distinct-paths) defines how the brief and pending dependencies survive these transitions.
+
+<a id="coverage-from-intent-to-observed-evidence"></a>
+
+### Coverage from intent to observed evidence
+
+The main agent starts with the commitments and impact of the change. The Worker checks that scope against the working revision before implementation and the actual diff and call paths during `verify-change`. Trace obligations using local concepts and locators. Changed files and existing tests help find effects but cannot define the full scope.
+
+Under the default Model trace each Requirement through its Acceptance Criteria and Verification Items to planned checks and actual evidence. Each normal item has one primary criterion. Include every item needed to demonstrate it. One test can contribute to several obligations when each observation is identified separately. Link design constraints, invariants and Rules directly to checks and evidence without inventing product criteria.
+
+If a separate item is missing, cite the accepted source, revision, criterion and check in the plan. The source must establish equivalent scope, required real interactions and expected evidence. Reuse that basis without a nominal edit or change to K. Missing, conflicting or materially ambiguous expectations go back to definition and independent reconciliation for affected work. Code and passing tests cannot settle them.
+
+Record unrelated historical gaps separately with the reason for exclusion. Bring them into scope when the actual change reaches them. For any adjustment retain the reason, source and affected checks. Resolve material changes through the original decision process. Never erase a failed case, weaken the criterion or substitute the interaction being tested to obtain a pass. A local check may proceed against an accepted contract before its provider is complete if the plan preserves the owner and timing of real integration.
+
+The same Worker uses `verify-change` within `implement-change` to [judge actual results](task-specific-change-workflows.md#task-completion-requires-specific-evidence-and-original-authority). Keep the plan separate from test code, run output and reports. Preserve the commit, environment, observations, original evidence and owner per check. Reuse only evidence still valid for the same target, scope and environment.
 
 <a id="small-evidence-driven-skill-set"></a>
 
@@ -276,7 +310,7 @@ Scope:
 
 Expected evidence:
 
-- a representative behavior change records intended failing tests before production changes and passing tests afterward, including affected interaction coverage; blocked test prerequisites remain explicit rather than producing a false TDD completion claim. Non-behavior changes do not require artificial failing tests.
+- A setup error in an integration run leaves test-first evidence incomplete. After recovery, tool output and edit history show both unit and integration failures caused by the missing behavior before production edits and passes after them. The integration check crosses the actual boundary. Unavailable prerequisites remain visible. Non-behavior changes require only applicable checks.
 
 <a id="local-testing-policy-customization"></a>
 
@@ -395,3 +429,99 @@ Expected evidence:
 
 - A new project without a Git baseline can complete CLI setup while confirmed context remains pending. With an established baseline a semantic migration goes through a fresh writer and distinct read-only reviewer. Only a clean review yields acceptance.
 - A scenario containing multiple independent findings and a dependent follow-up shows the writer completing resolvable candidate work and the read-only reviewer collecting all independent findings before reporting `NOT ACCEPTABLE`. The host then presents the currently answerable questions together with evidence, alternatives and effects, affected knowledge, and blocked work. Before answers arrive, dependent inferences, edits, and next-level questions remain held while unrelated work proceeds; the unresolved baseline or explicit candidate uncertainty is retained. A partial reply releases only settled dependencies, silence or elapsed time releases none, and an all-blocked scenario requests clarification without inventing more work. User clarification refreshes context and is followed by distinct fresh writer and reviewer executions. The conflict or ambiguity remains non-accepted until a clean review, which automatically accepts the candidate and shows the changed knowledge records with a concise semantic delta.
+
+<a id="compare-the-choice-with-the-resulting-design"></a>
+
+### Compare the choice with the resulting design
+
+Verifies:
+
+- [A selected option leaves private choices to the Worker](../problem/change-lifecycle-and-reconciliation.md#a-selected-option-leaves-private-choices-to-the-worker)
+
+Scope:
+
+- Main agent proposal and handoff after the owner selects one option.
+
+Expected evidence:
+
+- The handoff explains the selected option, boundaries, exclusions and rationale. It leaves private naming to the Worker. The conversation shows no extra approval or detailed design for discarded options.
+
+<a id="trace-a-retry-decision-across-definition-and-preparation"></a>
+
+### Trace a retry decision across definition and preparation
+
+Verifies:
+
+- [A caller-visible retry decision reaches the owner once](../problem/change-lifecycle-and-reconciliation.md#a-caller-visible-retry-decision-reaches-the-owner-once)
+
+Scope:
+
+- Agent analysis of caller behavior and reuse of the human decision.
+
+Expected evidence:
+
+- The proposal traces both return paths to retries and duplicate effects. A single answer settles the function contract. The plan reflects that answer and names the failure check.
+
+<a id="inspect-actual-dependency-paths"></a>
+
+### Inspect actual dependency paths
+
+Verifies:
+
+- [A forbidden dependency is visible with or without automation](../problem/change-lifecycle-and-reconciliation.md#a-forbidden-dependency-is-visible-with-or-without-automation)
+
+Scope:
+
+- Worker use of required architecture tools and direct inspection of the same boundary without automation.
+
+Expected evidence:
+
+- Tool history shows the required run and the prohibited import. With no tool, the Worker traces API access to storage in the actual change. A dynamic path missed by static checks receives a separate, documented check or remains an explicit gap.
+
+<a id="follow-both-checks-through-the-verdict"></a>
+
+### Follow both checks through the verdict
+
+Verifies:
+
+- [Every required observation counts](../problem/change-lifecycle-and-reconciliation.md#every-required-observation-counts)
+
+Scope:
+
+- Worker comparison of the plan, actual test execution and per-criterion evidence.
+
+Expected evidence:
+
+- One passing check leaves the omitted check open. Run records distinguish a skipped check, an unavailable prerequisite and an observed mismatch. Each result names the outstanding check and owner and withholds PASS until both checks have valid passing evidence.
+
+<a id="recheck-reachability-under-a-custom-model"></a>
+
+### Recheck reachability under a custom Model
+
+Verifies:
+
+- [A downstream change brings an old gap into scope](../problem/change-lifecycle-and-reconciliation.md#a-downstream-change-brings-an-old-gap-into-scope)
+
+Scope:
+
+- Comparison of the initial exclusion with changed callers and downstream effects in the diff.
+
+Expected evidence:
+
+- The Worker uses local locators to explain the original exclusion and identify the new dependency, affected checks and held work. The result retains unrelated exclusions and requires no document migration.
+
+<a id="compare-an-accepted-source-with-tests-alone"></a>
+
+### Compare an accepted source with tests alone
+
+Verifies:
+
+- [An accepted expectation can supply a missing item](../problem/change-lifecycle-and-reconciliation.md#an-accepted-expectation-can-supply-a-missing-item)
+
+Scope:
+
+- Agent assessment of scope, required interaction and expected evidence without a standalone item.
+
+Expected evidence:
+
+- The plan traces a sufficient versioned source to the criterion and checks with unchanged K. Removing that source exposes the missing interaction decision despite green tests. Only dependent work returns for definition and acceptance.

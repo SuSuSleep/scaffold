@@ -4,6 +4,8 @@
 
 Scaffold must establish an acceptance-first lifecycle for meaningful changes and ensure Project Knowledge candidates are independently reconciled before a clean review automatically accepts them as project truth.
 
+Maintainers need to judge shared decisions and verification feasibility during planning. Success means less total review time across proposal, plan, code and testing, fewer existing design gaps or missing checks first discovered after production edits, and less rework from conflicting interpretations. Compare like tasks and track time, token use, incomplete work and false passes alongside those outcomes. These measures have no fixed threshold for accepting a change.
+
 Interaction context:
 
 - The owner can request a proposal, prepare agreed work and obtain independent knowledge acceptance before implementation.
@@ -25,6 +27,8 @@ The Harness must support a lifecycle in which a meaningful change is defined and
 
 Already accepted behavior and design may supply the basis for implementation of a sufficiently specified feature or a bounded restoration of implementation conformance. Review must establish that this accepted baseline covers the selected behavior, design and scope and that no material new meaning is introduced; it must not infer new acceptance from code or tests. A goal or requirement alone is insufficient when material design decisions remain unsettled. A new requirement or knowledge document is not required solely to restate unchanged accepted intent. Any conflicting expectation or material durable change follows independent knowledge reconciliation before dependent implementation.
 
+When an issue defines the assignment, implementation requires [formal preparation](task-specific-change-workflows.md#require-preparation-for-every-issue-implementation), including work that reuses an accepted design. A direct request may cite an issue as background without taking on the issue itself.
+
 Relationships:
 
 - Satisfied-by: [Accepted-change lifecycle management](../solution/change-lifecycle-and-methods.md#accepted-change-lifecycle-management).
@@ -41,13 +45,35 @@ The proposal must identify evidence, scope, affected behavior and design, knowle
 
 Satisfied-by: [Accepted-change lifecycle management](../solution/change-lifecycle-and-methods.md#accepted-change-lifecycle-management).
 
+<a id="settle-shared-design-before-assigning-work"></a>
+
+### Settle shared design before assigning work
+
+Once the maintainer chooses an approach, explain its rationale, exclusions, affected callers and data, and the shared LLD needed to implement it consistently. Identify who owns each behavior, the guarantees across boundaries, and how failure and recovery affect callers. Reuse applicable decisions with their source, version and any differences. Make the shared design and acceptance scenarios available before dispatch.
+
+Resolve material questions from accepted sources first. When confirming the proposal or plan, give the maintainer the remaining options, recommendation, consequences and work that must wait. This includes choices affecting promised behavior, acceptance, shared interfaces, compatibility, recovery or division of work. Reuse valid decisions without another sign-off. Leave reversible local choices to the Worker, who completes local design before editing the affected production code. A conflict with a current commitment holds dependent work for resolution and any required [independent reconciliation](#independently-reconciled-project-knowledge).
+
+<a id="demonstrate-compliance-with-module-boundaries"></a>
+
+### Demonstrate compliance with module boundaries
+
+Show where each new or changed responsibility belongs in the project and which public entry points, dependencies and protected internals that choice entails. Demonstrate compliance with the project's boundaries using required checks and verifiable evidence for what tools cannot cover. Report limitations. File counts and directory depth cannot establish conformance.
+
+<a id="account-for-every-affected-obligation"></a>
+
+### Account for every affected obligation
+
+Determine required coverage from confirmed intent, repair evidence and impact, then check it against the actual change. Include affected callers, downstream effects, compatibility, interactions across work items, invariants and applicable Rules. Trace every obligation through the [Verification Plan](task-specific-change-workflows.md#make-verification-reviewable-before-implementation) to all required observations. An accepted equivalent expectation can establish what to verify. Implementation and passing tests alone cannot.
+
+Hold only work that depends on a missing, obsolete, ambiguous or inadequate basis, check or result. Explain exclusions and reassess them when scope changes. Preserve failures and the original criteria. Success requires valid evidence for every necessary check on the actual delivery version. Neither a coverage percentage nor the number of linked records establishes that result.
+
 <a id="tdd-by-default-with-local-policy-ownership"></a>
 
 ### TDD by default with local policy ownership
 
 The starter Harness must require test-driven development for additions or changes to software behavior and defect fixes without a separate user opt-in. Initialization must retain that supplied baseline unless explicit project guidance or user direction establishes a deliberate local alternative. Projects must remain able to revise or retire the local policy. Existing tests or a test framework alone do not establish an alternative policy.
 
-The default must require observing relevant tests fail for the intended missing behavior before changing production code, followed by passing tests and safe refactoring. Verification remains proportionate to the changed behavior; purely documentary, formatting, or equivalent mechanical changes must not require artificial failing tests. Unavailable test prerequisites must remain visible rather than being treated as completed TDD or silently authorizing implementation before tests.
+The default must require observing relevant unit and integration tests fail for the intended missing behavior before changing production code, followed by passing tests and safe refactoring. Verification remains proportionate to the changed behavior; purely documentary, formatting, or equivalent mechanical changes must not require artificial failing tests. Unavailable test prerequisites must remain visible rather than being treated as completed TDD or silently authorizing implementation before tests.
 
 Relationships:
 
@@ -170,11 +196,11 @@ Given:
 
 When:
 
-- the agent implements the change.
+- the agent implements the change, including a case where the integration environment first needs repair.
 
 Then:
 
-- relevant tests demonstrate the intended missing behavior before production code changes, then pass after implementation;
+- unit and integration tests fail for the intended behavior before production edits and pass afterward. A setup failure requires resolving the environment and observing the intended failure before proceeding.
 - test scope remains proportionate, including real affected interactions where their verification is required;
 - unavailable test prerequisites are reported without a false completion claim or an implicit switch to tests after implementation; and
 - changes outside the policy's behavior scope do not acquire artificial failing tests merely to imitate TDD.
@@ -238,3 +264,123 @@ When:
 Then:
 
 - the proposal stays pending without knowledge edits or an automatic commit. The result distinguishes completed setup and human decisions from the missing baseline and outstanding review and acceptance.
+
+<a id="a-selected-option-leaves-private-choices-to-the-worker"></a>
+
+### A selected option leaves private choices to the Worker
+
+For:
+
+- [Settle shared design before assigning work](#settle-shared-design-before-assigning-work)
+
+Given:
+
+- two viable approaches and a reversible private naming choice.
+
+When:
+
+- the maintainer selects one approach.
+
+Then:
+
+- Only the selected approach receives a detailed design. Responsibility, shared contracts and exclusions are clear. The Worker chooses the private name without a further approval.
+
+<a id="a-caller-visible-retry-decision-reaches-the-owner-once"></a>
+
+### A caller-visible retry decision reaches the owner once
+
+For:
+
+- [Settle shared design before assigning work](#settle-shared-design-before-assigning-work)
+
+Given:
+
+- returning no value and throwing an error would trigger different retries and no accepted source resolves the choice.
+
+When:
+
+- the agent traces both outcomes and the maintainer decides.
+
+Then:
+
+- The maintainer sees affected callers, possible duplicate effects and what must wait. The resulting function contract records the decision. Preparation reuses it without asking again.
+
+<a id="a-forbidden-dependency-is-visible-with-or-without-automation"></a>
+
+### A forbidden dependency is visible with or without automation
+
+For:
+
+- [Demonstrate compliance with module boundaries](#demonstrate-compliance-with-module-boundaries)
+
+Given:
+
+- an API must use a service to reach storage.
+
+When:
+
+- a change adds direct storage access in one project with a mandatory architecture check and another without one.
+
+Then:
+
+- Both results identify the prohibited dependency and its location. The first includes the check result. The second shows the actual dependency path. Neither reports compliance.
+
+<a id="every-required-observation-counts"></a>
+
+### Every required observation counts
+
+For:
+
+- [Account for every affected obligation](#account-for-every-affected-obligation)
+
+Given:
+
+- a criterion needs two checks and the plan covers only one.
+
+When:
+
+- the omission is discovered and the missing check is later skipped, blocked by an unavailable environment or run with a contrary result.
+
+Then:
+
+- The plan is completed or dependent work held. The respective outcomes are NOT TESTED, BLOCKED and FAIL. None permits an overall PASS even if the first check passes.
+
+<a id="a-downstream-change-brings-an-old-gap-into-scope"></a>
+
+### A downstream change brings an old gap into scope
+
+For:
+
+- [Account for every affected obligation](#account-for-every-affected-obligation)
+
+Given:
+
+- a project uses custom knowledge terms and locators. A documented coverage gap lies outside the proposed work.
+
+When:
+
+- the actual change adds a downstream dependency on that contract.
+
+Then:
+
+- The agent traces the dependency using the local terms and sources, brings the gap into scope and holds only affected work. No default document sections are required.
+
+<a id="an-accepted-expectation-can-supply-a-missing-item"></a>
+
+### An accepted expectation can supply a missing item
+
+For:
+
+- [Account for every affected obligation](#account-for-every-affected-obligation)
+
+Given:
+
+- an accepted criterion has no separate Verification Item.
+
+When:
+
+- the agent finds an accepted equivalent expectation in one case and only passing tests with an unclear interaction boundary in another.
+
+Then:
+
+- The first plan cites the source, revision, criterion and required checks, preserving K. The second identifies the missing expectation and returns dependent work to definition and knowledge acceptance. Independent work continues.
