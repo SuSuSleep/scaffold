@@ -63,7 +63,9 @@ For a feature, architecture decision, repair requiring new design or other chang
 
 Only the main agent asks you questions. It combines duplicates and shares confirmed answers with everyone while keeping proposals private from one another. It compares the options and recommends a direction. You decide material trade-offs. Similar proposals can be presented together without a vote.
 
-The proposal records the need, selected approach, rationale, exclusions, interactions, failure and compatibility decisions, affected knowledge and observable acceptance criteria. This stage is read-only. Keep settled answers when continuing to [development preparation](#taking-a-large-feature-from-plan-to-delivery). A direct report can skip proposal work.
+The proposal records the need, selected approach, rationale, exclusions, interactions, failure and compatibility decisions, affected knowledge and observable acceptance criteria. Only the chosen design gets detailed module boundaries. A shared function may need a precise contract, for example when a return value changes caller retries. The Worker chooses private names. This stage is read-only. Keep settled answers when continuing to [development preparation](#taking-a-large-feature-from-plan-to-delivery). A direct report can skip proposal work.
+
+Ask for a `$prepare-development` plan preview to review the sources, shared and local responsibilities, dependencies, knowledge changes and verification scenarios before filing. The preview shows who checks each result, which interactions must run together and what can proceed while a decision is open. It leaves issues, Git, knowledge and scheduling untouched. Try the [design and preview walkthrough](test/scenarios/design-preview.md) in a disposable checkout.
 
 ## Knowledge impact
 
