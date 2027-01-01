@@ -83,7 +83,8 @@ The implementation-ready brief and accepted basis.
 
 ### Method
 
-- Map the diagnosis, recovery observations and affected boundaries to cases. Fill gaps before editing. Apply `implement-change` to the accepted scope, self-check, commit within authority and verify the actual commit. Resume this Workflow for the repair judgment.
+- Before selecting tests, [check each required case](../implement-change/references/coverage.md#check-each-case-before-implementation) for the original trigger, recovery and adjacent regressions at the affected boundaries. Carry the mapping into `implement-change`.
+- Apply `implement-change` to the accepted scope, self-check, commit within authority and verify the actual commit. Resume this Workflow for the repair judgment.
 - On return, inspect the actual changes and revision. Check that the repair addresses the supported mechanism instead of hiding an error or changing the expectation merely to pass a test.
 - Use the technical evidence for the original trigger and selected controls. Return only missing or invalidated checks to `implement-change`. Inspect actual unit and integration results, failing-before/passing-after evidence where required, and the affected error/retry/state outcomes. Test names or a worker's success claim are not evidence of the observed defect's correction.
 - If the original failure persists or new evidence contradicts the diagnosis, return to the affected investigation/decision phase with the new observations. Bound correction attempts. Route discoveries changing durable meaning through the host's reconciliation task before dependent work.

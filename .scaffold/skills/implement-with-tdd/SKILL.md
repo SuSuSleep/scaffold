@@ -11,7 +11,7 @@ description: Implement software changes with test-driven development. Use when t
 
    Use the impact summary or reconstruct it from contracts, changes and callers. Cover each material failure at its owner and across interactions, including propagation, visible results, downstream effects, retries, cleanup and partial completion. Resolve unclear expectations before encoding them.
 
-4. Write both levels of tests before changing production code for that increment. Keep dependencies outside each test's verification boundary controlled; integration tests must exercise the actual interaction being verified rather than substitute it.
+4. Write both levels of tests before changing production code for that increment. Keep dependencies outside each test's verification boundary controlled. Integration tests must exercise the actual interaction being verified. [Recheck each required case](../implement-change/references/coverage.md#check-each-case-before-implementation) against the inputs and assertions at its assigned levels. Fill uncovered cases before proceeding.
 5. Run the new or updated unit and integration tests before implementation. Confirm that each fails because the intended behavior is missing or incorrect, rather than because of broken setup or unrelated errors. If either level cannot run, report the constraint and do not claim a completed failing-test step for that level.
 6. Only after confirming the intended failures at both levels, make the smallest production change that makes both sets of tests pass. Do not defer integration tests until after implementation.
 7. Refactor only while the relevant unit and integration tests remain green. Repeat the failing-test, passing-change, and refactoring cycle for each behavior increment.

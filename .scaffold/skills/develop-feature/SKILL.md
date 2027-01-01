@@ -40,7 +40,8 @@ The accepted basis, bounded implementation slices, current collaboration decisio
 
 ### Method
 
-- Apply the required `implement-change` Workflow to authorized, accepted and available slices, including concrete behavior, interfaces/owners, dependency order, observable criteria, preserved invariants, and unresolved excluded work. Map each criterion and preserved interaction to tests and fill gaps before editing. With sufficient existing tests and no edits, verify the actual integration revision through that same Workflow. In this same session self-check, commit within authority and verify the actual commit. Resume this Workflow for the feature judgment using the returned evidence.
+- Before selecting tests, [check each required case](../implement-change/references/coverage.md#check-each-case-before-implementation) for the feature and preserved interactions. Carry the mapping into `implement-change`.
+- Apply the required `implement-change` Workflow to authorized, accepted and available slices, including concrete behavior, interfaces/owners, dependency order, observable criteria, preserved invariants, and unresolved excluded work. With sufficient existing tests and no edits, verify the actual integration revision through that same Workflow. In this same session self-check, commit within authority and verify the actual commit. Resume this Workflow for the feature judgment using the returned evidence.
 - Require each slice to preserve its prerequisite contracts and return actual change/revision, unit/integration, and failure-path evidence. Do not use partial slice success to claim feature completion.
 - If implementation reveals a different contract, owner, failure outcome, migration need, or materially changed design, hold the affected work and return the discovery to the host for decisions, reconciliation and any needed baseline update before resuming. Do not silently implement a new expectation discovered while coding.
 

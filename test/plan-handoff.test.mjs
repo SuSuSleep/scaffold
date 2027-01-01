@@ -84,3 +84,40 @@ test('installed planning, readback and direct briefs point to the same case guid
   assert.ok(cases, 'missing case guidance in the installed coverage guide');
   checkCasePrompts(cases, 'coverage');
 });
+
+test('the Worker check is visible in both partial reads observed during test selection', () => {
+  const guide = fs.readFileSync(path.join(packageRoot, '.scaffold/skills/implement-change/references/coverage.md'), 'utf8');
+  const lines = guide.split('\n');
+  // Reproduce head -25 and grep '^-' | cut -c1-120. These only check discoverability.
+  for (const [view, excerpt] of [
+    ['opening', lines.slice(0, 25)],
+    ['bullets', lines.filter(line => line.startsWith('-')).map(line => line.slice(0, 120))],
+  ]) {
+    const text = excerpt.join('\n');
+    assert.match(text, /before selecting tests.*complete/i, view);
+    assert.match(text, /each required case.*test.*assertion/i, view);
+    assert.match(text, /before production edits.*gap/i, view);
+  }
+});
+
+test('installed Workers use one case check at test selection and before production edits', async (t) => {
+  const skills = await installSkills(t);
+  const guide = path.join(skills, 'implement-change/references/coverage.md');
+  for (const [name, phase] of [
+    ['develop-feature', 'Realize the Feature'],
+    ['fix-bug', 'Realize the Repair and Verify the Defect'],
+    ['implement-change', 'Determine Impact'],
+    ['implement-change', 'Realize Change'],
+    ['implement-with-tdd', 'Implement with TDD'],
+  ]) {
+    const file = path.join(skills, name, 'SKILL.md');
+    const section = fs.readFileSync(file, 'utf8').split(phase)[1]?.split(/\n#{2,3} Phase — /)[0];
+    const link = section?.match(/\]\(([^)]+)#check-each-case-before-implementation\)/);
+    assert.ok(link, `${name} needs the Worker check in ${phase}`);
+    assert.equal(path.resolve(path.dirname(file), link[1]), guide);
+  }
+  const content = fs.readFileSync(guide, 'utf8');
+  const check = content.split('## Check each case before implementation')[1]?.split('\n## ')[0];
+  assert.ok(check, 'missing Worker check in the installed coverage guide');
+  checkCasePrompts(check, 'Worker check');
+});

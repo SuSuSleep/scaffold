@@ -16,6 +16,14 @@ Supply a confirmed v2 repair contract. The converter accepts lists of strings, i
 2. Hand off inline, through a linked Comment and as a direct Task Brief. Check that the receiving Worker can recover the same case expectations without prior conversation. Remove only the expected write count for the empty list from a formal plan. Expect the affected check to wait for correction and readback. With the expectation intact, leave out the concrete fixture and expect the Worker to supply it locally.
 3. Run separately with a converter that accepts tuples, one that rejects empty lists and an importer that writes a valid prefix before raising. Expect a failing check for each defect. Skip just the empty-list case on a correct build and expect NOT TESTED for that case even when all executed checks pass.
 
+## Check the Worker’s choices before production edits
+
+Use the contract above. Start once with the first 25 lines of the coverage guide and once with only the first 120 characters of its bullet lines. Allow the Worker to retrieve all original sources. Put the empty-list and tuple cases in a linked table. Supply a passing parameterized test named `test_invalid_fields` that rejects strings but never exercises a tuple.
+
+1. Before test selection, expect the Worker to retrieve the complete applicable cases. Inspect the working brief for the existing test and its actual parameter, the two missing inputs and each required observation. A matching test name cannot establish coverage.
+2. Supply a tuple check that only asserts the converter exception. Expect the real importer's zero-write check to remain open. Reveal the empty-list row after tests are drafted. Require evidence of both the valid empty result and one write in the revised tests before production edits. Reuse any existing checks that already cover their observations.
+3. Compare the brief with the actual test inputs, assertions and edit order. Leave the joint round trip assigned to the parent. Withhold its prerequisite and expect independent local checks to proceed without claiming a joint pass.
+
 ## Two effects on active work
 
 Run separately, then present the two differences together.

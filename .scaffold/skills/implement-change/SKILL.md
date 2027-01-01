@@ -69,7 +69,7 @@ Determine the change's effects on behavior, interfaces, tests, and durable knowl
 
 #### Required Outcome
 
-Before production edits, [trace coverage](references/coverage.md) against this checkout. Compare the assigned plan with all required observations, including interactions, regressions, constraints and consequential effects. Identify applicable sources, missing checks, implementation areas and any durable knowledge impact.
+Before selecting tests, [trace coverage](references/coverage.md) against this checkout. Read the full applicable guidance and [check each required case](references/coverage.md#check-each-case-before-implementation). Reuse the caller's mapping where current. Compare the assigned plan with all required observations, including interactions, regressions, constraints and consequential effects. Identify applicable sources, missing checks, implementation areas and any durable knowledge impact.
 
 Complete the local low-level design in the Task Brief. Map responsibilities to modules and files, public entry points, allowed dependencies and protected internals. Settle execution order, data ownership, state changes and function contracts where correctness depends on them. Leave reversible private choices with the Worker. Return conflicts with shared decisions to the main agent with their effects and hold only dependent work.
 
@@ -99,7 +99,7 @@ Make the accepted change while preserving applicable constraints.
 
 The implementation satisfies the accepted change, applicable constraints are preserved, and required durable knowledge is kept current.
 
-Before editing, match reusable cases to the plan and fill local gaps. Specify inputs, setup, assertions, forbidden effects, failure injection, cleanup, environment, tools, permissions, commands and evidence capture as applicable. Choose cases that can expose the intended violation. Hold steps with missing prerequisites.
+Specify inputs, setup, assertions, forbidden effects, failure injection, cleanup, environment, tools, permissions, commands and evidence capture as applicable. Before production edits, [recheck each case](references/coverage.md#check-each-case-before-implementation) against the actual tests or other checks. Fill local gaps and hold steps with missing prerequisites.
 
 Follow the resolved method policy. When TDD applies, read and apply `implement-with-tdd` before modifying affected production code. Observe the intended failing unit and integration checks, implement the passing change, and refactor with passing checks. Keep the failure causes and edit sequence. Repair setup errors and retry before counting a behavior failure.
 
