@@ -50,7 +50,7 @@ Preserve the task's evidence, decisions, accepted basis, scope, pending question
 
 Repair completion must demonstrate the original failure or supported causal condition is addressed and relevant existing behavior remains valid. Judge a feature against the acceptance criteria of the confirmed proposal. Hypothetical constraints, preferences and unrequested extensions cannot add criteria or delay delivery. Demonstrate each agreed outcome and check affected existing interactions for regressions. For a [parent feature](issue-orchestration.md#show-parent-acceptance-against-the-integrated-revision), cover the integrated behavior and close gaps in cross-child tests within the accepted scope.
 
-Compare planned checks with the accepted conditions before implementation and close gaps in required interactions, failure handling and regressions. Follow applicable testing and lint policy. A successful result requires self-checks followed by verification of the actual commit. Any change to the contents or delivery commit, even documentation alone, requires fresh verification and a new result. Report unavailable coverage or unresolved outcomes. A discovery invalidating the diagnosis, acceptance, or design returns work to the affected decision stage. Publication or tracker changes remain limited to the caller's actual authorization.
+Before production edits, complete the [local design](change-lifecycle-and-reconciliation.md#settle-shared-design-before-assigning-work) and compare planned cases with accepted conditions. Close gaps in required interactions, failure handling and regressions. Follow applicable testing and lint policy. A successful result requires self-checks followed by verification of the actual commit. Any change to the contents or delivery commit, even documentation alone, requires fresh verification and a new result. Report unavailable coverage or unresolved outcomes. A discovery invalidating the diagnosis, acceptance, or design returns work to the affected decision stage. Publication or tracker changes remain limited to the caller's actual authorization.
 
 <a id="return-results-within-the-original-assignment"></a>
 
@@ -66,15 +66,41 @@ Give maintainers a consistent view of criterion completion, verification, delive
 
 ### Provide a reusable feature preparation result
 
-Turn a confirmed proposal into a reusable plan for development. Identify the decisions confirmed by people, applicable accepted sources, accessible revision, prerequisites, acceptance observations and outstanding blockers for each scope. Preserve current evidence and choices. A direct request for local work can use an accepted basis without filing an issue or publishing a branch.
+Before plan confirmation, show the confirmed design, affected sources and versions, shared and local responsibilities, dependencies, knowledge changes, existing coverage and [Verification Plan](#make-verification-reviewable-before-implementation). Identify gaps, their effects and what can proceed independently. A read-only preview offers the same analysis, identifying any work that lacks a basis for readiness. It leaves knowledge, issues, branches, commits and scheduling untouched.
 
-For formal preparation, confirm the plan with the maintainer. Within the authority for each step, create or reuse the agreed issues first, then establish a shared development branch from the verified target. Make the independently accepted knowledge available there and record a verifiable Knowledge Baseline on each relevant issue. Participants must be able to retrieve the exact applicable sources. If the accepted version already covers the design, reuse it without creating an empty revision.
+Preserve valid evidence and confirmed choices. Recheck invalidated conclusions and their consequences against actual preparation revisions. For issue work apply [formal preparation](#require-preparation-for-every-issue-implementation).
 
 For a divided feature, prepare shared contracts, compatibility, migration and joint acceptance once. All children share the parent's baseline and integration branch. Identify each child's usable portion and remaining dependencies. A changed baseline requires reassessment of affected conclusions. Return disputed decisions to the maintainer.
 
 Report Ready for Development only for scope with verified preparation and usable prerequisites. Identify missing permissions, stale or unavailable sources and uncertain effects. Preserve completed work and verify prior effects before retrying. Preparation alone never queues, dispatches or implements work, submits it for review or grants delivery authority.
 
 Related-to: [Give maintainers control over feature decomposition](issue-creation.md#give-maintainers-control-over-feature-decomposition) and [Independently reconciled Project Knowledge](change-lifecycle-and-reconciliation.md#independently-reconciled-project-knowledge).
+
+<a id="require-preparation-for-every-issue-implementation"></a>
+
+### Require preparation for every issue implementation
+
+Before dispatch or implementation, every issue must be Ready for Development. This includes existing and queued issues and small repairs that only restore accepted behavior. Reports, diagnosis and pure investigation may precede preparation. Reuse verified preparation while it remains applicable.
+
+The main agent confirms scope, responsibilities, dependencies and the Verification Plan with the maintainer. Within authority, create or reuse and verify issue identities and relationships, confirm the target and establish or verify the remote development branch. Independently reconcile changed knowledge. Reuse an applicable accepted commit without an empty commit. Verify participants can retrieve the exact version and sources. Record and read back the Knowledge Baseline and applicable plan on each relevant issue. Check links, versions, coverage and prerequisites per scope. A brief or concise plan cannot waive these steps.
+
+Related-to: [Dispatch only work with usable prerequisites](issue-orchestration.md#dispatch-only-work-with-usable-prerequisites).
+
+<a id="make-verification-reviewable-before-implementation"></a>
+
+### Make verification reviewable before implementation
+
+For each [affected obligation](change-lifecycle-and-reconciliation.md#account-for-every-affected-obligation), identify the source and version, owner, starting conditions, trigger, expected observations and prohibited effects. Show the check level, interactions that must remain real, permissible substitutes, required evidence, feasibility, missing prerequisites and joint acceptance point. Cover material success, boundary, failure, regression, concurrency, migration and recovery risks. Each new case must expose a plausible violation of a commitment. Resolve missing methods or owners before dependent confirmation or implementation.
+
+A direct assignment, including one citing an issue only as background, uses a transferable Task Brief with the same applicable design and verification checks. No issue or remote preparation branch is required. A small repair can describe the trigger, recovery and neighboring regressions briefly and reference the remaining details.
+
+<a id="preserve-the-applicable-plan-across-handoffs"></a>
+
+### Preserve the applicable plan across handoffs
+
+Keep the current formal plan accessible from each issue. A new participant must be able to recover the assigned obligations, knowledge version, plan revision, sources and limitations without the original conversation. Preserve the prior basis and explain what changed, why, for whom and when it applies. A plan change need not change K. Preserve valid evidence only for the same tested version, scope and environment.
+
+Workers can refine local tests. Changes to shared checks, required evidence or responsibilities go to the main agent for plan revision and readback. Handle [effects on active work](issue-orchestration.md#reassess-effective-changes-after-work-finishes) according to whether the original evidence remains sufficient.
 
 ## Acceptance Criteria
 
@@ -293,7 +319,7 @@ When:
 Then:
 
 - Each route identifies equivalent scope, applicable sources and revision, interactions, acceptance and gaps. Valid decisions survive reuse. Local assessment requires no publication. Direct delivery can use the accepted basis without creating an issue or repeating preparation.
-- Formal preparation verifies the issue, development branch and retrievable baseline before declaring readiness. The existing accepted revision suffices without an empty commit. No queue action, dispatch, implementation or review submission follows from preparation alone.
+- Formal preparation verifies the issue, remote development branch, retrievable baseline and current plan before declaring readiness. The existing accepted revision suffices without an empty commit. No queue action, dispatch, implementation or review submission follows from preparation alone.
 
 <a id="partial-preparation-resumes-without-duplicating-work"></a>
 
@@ -397,3 +423,103 @@ Then:
 
 - The first revision can proceed to authorized delivery without adding another format or waiting for an extra assessment.
 - The second fails the agreed criterion. The result identifies the missing row and affected revision, and delivery remains pending.
+
+<a id="a-preview-distinguishes-an-omitted-owner-from-an-unresolved-one"></a>
+
+### A preview distinguishes an omitted owner from an unresolved one
+
+For:
+
+- [Provide a reusable feature preparation result](#provide-a-reusable-feature-preparation-result)
+
+Given:
+
+- an export and import draft omits the owner of legacy conversion. One project has a confirmed allocation to import and another has none.
+
+When:
+
+- the maintainer requests a plan preview.
+
+Then:
+
+- Both previews show the joint round trip and evidence required. The first restores the owner from the confirmed source. The second identifies the gap, affected work and independent checks. Neither changes repository, knowledge, tracker or schedule.
+
+<a id="concurrency-checks-stay-within-the-promised-boundary"></a>
+
+### Concurrency checks stay within the promised boundary
+
+For:
+
+- [Make verification reviewable before implementation](#make-verification-reviewable-before-implementation)
+
+Given:
+
+- a promise of one upgrade at a time per host and a suggestion of cluster-wide exclusion.
+
+When:
+
+- the maintainer reviews the plan.
+
+Then:
+
+- The plan exercises simultaneous requests on one host, identifies the owner and rules out a second start and duplicate effects. It adds no cluster-wide condition.
+
+<a id="a-direct-repair-can-resume-from-its-brief"></a>
+
+### A direct repair can resume from its brief
+
+For:
+
+- [Make verification reviewable before implementation](#make-verification-reviewable-before-implementation)
+
+Given:
+
+- a direct request to repair an established defect, a background issue reference and an unrelated historical gap.
+
+When:
+
+- a Worker resumes the repair.
+
+Then:
+
+- The brief preserves the original trigger, expected recovery, regression checks, decisions, local design, revision, outstanding verification and resume point. The unrelated gap has a recorded reason for exclusion. Work proceeds without filing an issue or publishing a preparation branch.
+
+<a id="a-diagnosed-issue-still-needs-a-verified-branch-and-plan"></a>
+
+### A diagnosed issue still needs a verified branch and plan
+
+For:
+
+- [Require preparation for every issue implementation](#require-preparation-for-every-issue-implementation)
+
+Given:
+
+- a diagnosed repair is assigned as a queued issue and the existing K applies.
+
+When:
+
+- the remote preparation branch is missing, then present without verified plan readback, then all preparation requirements are met.
+
+Then:
+
+- The first two attempts leave readiness, dispatch and implementation pending. The Coordinator returns each gap, owner and release condition to the main agent. Verified preparation reuses K without an empty commit and grants no automatic dispatch.
+
+<a id="a-new-worker-can-retrieve-the-assigned-plan"></a>
+
+### A new Worker can retrieve the assigned plan
+
+For:
+
+- [Preserve the applicable plan across handoffs](#preserve-the-applicable-plan-across-handoffs)
+
+Given:
+
+- a new Worker has only the formal assignment. Later the main agent changes the test method without changing K or invalidating prior evidence.
+
+When:
+
+- the Worker reconstructs the first assignment and another dispatch is proposed using the previous plan.
+
+Then:
+
+- The first Worker recovers all applicable obligations and versions. The revised issue identifies the current plan and preserves the valid evidence and reuse rationale. The Coordinator holds only the stale assignment and identifies the source needed to resume.

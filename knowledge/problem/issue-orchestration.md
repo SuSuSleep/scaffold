@@ -26,7 +26,7 @@ Develop each eligible queued change in a separate working context without mixing
 
 ### Verify the delivered revision
 
-Require successful unit and integration checks on the actual commit before publishing an implementation. Any change to the contents or delivery commit requires normal verification and reporting again, including documentation changes. Missing prerequisites, unavailable coverage, incomplete worker reports, failed checks, and absent implementation changes cannot be represented as a verified implementation. The earlier publication of [accepted knowledge during preparation](task-specific-change-workflows.md#provide-a-reusable-feature-preparation-result) establishes a starting point only. It requires its own authority and verification.
+Require passing evidence for all applicable checks on the actual commit before publishing an implementation, including unit and integration checks for software behavior. Any change to the contents or delivery commit requires normal verification and reporting again, including documentation changes. Missing prerequisites, unavailable coverage, incomplete worker reports, failed checks, and absent implementation changes cannot be represented as a verified implementation. The earlier publication of [accepted knowledge during preparation](task-specific-change-workflows.md#provide-a-reusable-feature-preparation-result) establishes a starting point only. It requires its own authority and verification.
 
 <a id="deliver-reviewable-results-with-tracker-evidence"></a>
 
@@ -40,7 +40,7 @@ Obtain a [confirmed report on the originating issue](task-specific-change-workfl
 
 Only new or changed behavior and repair of deviations from existing expectations qualify for coordinated implementation. Resolve unclear intent before dispatch. Refuse unsupported work even if queued and fully specified. Explain the reason and any outstanding effects to the caller. Preserve unrelated work and resolve only claims made for that assignment within authority.
 
-Before dispatch, verify that each assignment has a usable basis and an isolated workspace. For prepared work check the actual remote branch, agreed target, Knowledge Baseline and applicable sources against each other. A queue entry, readiness claim or local-only copy cannot supply missing preparation. Leave the affected work pending with the specific gap and owner. Coordination must not create missing preparation or assign it to an implementation worker. Restoration of accepted behavior can use its verified existing basis.
+Before dispatch, verify [formal preparation for every issue implementation](task-specific-change-workflows.md#require-preparation-for-every-issue-implementation), including repairs restoring accepted behavior. Check the isolated workspace, actual remote branch, agreed target, Knowledge Baseline and applicable sources. Confirm that a new Worker can retrieve the [assigned plan](task-specific-change-workflows.md#preserve-the-applicable-plan-across-handoffs) and identify its revision, obligations and prerequisites. A queue entry, readiness claim or local-only copy cannot supply missing preparation. Return affected work to the main agent with the specific gap, owner and condition for resumption. Coordination cannot create missing preparation or assign it to an implementation Worker.
 
 Judge prerequisites by the result each child actually needs. A pure investigation in the [confirmed plan](issue-creation.md#give-maintainers-control-over-feature-decomposition) supplies preparation evidence. Require its owner, checkable conclusion and accessible source version before dependent work proceeds. Do not dispatch the investigation as implementation or require a commit or review request for its evidence. Assign eligible implementation children independently within capacity using the agreed target and accessible, accepted basis for each. Preserve [membership, dependencies and references](issue-creation.md#keep-issue-membership-distinct-from-dependencies-and-references) separately.
 
@@ -56,7 +56,9 @@ Preserve progress, ownership, questions, diagnostics and completed effects after
 
 ### Reassess effective changes after work finishes
 
-Let active work finish against its assignment without scanning for new requirements during execution or recovery. Hold submission for evidence invalidating the current result. Later requirements remain pending through verification, confirmed reporting and submission for review of the original scope. After submission, or on subsequent authorized selection of idle work, account for [change notifications and partial delivery](cross-issue-change-propagation.md#make-notification-delivery-verifiable) against the original basis and prior responses. Give outstanding changes a fresh assessment, preserve valid work and verify each disposition before clearing the pending indication. Keep original delivery, notification, assessment and settlement distinguishable.
+Distinguish later requirements from evidence invalidating the current result, including when one revision contains both. Immediately suspend dependent delivery for a missed commitment or contrary evidence, even if the commits are unchanged. Identify affected checks, correct the plan and reverify before resuming. Preserve independent work.
+
+For later requirements that leave the assignment valid, let active work finish against its original basis without scanning for new requirements during execution or recovery. Never interrupt or start competing edits because a notice arrived. Disclose pending changes at submission. Only after verification, confirmed reporting, submission for review and confirmation of the delivery record, or on subsequent authorized selection of idle delivered work, account for [change notifications and partial delivery](cross-issue-change-propagation.md#make-notification-delivery-verifiable) against the original basis and prior responses. Give outstanding changes a fresh assessment, preserve valid work and verify each disposition before clearing the pending indication. Keep original delivery, notification, assessment and settlement distinguishable.
 
 <a id="show-parent-acceptance-against-the-integrated-revision"></a>
 
@@ -320,7 +322,7 @@ When:
 
 Then:
 
-- No recipient scan or competing edit occurs during work, waiting, retries or recovery. The verified original scope reaches review with its confirmed issue report and pending changes visible. One fresh assessment then covers all surviving parts of the first three notices and traces each result. If the delivery commit has since changed, the same follow-up covers the new target and confirmed changes together.
+- No recipient scan or competing edit occurs during work, waiting, retries or recovery. The verified original scope reaches review with its confirmed issue report and pending changes visible. The delivery record is confirmed. One fresh assessment then covers all surviving parts of the first three notices and traces each result. If the delivery commit has since changed, the same follow-up covers the new target and confirmed changes together.
 - The fourth waits for the next completion. A verified correction updates the matching open review. Changed decisions reopen affected work even at the same revision, preserving unrelated evidence.
 
 <a id="later-notifications-preserve-delivery-and-status"></a>
@@ -385,3 +387,63 @@ Then:
 
 - The suggestion adds no criterion and causes no delay. The maintainer receives the verified result through the pull or merge request and retains acceptance and merge authority.
 - Even a documentation-only replacement requires fresh checks, a confirmed parent report, an updated request and renewed human acceptance for that revision.
+
+<a id="a-later-contract-waits-for-the-current-delivery-record"></a>
+
+### A later contract waits for the current delivery record
+
+For:
+
+- [Reassess effective changes after work finishes](#reassess-effective-changes-after-work-finishes)
+
+Given:
+
+- a future shared format is requested during an assignment. The original contract and evidence remain valid and another assignment is unrelated.
+
+When:
+
+- the new contract is accepted and published.
+
+Then:
+
+- Affected issues receive the revised K and plan and authorized, confirmed notices. Original work proceeds through verification, report readback, submission with the pending change visible and delivery readback before reassessment. Unrelated work continues. Earlier results cannot establish the new contract.
+
+<a id="a-missed-commitment-suspends-delivery-immediately"></a>
+
+### A missed commitment suspends delivery immediately
+
+For:
+
+- [Reassess effective changes after work finishes](#reassess-effective-changes-after-work-finishes)
+
+Given:
+
+- the current contract requires preserving field order but the completed check compared only sets. K and the tested commit are unchanged.
+
+When:
+
+- the gap is discovered after dispatch.
+
+Then:
+
+- Dependent delivery stops immediately. The old result cannot prove ordering. The main agent revises the plan and the Worker compares ordered values. Only a valid passing result releases the affected check. Independent work continues.
+
+<a id="an-integrated-round-trip-exposes-a-change-in-order"></a>
+
+### An integrated round trip exposes a change in order
+
+For:
+
+- [Show parent acceptance against the integrated revision](#show-parent-acceptance-against-the-integrated-revision)
+
+Given:
+
+- export and import pass separately but the integrated handoff sorts fields in the new format.
+
+When:
+
+- the parent verifies a real round trip on M with deliberately unsorted input.
+
+Then:
+
+- The parent records ordered input and output, identifies the failed criterion and withholds PASS. After correction the parent verifies and reports the replacement M. The earlier result stays attached to the original M.

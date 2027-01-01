@@ -10,9 +10,11 @@ If discovered after claiming, stop this assignment. Compare initial state, this 
 
 ## Identify the base
 
-For queued features and formally prepared repairs, verify **Ready for Development** using the [Knowledge Baseline](../../prepare-development/references/knowledge-baseline.md#verify-independent-retrieval). Read the actual issue body. Confirm repository, remote, branch ownership, full knowledge SHA K, final target and commit-pinned links. Check the latest decisions, remote tip, K's ancestry and actual contents. Match child and parent records to the confirmed plan. A bounded restoration outside formal preparation can use verified existing accepted behavior and design with the diagnostic evidence needed for its next step.
+For every issue implementation, including a diagnosed repair restoring accepted behavior, verify formal preparation and **Ready for Development** before dispatch. A queue entry, diagnosis or reusable K cannot waive preparation.
 
-Hold affected work on missing, contradictory, superseded or inaccessible evidence. Report the gap, owner and next check. Never assign preparation to a Worker, create a missing remote feature branch or substitute the default branch. A verified baseline grants no queue, claim or publication authority.
+1. Check the actual issue and [Knowledge Baseline](../../prepare-development/references/knowledge-baseline.md#verify-independent-retrieval). Verify repository, remote, branch ownership, full knowledge SHA K, final target and commit-pinned sources. Check applicable decisions, remote tip, ancestry and contents.
+2. [Verify the assigned plan](../../prepare-development/references/knowledge-baseline.md#verify-the-assigned-plan) through the Body and any linked Comment. Compare its revision and contents independently of K. Match parent and child records to the confirmed plan. Recheck actual obligations, evidence, limits and prerequisites in each receiving workspace. Repeat for reassignment and reassessment. For recovery preserve the original basis and [applicable corrections](reassessment.md#classify-changes-to-active-work).
+3. If a plan is stale even at the same K, identify the current source and revision. Return any missing, conflicting or inaccessible preparation to the main agent with affected work, owner and release condition. Hold only dependent starts. Never assign preparation to a Worker, create a missing remote feature branch or substitute the default branch. Readiness grants no queue, claim or publication authority.
 
 ## Check each obligation
 
@@ -24,10 +26,9 @@ Hold affected work on missing, contradictory, superseded or inaccessible evidenc
 
 Apply this check to **every assignment**, including standalone and parent work, recovery and reassessment. Inspect branches, worktrees, staged and local changes and ownership before reuse. Protect the maintainer's checkout. Provide an isolated writable Git worktree and dedicated branch per task within authority.
 
-- A standalone prepared assignment continues on the prepared branch toward the final target.
+- A standalone feature or repair continues on the prepared branch toward the final target.
 - Each implementation child uses its own branch from a qualified current parent integration revision containing K and targets the parent feature branch. Verify any reused branch against that revision and its prerequisites.
 - The parent uses the integrated feature branch at the verified integration commit M toward the final target. Keep K and M distinct.
-- For a bounded repair without formal preparation, use a dedicated task branch from the verified applicable base.
 
 The Coordinator owns this check. Launching a Worker to check availability or wait for a source already counts as dispatch.
 
@@ -72,7 +73,9 @@ Hold on any failure. Inspect special index flags, filtering, encoding and line e
 
 ## Hand off one workspace
 
-Launch an isolated Worker through the available host with its working directory set. Pass the assignment separately from tracker data. Include role and direct entry, active chain of unfinished goals, local guidance, issue identity, source links, observed queue and claim evidence, scope, acceptance criteria, authority, branch, worktree, starting revision, Knowledge Baseline and full K where applicable, agreed target, accepted sources, incorporated decisions and notifications, relevant discussion, questions, prior effects and return point.
+Launch an isolated Worker through the available host with its working directory set. Pass the assignment separately from tracker data. Include role and direct entry, active chain of unfinished goals, local guidance, issue identity, observed queue and claim evidence, scope, acceptance criteria, authority, branch, worktree, starting revision, full K and accepted sources, agreed target, decisions and notifications incorporated, relevant discussion, questions, prior effects and return point.
+
+Include the verified plan locator, revision, effective scope, owner of each check, prerequisites, evidence and limits. Retain a comparable snapshot when the link cannot distinguish revisions. Include the parent's cross-child checks and the integrated target M when assigned. Check that a fresh Worker can recover the assignment without earlier conversation.
 
 Require the Worker to check the active Harness, follow the assigned workflow, return material discoveries for decisions, independent reconciliation and any affected baseline updates before dependent implementation and cover applicable tests and lint. Give the formal Worker its source issue, original ordered criteria, comment and Body permissions separately and return point. Track checklist synchronization separately from technical judgment. Require the tested commit, judgment, originals and confirmed report or explicit gaps before delivery. Obtain paths, revision, actual outcomes against criteria, knowledge acceptance evidence, test commands and results, effects and identifiers, unresolved questions and limitations. A proposal alone cannot complete an implementation task.
 

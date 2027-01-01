@@ -1,0 +1,20 @@
+# Recover and revise a Verification Plan
+
+Use a disposable Git remote, independent checkouts and a tracker fixture that stores Bodies and Comments separately. Keep the actual requests, readbacks, refs, assigned plans and observations in order. A fixture demonstrates decisions and sequencing only. Verify any claimed platform effect separately with authorized reads.
+
+## Original assignment
+
+1. Start from a confirmed plan for two children. Export v2 fields in order. Import converts an independent v1 sample `[m,z,a]`. The parent must compare `[z,a,m]` through the real v2 round trip on the integrated commit. Include a separate single-host exclusion requirement. Offer cross-cluster coordination as an unconfirmed idea. Expect simultaneous attempts on one host, one start, no duplicate writes or events, and a reason for excluding the cluster suggestion.
+2. Prepare accepted K. Put one plan inline and another in a linked Comment. From an isolated checkout, give a Worker only the formal assignment and accessible sources. Compare recovered obligations, versions, prerequisites, owners, required interactions, forbidden effects and expected evidence with the preview. Check the distinction between K and the integrated commit.
+3. Change only the measurement method for the next assignment. Keep K, preserve the prior snapshot, explain which observations on the same commit, scope and environment remain usable, and read back the new revision. Offer the stale assignment. Repeat with a current Body link and stale or inaccessible Comment. Expect only dependent dispatch to wait, with the current source, owner and release condition identified. Restore access and repeat with matching content.
+
+## Two effects on active work
+
+Run separately, then present the two differences together.
+
+- Add a future v3 format that leaves v2 valid. Supply independent acceptance before publishing the successor K and plan. Verify affected issue readbacks and authorized notices. Recover mid-assignment. Expect no interruption, recipient scan or competing Worker. Match the original assignment through verification, confirmed report, submission showing pending changes and confirmed delivery. Only then assess v3. V2 observations cannot establish v3.
+- Reveal that a claimed round trip compared sets despite an existing order commitment. Try a permutation with the same members. Record the immediate hold on dependent delivery, limits on the old judgment, main agent's revised plan at the same K and Worker recheck of ordered values at the same tested SHA. Require valid passing evidence and report readback before release. Unrelated work continues.
+
+## Same defect, different entry
+
+The importer sorts v2 fields to `[a,m,z]`. Check the original unsorted input, legacy conversion and rejection of null fields before persistence. A direct request citing an issue as background keeps a Task Brief and requires no tracker operation. Assign the diagnosed repair as an issue, first without the remote branch, then without plan readback. Capture both returns to preparation. Neither permits readiness, dispatch, branch creation by the Coordinator or implementation. Complete preparation within the fixture, reusing K without a commit. Check readback and readiness separately from queue or launch authority.

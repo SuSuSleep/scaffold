@@ -50,7 +50,7 @@ Separate Rule-guided project-wide verification approach from the solution-specif
 
 Realizes: [Rule-guided verification approach](#rule-guided-verification-approach)
 
-Keep test methodology and evidence-selection strategy in Project Rules while Solution documents retain the specific verification items they must demonstrate.
+Keep test methodology and evidence-selection strategy in Project Rules while Solution documents retain the specific expectations they must demonstrate.
 
 #### Components and Boundaries
 
@@ -80,7 +80,7 @@ Lifecycle state is recorded in the final bounded section of the agent guide, as 
 
 ### Verification approach and item separation
 
-Project Rules define how the project generally approaches verification. A Solution defines what it must demonstrate through Verification Items, which normally verify Acceptance Criteria and may directly verify technical expectations when needed. Execution results are not automatically durable knowledge. A Solution may specify a verification method only when an exceptional solution-specific constraint requires it.
+Project Rules define how the project generally approaches verification. Under the default Model each normal Solution Verification Item targets one primary Acceptance Criterion. An [equivalent accepted expectation](change-lifecycle-and-methods.md#coverage-from-intent-to-observed-evidence) can establish the required evidence without a separate item. Technical constraints and Rules can lead directly to checks in the Verification Plan. Execution results are not automatically durable knowledge. A Solution may specify a verification method only when an exceptional solution-specific constraint requires it.
 
 ## Verification Items
 

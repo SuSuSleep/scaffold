@@ -48,10 +48,13 @@ Enable maintainers to delegate queued issue work through the project's existing 
 - **Candidate bundle**: the installed Scaffold package used to initialize or compare against a Harness; it is not an implicit runtime authority or merge source.
 - A **Feature Tracking Issue** is the parent of a decomposed feature. A **Feature Work Item** is one direct child with an independently assessable result.
 - The **Coordinator** owns a coordinated issue run. A **Propagation Worker** handles assigned cross-issue changes under a single sender assignment. **Reassessment** checks effective changes affecting a recipient after its current work finishes.
+- **Low-level design (LLD)** explains how responsibilities and contracts fit together at module level, with function details where they affect correctness. Shared design settles choices others rely on. Local design fills in the remaining choices for one implementation.
+- A **Verification Plan** connects the obligations of a particular change to the scenarios, checks, owners and evidence needed to judge it.
+- A **Task Brief** carries the decisions, sources, scope, plan and unfinished work a participant needs to resume an assignment.
 - **Ready for Reporting** means a coherent issue can describe the observed problem or desired outcome accurately, including remaining unknowns.
-- **Ready for Implementation** describes the quality of a proposal under the Bug or Feature standard. The analysis supports a justified approach and observable acceptance conditions for the intended scope.
-- A **Knowledge Baseline** identifies the accepted Project Knowledge and exact revision that participants in prepared issue work can retrieve and use.
-- **Ready for Development** means the agreed scope has an accessible, accepted basis and its preparation prerequisites are met. For formal preparation this includes a verified Knowledge Baseline. Readiness grants no queue position or authority to implement or publish.
+- **Ready for Implementation** means a proposal can enter the acceptance process under the Bug or Feature standard. Its rationale, material behavior, shared contracts and verification scenarios make acceptance assessable. It grants no authority to implement.
+- A **Knowledge Baseline** identifies the accepted Project Knowledge and exact revision that participants can retrieve for prepared issue work. **K** is the full SHA of that commit. **M** is the integration commit under test for a parent feature.
+- **Ready for Development** means the agreed scope has a usable accepted basis and its prerequisites are met. Every issue implementation requires formal preparation with a verified Knowledge Baseline and an accessible, applicable Verification Plan covering that work. Readiness grants no queue position or authority to implement or publish.
 
 ## Scope, Exclusions, and Unknowns
 

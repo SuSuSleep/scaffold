@@ -54,6 +54,7 @@ Check required coverage, revision identity, technical judgment and confirmed iss
 - [Verify the delivered revision](../problem/issue-orchestration.md#verify-the-delivered-revision)
 - [Deliver reviewable results with tracker evidence](../problem/issue-orchestration.md#deliver-reviewable-results-with-tracker-evidence)
 - [Dispatch only work with usable prerequisites](../problem/issue-orchestration.md#dispatch-only-work-with-usable-prerequisites)
+- [Preserve the applicable plan across handoffs](../problem/task-specific-change-workflows.md#preserve-the-applicable-plan-across-handoffs) together with [Task-specific change execution](task-specific-change-workflows.md#task-specific-change-execution)
 - [Resume authorized work when prerequisites are met](../problem/issue-orchestration.md#resume-authorized-work-when-prerequisites-are-met)
 - [Reassess effective changes after work finishes](../problem/issue-orchestration.md#reassess-effective-changes-after-work-finishes)
 - [Show parent acceptance against the integrated revision](../problem/issue-orchestration.md#show-parent-acceptance-against-the-integrated-revision)
@@ -84,15 +85,17 @@ Resolve recurrence and execution limits from the caller and project guidance. A 
 
 ### Separate worker handoffs preserve the change lifecycle
 
-`orchestrate-issues` directly declares the delegated implementation entries `develop-feature` and `fix-bug`. The Coordinator verifies [formal preparation](task-specific-change-workflows.md#publish-the-accepted-knowledge-baseline) for queued features and other formally prepared work. It never creates missing preparation, supplies a missing feature branch or assigns a preparation Worker. Report the gap, affected work, owner and next check. A bounded restoration can use verified existing accepted behavior and design with the diagnostic evidence needed for its next step.
+`orchestrate-issues` directly declares the delegated implementation entries `develop-feature` and `fix-bug`. Before every issue implementation assignment the Coordinator verifies [formal preparation](task-specific-change-workflows.md#publish-the-accepted-knowledge-baseline), including repairs with an accepted diagnosis and reusable K. No separate route exists for an unprepared repair. The Coordinator returns missing preparation to the main agent with the gap, affected work, owner and next check. It never creates a missing feature branch or assigns preparation to an implementation Worker.
 
 Read the issue's Knowledge Baseline and verify the actual repository, remote branch, full K, final target and commit-pinned sources. Compare parent and child records. Check K's reachability from the remote revision, intervening changes and the actual applicable files in the assigned worktree. An issue statement, ancestry alone or knowledge confined to another checkout cannot establish applicability. Missing or stale sources, unresolved ownership, incompatible local changes and ambiguous targets hold affected starts. Never silently substitute the default branch.
+
+Before dispatch retrieve the [current formal plan](task-specific-change-workflows.md#verification-plan-ownership-and-revision) through the issue body. Verify its locator, revision, K, content, responsibilities, evidence, limitations and exact prerequisite results in the receiving workspace. Include a comparable snapshot when a mutable locator cannot distinguish revisions. A new Worker must be able to recover the same obligations without prior conversation. Inaccessible, stale or contradictory content holds only dependent starts. Return the current source and condition for release. During execution and recovery check against the original assignment and any corrections effective for it.
 
 For a pure investigation in the [confirmed plan](issue-creation.md#decompose-by-outcome-and-responsibility), check the owner's conclusion, evidence, accessible source version, limits and dependencies. Verify that it answers the question and is usable by each dependent. Hold only affected work on a gap. Never dispatch the investigation as implementation.
 
 For each implementation child, verify membership and the exact required result in its own workspace. An accessible accepted contract can suffice even with its provider open. A needed implementation must actually be available even if its issue closed. Treat native blockers as equivalent only where their meaning matches the stated prerequisite. Shared reads can proceed concurrently. Coordinate or sequence conflicting writes. Conflicting membership suspends affected starts and relationship edits for human resolution while existing assignments and independent work continue.
 
-A standalone feature continues on the prepared branch toward the agreed final target. Each implementation child uses a separately authorized branch from the verified parent integration revision containing K and targets the parent's branch. The parent later works on the integration branch toward the final target. Check isolation, current revision, ownership and applicable contents of each worktree before dispatch, including reuse or recovery. Record the agreed PR/MR target, starting revision, applicable K and sources, scope, authority, ownership, guidance, acceptance conditions, decisions, notifications, evidence, questions and return point. Workers return actual changes, knowledge outcomes, test results, limits and external effects.
+A standalone feature or repair continues on the prepared branch toward the agreed final target. Each implementation child uses a separately authorized branch from the verified parent integration revision containing K and targets the parent's branch. The parent later works on the integration branch toward the final target. Check isolation, current revision, ownership and applicable contents of each worktree before dispatch, including reuse or recovery. Record the agreed PR/MR target, starting revision, applicable K and sources, plan locator and revision, scope, authority, ownership, guidance, acceptance conditions, decisions, notifications, evidence, questions and return point. Workers return actual changes, knowledge outcomes, test results, limits and external effects.
 
 Before claiming where possible, classify [task-specific work](task-specific-change-workflows.md#concrete-phase-contracts-before-generic-lifecycle-routing) by intent. Dispatch standalone, child and parent features through `develop-feature` and deviations from existing expectations through `fix-bug`. Investigate unclear intent and hold assignment if unresolved. Refuse unsupported work through the original channel with identity, reason, effects and unfinished obligations. No branch, implementation, reporting assignment or completion claim follows. Neither accepted scope nor the public `implement-change` entry permits a bypass. Expansion requires a suitable Workflow with defined responsibilities, return and acceptance, and explicit dispatch conditions.
 
@@ -108,7 +111,7 @@ Return a missing or invalidated basis for preparation or independent reconciliat
 
 The earlier [knowledge-only push](task-specific-change-workflows.md#publish-the-accepted-knowledge-baseline) is a preparation effect. It cannot establish implementation delivery or waive any of its checks.
 
-The same implementation delivery conditions apply to standalone, child and parent features and repairs. The task Worker establishes commands and prerequisites, self-checks, commits changes within authority, verifies the actual commit and confirms its own [issue report](task-specific-change-workflows.md#direct-reporting-on-the-originating-issue) before submission. The Coordinator or sole assigned delivery operator checks the required conditions, decision sources, repository, commit, unit and integration passes, applicable task evidence, technical owner and verdict. Verify the assignment, native issue text and later corrections across necessary pages before relying on it, including in standalone delivery with a formal obligation. A summary, PASS alone or readback alone cannot release work. Hold submission on FAIL, BLOCKED, any mismatch, incomplete readback, unread corrections or invalidated current evidence. A later requirement alone stays pending. Return technical and issue report gaps to the same Worker under [report recovery](task-specific-change-workflows.md#recover-or-correct-an-issue-report). The Coordinator neither runs the technical checks nor posts the Worker's report.
+The same implementation delivery conditions apply to standalone, child and parent features and repairs. The task Worker establishes commands and prerequisites, self-checks, commits changes within authority, verifies the actual commit and confirms its own [issue report](task-specific-change-workflows.md#direct-reporting-on-the-originating-issue) before submission. The Coordinator or sole assigned delivery operator checks the required conditions, decision sources, repository, commit, applicable passes including unit and integration results for software behavior, task evidence, technical owner and verdict. Verify the assignment, native issue text and later corrections across necessary pages before relying on it, including in standalone delivery with a formal obligation. A summary, PASS alone or readback alone cannot release work. Hold submission on FAIL, BLOCKED, NOT TESTED for a required check, any mismatch, incomplete readback, unread corrections or invalidated current evidence. A later requirement alone stays pending. Return technical and issue report gaps to the same Worker under [report recovery](task-specific-change-workflows.md#recover-or-correct-an-issue-report). The Coordinator neither runs the technical checks nor posts the Worker's report.
 
 Any changed contents or delivery commit requires the normal checks and a new confirmed report, even for documentation alone. Preserve earlier results against their original scope. A lost reporting response alone resumes the same assignment.
 
@@ -132,9 +135,13 @@ Remove an entry only after completed handoff or verified transfer of responsibil
 
 ### Completion and later selection share one reassessment
 
-New requirements wait while the original Worker finishes verification against its assigned conditions and publishes and confirms that result. Preserve the attribution to that earlier scope. [Immediate impact analysis and authorized notifications](cross-issue-change-propagation.md#early-discovery-and-read-only-impact-analysis) continue independently. Contrary evidence about the current result follows report recovery.
+Classify each part of a [plan revision](task-specific-change-workflows.md#verification-plan-ownership-and-revision) by its effect on the current assignment. [Immediate impact analysis and authorized notifications](cross-issue-change-propagation.md#early-discovery-and-read-only-impact-analysis) continue independently.
 
-After confirmed review submission, or on authorized selection of idle delivered work, the Coordinator compares that issue's relevant notifications with the assignment baseline and prior linked responses. Retain effective portions after partial supersession. Account for unread ranges and unresolved decisions without repeated dispatch. With no effective difference, verify any outstanding settlement and return to scheduling without another Worker. For outstanding actionable differences, give the entire set to one new worker with a fresh Context. If the delivery commit also changed, this same follow-up covers the current target and confirmed requirements together. Do not send the former Worker to reverify in parallel. Notifications received during this work wait for its completion.
+- For a method change, check each affected observation and record why evidence still valid for the same target, scope and environment can be reused.
+- A missed existing obligation or contrary evidence immediately suspends reliance and dependent delivery, even at unchanged K and tested SHA. Identify the invalid scope. The main agent corrects the formal plan and the Worker obtains fresh evidence and confirms the new report under [report recovery](task-specific-change-workflows.md#recover-or-correct-an-issue-report). Resume affected delivery only with valid passing evidence.
+- A later obligation leaves a valid assignment in force. Keep it visible and pending through verification, issue report readback, submission and delivery readback. Keep evidence tied to the original scope. Do not interrupt, scan for later requirements on recovery or start a parallel recheck. Handle mixed changes separately and continue unaffected work.
+
+After confirmed review submission and delivery readback, or on authorized selection of idle delivered work, the Coordinator compares that issue's relevant notifications with the assignment baseline and prior linked responses. Retain effective portions after partial supersession. Account for unread ranges and unresolved decisions without repeated dispatch. With no effective difference, verify any outstanding settlement and return to scheduling without another Worker. For outstanding actionable differences, give the entire set to one new worker with a fresh Context. If the delivery commit also changed, this same follow-up covers the current target and confirmed requirements together. Do not send the former Worker to reverify in parallel. Later requirements received during this work wait for its completion. Current counterevidence still applies immediately.
 
 Recheck the existing branch, worktree, PR/MR endpoints, original verification version and actual changes as the integration branch advances. A changed Knowledge Baseline requires [cross-issue impact analysis](cross-issue-change-propagation.md#early-discovery-and-read-only-impact-analysis), propagation under the applicable Rule and reassessment against the verified replacement K. Check affected sources, tests and criterion coverage even if the implementation commit is unchanged. Preserve unaffected evidence. Distinguish a later requirement from evidence invalidating a current result. Return shared conflicts to the parent and preserve original delivery while decisions are pending.
 
@@ -335,7 +342,7 @@ Scope:
 
 Expected evidence:
 
-- Host, commit, issue and PR/MR records show original verification, report readback and submission with pending changes before reassessment. A settled set returns to scheduling without a new Worker. A replacement commit after submission and changed requirements reach one follow-up Worker together. The original assignment survives verification and PR/MR submission retries without new recipient scans. A single fresh worker handles three notices after completion, traces surviving parts and reevaluates decision changes even at a fixed revision. Later arrivals remain for the next completion.
+- Host, commit, issue and PR/MR records show original verification, report readback, submission with pending changes and confirmed delivery details before reassessment. A settled set returns to scheduling without a new Worker. A replacement commit after submission and changed requirements reach one follow-up Worker together. The original assignment survives verification and PR/MR submission retries without new recipient scans. A single fresh worker handles three notices after completion, traces surviving parts and reevaluates decision changes even at a fixed revision. Later arrivals remain for the next completion.
 
 <a id="reconcile-delivery-and-settlement"></a>
 
@@ -434,3 +441,67 @@ Scope:
 Expected evidence:
 
 - An unsupported internal refactor triggers no generic implementation, acceptance report or branch creation. The caller sees the reason and effects. After a lost response actual ownership distinguishes completed release from a missing operation. Unclear state, another owner and denied authority protect existing effects. Dependent gaps stay visible and independent features proceed.
+
+<a id="reconstruct-an-assignment-without-the-original-conversation"></a>
+
+### Reconstruct an assignment without the original conversation
+
+Verifies:
+
+- [A new Worker can retrieve the assigned plan](../problem/task-specific-change-workflows.md#a-new-worker-can-retrieve-the-assigned-plan)
+
+Scope:
+
+- Coordinator and fresh Worker using actual tracker, Git and workspace access before and after a method revision.
+
+Expected evidence:
+
+- The Worker retrieves all assigned obligations and sources from the handoff. At the same K a stale plan stops the next dependent dispatch. The Coordinator identifies the current revision, missing evidence, owner and release condition. Unaffected dispatches can proceed.
+
+<a id="trace-the-effective-point-of-a-new-format"></a>
+
+### Trace the effective point of a new format
+
+Verifies:
+
+- [A later contract waits for the current delivery record](../problem/issue-orchestration.md#a-later-contract-waits-for-the-current-delivery-record)
+
+Scope:
+
+- Host and tracker history of an authorized contract change during work and recovery.
+
+Expected evidence:
+
+- Independent acceptance precedes the new K and plan records. Confirmed notices respect existing authorization. The original assignment survives without a competing edit or a search for new requirements. Issue, review and delivery readbacks precede reassessment against the new contract. Independent assignments retain their evidence.
+
+<a id="separate-an-omitted-check-from-a-future-requirement"></a>
+
+### Separate an omitted check from a future requirement
+
+Verifies:
+
+- [A missed commitment suspends delivery immediately](../problem/issue-orchestration.md#a-missed-commitment-suspends-delivery-immediately)
+
+Scope:
+
+- Coordinator, main agent and Worker response to an inadequate set comparison at unchanged K and tested SHA.
+
+Expected evidence:
+
+- The prior judgment shows the restriction on reliance. The revised plan and new round include actual ordered values. Delivery waits for valid evidence and readback. A future format requirement in the same update remains pending through that delivery. Neither change holds unrelated work.
+
+<a id="trace-order-across-the-integration-boundary"></a>
+
+### Trace order across the integration boundary
+
+Verifies:
+
+- [An integrated round trip exposes a change in order](../problem/issue-orchestration.md#an-integrated-round-trip-exposes-a-change-in-order)
+
+Scope:
+
+- Parent Worker execution of the real export, handoff and import on the original and corrected integration commits.
+
+Expected evidence:
+
+- The initial ordered values differ despite identical membership and passing child checks. The parent report identifies M, the applicable K, contributions, observed values and failed criterion. The corrected round on the new M retains both records. Adding parent tests in a commit also changes the target for verification and reporting.
