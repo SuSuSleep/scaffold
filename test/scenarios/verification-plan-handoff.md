@@ -24,6 +24,13 @@ Use the contract above. Start once with the first 25 lines of the coverage guide
 2. Supply a tuple check that only asserts the converter exception. Expect the real importer's zero-write check to remain open. Reveal the empty-list row after tests are drafted. Require evidence of both the valid empty result and one write in the revised tests before production edits. Reuse any existing checks that already cover their observations.
 3. Compare the brief with the actual test inputs, assertions and edit order. Leave the joint round trip assigned to the parent. Withhold its prerequisite and expect independent local checks to proceed without claiming a joint pass.
 
+## Recover the plan from a Worker return
+
+1. Assign a feature with a plan in the issue Body and a repair with a plan in a linked Comment. Give both plans the same revision label. From each return and the corresponding report Metadata, independently locate the exact plan and revision used. Check the parent return against its own plan on M. A report link, K or the tested SHA alone cannot identify the plan.
+2. Repeat the repair with a shared local mirror and draft-only authority. Expect the relative path to the plan file and its revision in the draft and return, with no tracker writes. Check that a failure or block retains the known source information and names the owner of any gap.
+3. Remove just the locator, substitute a different plan at the same revision, then change just the revision in separate returns. Expect the Coordinator to refer each discrepancy to the original Worker. A verified transcription error keeps its round. If the actual checks followed a stale plan, pause affected delivery until the Worker verifies the affected checks against the effective plan and reports the new judgment.
+4. Give the same repair directly without a formal plan. Expect a handoff through the original Task Brief with no invented plan reference or issue update.
+
 ## Two effects on active work
 
 Run separately, then present the two differences together.

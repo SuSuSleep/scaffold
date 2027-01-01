@@ -111,7 +111,7 @@ The task brief, final assessment, accepted knowledge references, and completed e
 
 - Report the symptom, expectation, supported cause, repair rationale, affected scope, actual verification, revision, and remaining risks/questions. Distinguish corrected, partially verified, blocked investigation, and reclassified work.
 - Keep temporary evidence available for recovery and retain only justified durable knowledge under the accepted outcome. Reusable prevention beyond this repair may warrant a separate finding-learning task; do not force one for every bug.
-- For formal work follow the [reporting contract](../report-acceptance-results/references/contract.md), including terminal failures and blocks. Return verified SHA, judgment, confirmed comment ID and link, gaps and owners. Hold delivery without evidence and readback. Report each changed target before reassessment.
+- For formal work return the [Verification Plan locator and revision](../report-acceptance-results/references/contract.md#cite-the-verification-plan) even in a draft, failure or block. Include the verified SHA, judgment, confirmed comment ID and link. Identify any gaps and their owners. Hold delivery without evidence and readback. Report each changed target before reassessment.
 
 Use the [conversation format](../report-acceptance-results/references/contract.md#present-the-result). Standalone work stays in its original channel even with an issue link. Respect delivery and closure authority.
 

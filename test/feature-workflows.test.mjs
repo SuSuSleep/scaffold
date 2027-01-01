@@ -342,9 +342,32 @@ function checkResultFormats(root) {
   const sections = issue.split(/^## /m);
   assert.match(sections[1], /^- \[x\] /m);
   assert.match(sections[2], /^Metadata\n/);
+  assert.match(sections[2], /^\| Verification Plan \| .*locator.*revision.*\|$/im);
+  assert.match(chat.split('<details>')[0], /^\*\*Verification Plan\*\* .*locator.*revision/im);
   assert.match(review, /^## Review Focus$/m);
   for (const body of [issue, review, chat]) {
     assert.match(body, /<details>\s*<summary>.+<\/summary>[\s\S]+<\/details>/);
+  }
+}
+
+function checkPlanReturn(root) {
+  const contract = 'skills/report-acceptance-results/references/contract.md';
+  const citation = read(root, contract).split('## Cite the Verification Plan\n')[1]?.split('\n## ')[0];
+  assert.ok(citation, 'missing shared Verification Plan citation guidance');
+  for (const source of [/Body/i, /Comment/i, /relative path/i]) {
+    assert.match(citation, source);
+  }
+  for (const [name, phase] of [
+    ['develop-feature', 'Return the verified result'],
+    ['fix-bug', 'Return the Resolution and Handoff'],
+    ['orchestrate-issues', 'Submit for review'],
+  ]) {
+    const file = `skills/${name}/SKILL.md`;
+    const section = read(root, file).split(`## Phase — ${phase}\n`)[1]?.split('\n## ')[0];
+    const link = section?.match(/\[([^\]]+)\]\(([^)]+)#cite-the-verification-plan\)/);
+    assert.ok(link, `${name} must point to the shared plan check at ${phase}`);
+    assert.match(link[1], /locator.*revision/i);
+    assert.equal(path.posix.join(path.posix.dirname(file), link[2]), contract);
   }
 }
 
@@ -368,6 +391,7 @@ for (const [scope, check] of [
   ['proposal acceptance without a committee', checkProposalAcceptance],
   ['parent feature scope and submission order', checkParentScope],
   ['shared reporting contract', checkReporting],
+  ['Worker plan source on return and receipt', checkPlanReturn],
   ['development result formats', checkResultFormats],
   ['shared issue body edits', checkBodyEdits],
   ['investigation evidence versus implementation delivery', checkPreparationEvidence],

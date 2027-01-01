@@ -81,6 +81,6 @@ Map the accepted scenarios and preserved interactions to results for the deliver
 
 ### Required Outcome
 
-For formal work follow the [reporting contract](../report-acceptance-results/references/contract.md), including terminal failures and blocks. Return verified SHA, judgment, confirmed comment ID and link, gaps and owners. Hold delivery without evidence and readback. Report each changed target before reassessment.
+For formal work return the [Verification Plan locator and revision](../report-acceptance-results/references/contract.md#cite-the-verification-plan) even in a draft, failure or block. Include the verified SHA, judgment, confirmed comment ID and link. Identify any gaps and their owners. Hold delivery without evidence and readback. Report each changed target before reassessment.
 
 Use the [conversation format](../report-acceptance-results/references/contract.md#present-the-result). Standalone work stays in its original channel even with an issue link. Respect delivery and closure authority.

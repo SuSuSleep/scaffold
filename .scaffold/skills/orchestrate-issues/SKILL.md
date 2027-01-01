@@ -41,7 +41,9 @@ Start each eligible assignment once within scope and capacity.
 
 ### Required Outcome
 
-Check returned changes, knowledge, decisions and evidence against the assignment. Throughout active work [classify revisions as they arise](references/reassessment.md#classify-changes-to-active-work). Immediately hold dependent delivery when current evidence is invalid. Keep incomplete work, retries and missing reports with the original owner. Never implement, verify technically or publish a Worker's report as Coordinator.
+Check returned changes, knowledge, decisions and evidence against the assignment. Compare the [Verification Plan locator and revision](../report-acceptance-results/references/contract.md#cite-the-verification-plan) in the Worker return and any confirmed report with the plan effective for that round. Refer omissions or mismatches to the original Worker.
+
+Throughout active work [classify revisions as they arise](references/reassessment.md#classify-changes-to-active-work). Immediately hold dependent delivery when current evidence is invalid. Keep incomplete work, retries and missing reports with the original owner. Never implement, verify technically or publish a Worker's report as Coordinator.
 
 On confirmed PASS apply the [single delivery procedure](../report-acceptance-results/references/contract.md#check-before-delivery) before reassessing later requirements. Own delivery unless assigned to one authorized operator. Record each confirmed effect or gap. A child delivery only updates parent progress, even for the last child. Never launch parent work from this return.
 
