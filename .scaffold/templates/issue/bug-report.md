@@ -52,6 +52,9 @@ I see a quantity error and the charge history stays empty. -->
 - Problem — <permalink>
 - Solution — <permalink>
 - Governance — <permalink>
+- Verification Plan — <applicable K, revision, scope and effective point, with plan here or exact Comment link>
+
+<!-- Identify each source and version, owner, setup, trigger, observations, prohibited effects, check level, real interactions, allowed substitutes, expected evidence, prerequisites and joint acceptance timing. For revisions retain the previous basis and explain what changed and why. -->
 
 ## References (optional)
 

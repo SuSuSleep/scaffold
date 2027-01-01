@@ -1,6 +1,6 @@
 # Edit a shared Issue Body
 
-Use this procedure for each authorized change to an existing Body, including conversion, Work Items, Parent, Knowledge Baseline, summaries, References and return links. A GitLab description is the Issue Body.
+Use this procedure for each authorized change to an existing Body, including conversion, Work Items, Parent, Knowledge Baseline, Verification Plan, summaries, References and return links. A GitLab description is the Issue Body.
 
 1. **Reserve before reading for the edit.** Ask the single Coordinator (the main agent in standalone work) for exclusive access by provider, actual host, full project path and native issue number or IID. Use the issue being edited, even when it is a shared source or follow-up. One sender per decision does not prevent different decisions from overwriting each other. Keep the reservation in the Coordinator Context. Wait only for this Body. Independent Comments, eligible markers and other targets can proceed.
 2. **Read afresh after access is granted.** Discard earlier drafts as write bases. Check the latest Body against prior verified effects. Merge only the authorized difference into that version. Preserve other applicable links and unrelated edits. If already present, verify without rewriting. Use a conditional update when supported. This reservation cannot exclude outside editors.

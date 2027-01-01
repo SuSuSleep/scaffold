@@ -21,7 +21,10 @@ For formal issue work, read the entire [reporting contract](../report-acceptance
 
 ## Phase — Check the accepted basis
 
-Check the [Feature standard](../assess-issue/references/feature.md) using current proposal evidence. For prepared assignments compare the [Knowledge Baseline](../prepare-development/references/knowledge-baseline.md#verify-independent-retrieval), actual files in this worktree and latest applicable decisions. Distinguish the accepted knowledge commit from the working revision. Reuse verified retrieval and prior findings where current. Direct work can rely on unambiguous accepted behavior and design without an issue.
+Check the [Feature standard](../assess-issue/references/feature.md) using current proposal evidence. Distinguish the accepted knowledge commit from the working revision. Reuse verified retrieval and prior findings where current.
+
+- Every issue implementation requires formal preparation and **Ready for Development**. Compare the [Knowledge Baseline](../prepare-development/references/knowledge-baseline.md#verify-independent-retrieval), [assigned plan](../prepare-development/references/knowledge-baseline.md#verify-the-assigned-plan), actual files in this worktree and applicable decisions. Preserve the assigned plan version, owners, evidence and joint obligations. Return shared changes to the main agent for revision and readback.
+- For direct work, including an issue cited only as background, use a transferable Task Brief without requiring an issue or remote preparation branch. Carry the same applicable design and verification checks, scope, decisions, source versions, plan revision, owners, limits, unfinished work and resume point.
 
 Identify the accepted sources, preserved interactions, available revision, local prerequisites, permission and checks for each slice. Return a missing or invalidated basis to the host for preparation or reconciliation. Return shared conflicts to the parent owner. Keep unaffected work moving. Do not repeat design exploration, create a missing feature branch or change the agreed scope.
 

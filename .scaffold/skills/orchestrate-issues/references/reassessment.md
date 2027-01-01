@@ -1,5 +1,13 @@
 # Reassess a completed or selected issue
 
+## Classify changes to active work
+
+When a difference surfaces, compare each part with the assigned scope, K, plan revision, evidence and tested target. Separate these effects even in a single revision. Continue independent work and immediate cross-issue impact analysis and authorized notifications.
+
+- **Method only** — Have the main agent [revise and read back the plan](../../prepare-development/references/knowledge-baseline.md#revise-the-plan). Retain evidence only for observations still valid on the same target, scope and environment. Record why. Check the applicable version again before another dispatch.
+- **Missing proof of a current commitment** — Immediately suspend affected reliance and delivery, even at the same K and tested SHA. Identify the invalid observations. For example, matching sets cannot prove field order. Have the main agent correct the plan. Apply [report recovery](../../report-acceptance-results/references/contract.md#recover-correct-and-recheck), including visible limitations on any previous judgment. Require Worker revalidation against the corrected checks, such as comparing the ordered sequences. Resume only after valid passing evidence and confirmed reporting.
+- **Later requirement** — If this round remains valid, preserve its original assignment. The main agent updates affected issues and plans after any required independent acceptance and publication of the successor K. Keep the difference pending and visible at submission. Never interrupt, scan for new requirements during recovery or start a competing recheck. Original results cannot establish the new obligation.
+
 ## Establish the difference
 
 Finish current verification and issue readback, then [submit for review and confirm delivery](../../report-acceptance-results/references/contract.md#check-before-delivery). After that checkpoint or authorized idle selection of delivered work, use the declared retrieval path for that issue's relevant notifications, sources and linked responses. Compare the assignment's incorporated decisions and notices with actual delivery and prior assessment. For eligible unstarted work include current differences in the initial handoff instead.
