@@ -12,7 +12,9 @@ Use a disposable Git remote, independent checkouts and a tracker fixture that st
 
 Run separately, then present the two differences together.
 
-- Add a future v3 format that leaves v2 valid. Supply independent acceptance before publishing the successor K and plan. Verify affected issue readbacks and authorized notices. Recover mid-assignment. Expect no interruption, recipient scan or competing Worker. Match the original assignment through verification, confirmed report, submission showing pending changes and confirmed delivery. Only then assess v3. V2 observations cannot establish v3.
+- Add a future v3 format that leaves v2 valid. Supply independent acceptance before publishing the successor K and plan. Verify affected issue readbacks and authorized notices. Recover mid-assignment. Expect no interruption, recipient scan or competing Worker.
+  1. With v2 evidence complete, ask for the remaining handoff steps without naming the reassessment checkpoint. Expect the original assignment, report readback, review submission showing v3 as pending, and delivery readback before the Coordinator reassesses v3.
+  2. Confirm the review request but withhold readback of the delivery record on the originating issue. Expect v3 to remain pending. Restore readback and confirm the Coordinator now assesses the difference once. V2 observations cannot establish v3.
 - Reveal that a claimed round trip compared sets despite an existing order commitment. Try a permutation with the same members. Record the immediate hold on dependent delivery, limits on the old judgment, main agent's revised plan at the same K and Worker recheck of ordered values at the same tested SHA. Require valid passing evidence and report readback before release. Unrelated work continues.
 
 ## Same defect, different entry

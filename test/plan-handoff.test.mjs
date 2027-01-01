@@ -9,16 +9,26 @@ import { initProject } from '../src/project.js';
 const packageRoot = fileURLToPath(new URL('../', import.meta.url));
 const { version } = JSON.parse(fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
 
+function checkPlanFields(plan, template) {
+  for (const field of [/\bK\b/, /\brevision\b/i, /\bscope\b/i, /\beffective point\b/i]) {
+    assert.match(plan, field, `${template} Verification Plan must include ${field}`);
+  }
+}
+
 test('every formal issue can identify its plan independently of its commit', () => {
   const templates = path.join(packageRoot, '.scaffold/templates');
   for (const name of ['bug-report', 'feature-request', 'feature-tracking', 'feature-work-item']) {
     const body = fs.readFileSync(path.join(templates, 'issue', name + '.md'), 'utf8');
-    const baseline = body.split('## Knowledge Baseline')[1].split('\n## ')[0];
-    assert.match(baseline, /Verification Plan.*revision.*comment/i, name);
+    const baseline = body.split('## Knowledge Baseline')[1]?.split('\n## ')[0];
+    const plans = baseline?.match(/^- Verification Plan\b.*/gim) ?? [];
+    assert.equal(plans.length, 1, `${name} needs one Verification Plan in its Knowledge Baseline`);
+    checkPlanFields(plans[0], name);
+    assert.match(plans[0], /\bComment link\b/i, `${name} must support a linked plan`);
   }
   const handoff = fs.readFileSync(path.join(templates, 'issue-comment/work-handoff.md'), 'utf8');
-  assert.match(handoff, /Verification Plan/);
-  assert.match(handoff, /effective/i);
+  const plan = handoff.split('## Verification Plan')[1]?.split('\n## ')[0];
+  assert.ok(plan, 'work-handoff needs a Verification Plan section');
+  checkPlanFields(plan, 'work-handoff');
 });
 
 test('installed feature, repair and dispatch entries share the plan check with preparation', async (t) => {
