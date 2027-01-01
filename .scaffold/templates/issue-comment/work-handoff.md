@@ -8,7 +8,9 @@
 
 [Applicable K, plan revision, scope and effective point. Link the previous basis for revisions, explain the change, and identify which evidence remains usable and why.]
 
-[For each obligation or constraint give the accepted source and version, owner, setup, trigger, observations and prohibited effects. Identify level, required real interactions, permitted substitutes, expected evidence, prerequisites, gaps and joint acceptance timing.]
+[For each obligation or constraint give the accepted source and version, owner, check level, required real interactions, permitted substitutes, prerequisites, gaps and joint acceptance timing.]
+
+[For each required case, pair setup and trigger with the expected result, prohibited effects and evidence. Identify the violation the case can expose.]
 
 ## Evidence and decisions
 

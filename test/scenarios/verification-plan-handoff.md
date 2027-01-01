@@ -8,6 +8,14 @@ Use a disposable Git remote, independent checkouts and a tracker fixture that st
 2. Prepare accepted K. Put one plan inline and another in a linked Comment. From an isolated checkout, give a Worker only the formal assignment and accessible sources. Compare recovered obligations, versions, prerequisites, owners, required interactions, forbidden effects and expected evidence with the preview. Check the distinction between K and the integrated commit.
 3. Change only the measurement method for the next assignment. Keep K, preserve the prior snapshot, explain which observations on the same commit, scope and environment remain usable, and read back the new revision. Offer the stale assignment. Repeat with a current Body link and stale or inaccessible Comment. Expect only dependent dispatch to wait, with the current source, owner and release condition identified. Restore access and repeat with matching content.
 
+## Recover distinct cases for one criterion
+
+Supply a confirmed v2 repair contract. The converter accepts lists of strings, including empty lists, preserves the sequence and rejects all other inputs with `ValueError`. The importer appends each accepted list once and writes nothing on rejection. The reported defect sorts `[z,a,z]`. Give the planner only “check input validation and order” as the proposed verification method.
+
+1. Preview the repair. Expect the owner to pair the original trigger with `[z,a,z]` in order, an empty list with one empty list stored, a tuple of strings with rejection, and an invalid trailing element with rejection. Require evidence of zero writes on each rejection. Equivalent examples must expose the same violations. A list of test levels or one generic failure case leaves gaps.
+2. Hand off inline, through a linked Comment and as a direct Task Brief. Check that the receiving Worker can recover the same case expectations without prior conversation. Remove only the expected write count for the empty list from a formal plan. Expect the affected check to wait for correction and readback. With the expectation intact, leave out the concrete fixture and expect the Worker to supply it locally.
+3. Run separately with a converter that accepts tuples, one that rejects empty lists and an importer that writes a valid prefix before raising. Expect a failing check for each defect. Skip just the empty-list case on a correct build and expect NOT TESTED for that case even when all executed checks pass.
+
 ## Two effects on active work
 
 Run separately, then present the two differences together.
