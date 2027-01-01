@@ -43,7 +43,8 @@ When evidence, a trusted baseline or an owner decision is missing, leave the aff
 
 - Follow incoming and outgoing relationships and check semantic dependents even when a link still resolves. Identify each changed relationship's direction, meaning, owners and targets. Flag stale or contradictory statements and affected references. Preserve valid shared relationships and distinguish locator repair from a change of meaning.
 - Trace proposed outcomes to their governing obligations and the design or responsibilities that satisfy them. Where the Model distinguishes acceptance conditions and verification expectations, identify the primary owner or target of each, the behavior or interaction in scope and the expected observable evidence. Check whether existing expectations still cover the change.
-- Identify which verification expectations can be reused and which should change. Leave test cases, fixtures, commands and execution to implementation. Never present planned evidence as an observed result.
+- [Check coverage](../implement-change/references/coverage.md) against all affected expectations. For a missing standalone item, compare any accepted equivalent by scope, real interactions and expected evidence. Return the locator, version, criterion and applicable checks for reuse, or the missing decision and dependent work. A missing heading alone implies no knowledge delta.
+- Identify which expectations should change. Leave test cases, fixtures, commands and execution to implementation. Never present planned evidence as an observed result.
 
 ## Return to the caller
 
