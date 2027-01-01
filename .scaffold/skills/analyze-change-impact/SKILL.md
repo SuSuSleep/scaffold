@@ -17,7 +17,7 @@ Return affected knowledge and evidence to the caller. When a record-level propos
 
 1. Establish the proposed change and the current behavior or knowledge it would alter from the supplied scope, constraints, and evidence.
 2. When evidence is missing, give `collect-context` a target covering the affected behavior, interfaces, responsibilities, dependencies, records, or tests, and state which impact question that evidence must resolve.
-3. Map each affected concern to the requested change. Separate direct effects from consequential effects.
+3. Map each affected concern to the requested change. Separate direct effects from consequential effects. For verification, [trace affected obligations](../implement-change/references/coverage.md) through callers, dependencies and preserved behavior. Return the required observations, exclusions and reasons to the caller. Revisit historical gaps when the proposed or actual change reaches them.
 4. Identify changed behavior, interfaces, responsibilities, constraints, verification, and durable knowledge. For a hybrid solution, trace whether a change moves or alters responsibility among the executing agent host, Skill guidance, deterministic tools or bridges, and integration components, including their material interfaces and verification boundaries.
 5. Trace material success and failure outcomes through contracts, code, caller handling and checks, including uncertain completion. Stop when ownership, propagation and side effects are clear.
 6. For each distinct handling and consequence record boundary, evidence, owner, action, visible result, downstream calls, effects, verification and open decisions. Separate observed, proposed and unknown behavior. Flag blocking gaps.
