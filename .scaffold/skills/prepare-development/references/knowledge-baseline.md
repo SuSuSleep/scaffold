@@ -52,7 +52,8 @@ Workers can refine local data, commands and cleanup. Bring changes to shared che
 
 - A method change can keep K. Compare each affected observation and record why evidence still applies to the same tested revision, scope and environment. Ordinary code commits leave K alone but require verification of the changed target.
 - For changed shared design, obtain independent knowledge acceptance before publishing the successor K and updating the affected issues and plans. Establish which parts affect the current assignment and which apply later. Follow the cross-issue Rule immediately for impact analysis and authorized notifications.
-- If an existing commitment lacks evidence, immediately hold dependent delivery. Correct the plan and obtain fresh Worker verification and confirmed reporting before relying on it. For a later requirement that leaves this round valid, preserve the original assignment through delivery. See [effects on active work](../../orchestrate-issues/references/reassessment.md#classify-changes-to-active-work).
+- If an existing commitment lacks evidence, immediately hold dependent delivery. Correct the plan and obtain fresh Worker verification and confirmed reporting before relying on it.
+- For a later requirement that leaves this round valid, preserve the original assignment. The Coordinator [reassesses the pending change after review submission and delivery readback](../../orchestrate-issues/references/reassessment.md#classify-changes-to-active-work).
 
 ## Decide readiness
 
