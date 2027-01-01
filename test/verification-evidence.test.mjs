@@ -30,6 +30,21 @@ test('impact, implementation and verification share one local coverage guide', (
   coverageGuide(packageRoot);
 });
 
+test('verify-change assigns the correct result to each observation', () => {
+  const skill = fs.readFileSync(path.join(packageRoot, '.scaffold/skills/verify-change/SKILL.md'), 'utf8');
+  const rows = [...skill.matchAll(/^\|([^|\r\n]+)\|([^|\r\n]+)\|[ \t]*$/gm)];
+  for (const [observation, expected] of [
+    ['demonstrates the required outcome', 'PASS'],
+    ['violates the expectation', 'FAIL'],
+    ['prerequisite is missing', 'BLOCKED'],
+    ['skipped or never run', 'NOT TESTED'],
+  ]) {
+    const matches = rows.filter(([, description]) => description.includes(observation));
+    assert.equal(matches.length, 1, `Expected one observation for "${observation}"`);
+    assert.equal(matches[0][2].trim(), expected, observation);
+  }
+});
+
 test('initialization installs the guide alongside a custom knowledge model and schema', async (t) => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'scaffold-coverage-'));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));

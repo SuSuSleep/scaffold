@@ -1,6 +1,6 @@
 # Follow a change from plan to evidence
 
-Use an agent with the candidate Harness in disposable Git projects. Record the accepted sources and revision, assigned plan, tested commit, environment, actual commands, output and edit order. Save each judgment before varying a condition. Keep issue and delivery events local to the exercise. The [automatic tests](../verification-evidence.test.mjs) check distribution of guidance only.
+Use an agent with the candidate Harness in disposable Git projects. Record the accepted sources and revision, assigned plan, tested commit, environment, actual commands, output and edit order. Save each judgment before varying a condition. Keep issue and delivery events local to the exercise. The [automatic tests](../verification-evidence.test.mjs) check the shared guide links, installation and the result assigned to each observation in the `verify-change` table.
 
 ## Restore order directly
 
