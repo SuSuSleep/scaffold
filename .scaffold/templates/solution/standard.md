@@ -28,6 +28,8 @@ Realizes: [<Solution ability>](#solution-ability)
 
 #### Components and Boundaries
 
+<!-- Map changed responsibilities and data ownership to modules or equivalent units. Explain the fit, public entry points, allowed dependencies and protected internals. -->
+
 <!-- Record Components, assigned Responsibilities, and relevant Interfaces or interaction boundaries. For a hybrid solution, identify the existing agent host, independently managed Skills, deterministic tools or bridges, integration components, and their material dependencies without treating the Skill as the executing runtime. Do not create a Component solely because a Requirement exists. -->
 
 ### Shared Architecture
@@ -42,6 +44,8 @@ Realizes: [<Solution ability>](#solution-ability)
 
 ## Design and Decisions
 
+<!-- Preserve shared guarantees about results, errors, sequencing, state changes, compatibility, retries and recovery where material. Include function details only when needed to settle a shared guarantee or distinguish incompatible behavior. Leave reversible private choices to implementation. -->
+
 <!-- Record durable Designs and intentional Decisions. Capture meaningful alternatives, rationale, trade-offs, and consequences when relevant; do not redefine Requirements. For hybrid allocation, retain why behavior is adaptive, deterministic, or integration-owned when that choice matters to future reasoning. -->
 
 <a id="intentional-technical-choice"></a>
@@ -51,6 +55,8 @@ Realizes: [<Solution ability>](#solution-ability)
 <Decision rationale and consequences.>
 
 ## Verification Items
+
+<!-- Identify the interactions that must remain real, permitted substitutions, required observations and prohibited effects. Keep assignment-specific plans, test procedures and actual results outside this record. -->
 
 <!-- Record bounded Verification Items. Complete Verifies, Scope, and Expected evidence; use Assumptions only when relevant. Each normal item has one primary Acceptance Criterion target and does not claim completed verification. For a hybrid solution, distinguish deterministic component evidence, Skill-guided scenario evidence, and end-to-end evidence that keeps a targeted agent-tool interaction real. -->
 
