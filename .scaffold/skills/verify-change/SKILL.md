@@ -15,7 +15,7 @@ description: Verify a completed software change proportionate to its risk in Sca
 
 ## Return evidence to the caller
 
-For each check compare expected and observed behavior, including prohibited effects. Keep the obligation and plan revision, owner, repository, full tested SHA, environment, method, inputs, original outputs or links, limits and outstanding action. For applicable TDD preserve the actual unit and integration failures, their causes and timing relative to production edits, then both passing runs. Setup errors cannot demonstrate a missing behavior.
+For each check compare expected and observed behavior, including prohibited effects. Keep the obligation, applicable plan locator and revision, owner, repository, full tested SHA, environment, method, inputs, original outputs or links, limits and outstanding action. For applicable TDD preserve the actual unit and integration failures, their causes and timing relative to production edits, then both passing runs. Setup errors cannot demonstrate a missing behavior.
 
 | Observation | Check result |
 | --- | --- |

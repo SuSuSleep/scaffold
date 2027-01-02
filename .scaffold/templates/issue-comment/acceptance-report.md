@@ -14,6 +14,7 @@
 | Verification | [PASS / FAIL / BLOCKED] |
 | Delivery | [actual status and verified link if available] |
 | Parent | [parent link if applicable] |
+| Verification Plan | [Exact locator (issue and Body section, Comment permalink or shared relative path) and revision used this round. Name any gap and its owner.] |
 | Branch | [tested branch] |
 | Commit | [linked tested revision or explicit gap] |
 | Round | [round identifier] |

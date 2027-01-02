@@ -7,7 +7,9 @@
 
 [Outcome and delivery status. Highlight risks, limits, decisions and pending report or checklist updates.]
 
-**Verification** [Test counts, skips, revision and round if applicable]
+**Verification Plan** [If assigned, exact locator (issue and Body section, Comment permalink or shared relative path) and revision used this round. Name any gap and its owner.]
+
+**Verification** [Test counts, skips, tested revision and round if applicable]
 
 **Next** [Owner and action]
 

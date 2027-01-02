@@ -41,7 +41,7 @@
 - Governance — <permalink>
 - Verification Plan — <applicable K, revision, scope and effective point, with plan here or exact Comment link>
 
-<!-- Identify each source and version, owner, setup, trigger, observations, prohibited effects, check level, real interactions, allowed substitutes, expected evidence, prerequisites and joint acceptance timing. For revisions retain the previous basis and explain what changed and why. -->
+<!-- Identify each obligation's source and version, owner, check level, real interactions, allowed substitutes, prerequisites and joint acceptance timing. For each required case, pair setup and trigger with the expected result, prohibited effects and evidence. For revisions retain the previous basis and explain what changed and why. -->
 
 ## References
 

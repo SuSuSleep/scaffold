@@ -22,9 +22,19 @@ Before implementation map accepted criteria, constraints, interactions, failure 
 
 For changes, commit within authority after self-checks pass. When existing tests suffice on an unchanged candidate use its commit directly. Inspect actual contents including hooks and generated changes. Verify the exact repository and full SHA. Require passing unit and integration checks for software behavior and applicable lint, regression and task-specific checks. Use proportionate checks for documentary or mechanical work.
 
-Keep the applicable knowledge and plan revisions with the assigned scope. Under each criterion show every necessary check, expected and actual observations, environment, owner, originals and limits. Include applicable screenshots, counts, measured coverage or agent events. Identify skips and unmeasured items. Keep independent constraints and required project checks visible. Use the Worker's technical judgment. Publication cannot supply missing verification.
+Keep the knowledge revision and the [Verification Plan locator and revision](#cite-the-verification-plan) with the assigned scope. Under each criterion show every necessary check, expected and actual observations, environment, owner, originals and limits. Include applicable screenshots, counts, measured coverage or agent events. Identify skips and unmeasured items. Keep independent constraints and required project checks visible. Use the Worker's technical judgment. Publication cannot supply missing verification.
 
 Correct recoverable failures in the same Worker, self-check, commit and verify again. Return FAIL for repeated failure without progress, BLOCKED for unavailable prerequisites. Report actual integration failures directly and route fixes to the responsible Workers. Without a verifiable commit describe the base, differences, incomplete work and untested scope. Never claim success. Report terminal failures and blocks honestly.
+
+## Cite the Verification Plan
+
+In every formal Worker return, including drafts, failures and blocks, give the exact plan locator together with the revision used for this round. Put the same pair in the issue report's Metadata. Keep it distinct from the tested SHA, knowledge baseline and report link.
+
+- For an inline plan, give the source issue link and Body section. For a linked plan, cite the Comment permalink or its native ID with the source issue.
+- In a shared local mirror, give the exact relative path to the plan and the section if needed. Keep private paths out of published reports.
+- For direct work, reference the applicable Task Brief in the original channel. Omit the formal plan field when no plan was assigned.
+
+Compare both values with the assignment and corrections effective for this round before returning and on publication readback. Retain the assigned snapshot when the locator is mutable. Correct transcription errors from verified originals in the same round. If the source or revision cannot be verified, report what was assigned, what was observed, the gap and its owner. Pause only work that depends on that evidence.
 
 ## Present the result
 
